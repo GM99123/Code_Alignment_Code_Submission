@@ -1,0 +1,317 @@
+{
+ "strategy": "lexical",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5979,
+ "candidate_files": 26,
+ "changed_code_included": [
+  {
+   "path": "src/anyio/_core/_sockets.py",
+   "rank": 0,
+   "estimated_tokens": 1191,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/test_sockets.py",
+   "rank": 0,
+   "estimated_tokens": 1190,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "src/anyio/_core/_sockets.py",
+   "rank": 0,
+   "estimated_tokens": 1191,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/test_sockets.py",
+   "rank": 0,
+   "estimated_tokens": 1190,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "docs/versionhistory.rst",
+   "rank": 1,
+   "estimated_tokens": 3598,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "docs/versionhistory.rst",
+   "score": 603.447,
+   "components": {
+    "bm25": 603.447,
+    "matched_query_terms": 71
+   },
+   "rank": 1,
+   "selection": "truncated"
+  },
+  {
+   "path": "docs/networking.rst",
+   "score": 589.6909,
+   "components": {
+    "bm25": 589.6909,
+    "matched_query_terms": 43
+   },
+   "rank": 2,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/testing.rst",
+   "score": 364.0403,
+   "components": {
+    "bm25": 364.0403,
+    "matched_query_terms": 31
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/api.rst",
+   "score": 359.8541,
+   "components": {
+    "bm25": 359.8541,
+    "matched_query_terms": 33
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/streams.rst",
+   "score": 337.7182,
+   "components": {
+    "bm25": 337.7182,
+    "matched_query_terms": 31
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/why.rst",
+   "score": 259.3677,
+   "components": {
+    "bm25": 259.3677,
+    "matched_query_terms": 33
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/migration.rst",
+   "score": 204.9351,
+   "components": {
+    "bm25": 204.9351,
+    "matched_query_terms": 22
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/typedattrs.rst",
+   "score": 196.8398,
+   "components": {
+    "bm25": 196.8398,
+    "matched_query_terms": 14
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/tasks.rst",
+   "score": 182.6187,
+   "components": {
+    "bm25": 182.6187,
+    "matched_query_terms": 22
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/cancellation.rst",
+   "score": 152.3164,
+   "components": {
+    "bm25": 152.3164,
+    "matched_query_terms": 19
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/signals.rst",
+   "score": 112.305,
+   "components": {
+    "bm25": 112.305,
+    "matched_query_terms": 13
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/synchronization.rst",
+   "score": 105.4743,
+   "components": {
+    "bm25": 105.4743,
+    "matched_query_terms": 13
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/threads.rst",
+   "score": 102.8457,
+   "components": {
+    "bm25": 102.8457,
+    "matched_query_terms": 14
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/subprocesses.rst",
+   "score": 72.5913,
+   "components": {
+    "bm25": 72.5913,
+    "matched_query_terms": 8
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.rst",
+   "score": 70.6043,
+   "components": {
+    "bm25": 70.6043,
+    "matched_query_terms": 6
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/basics.rst",
+   "score": 67.6092,
+   "components": {
+    "bm25": 67.6092,
+    "matched_query_terms": 7
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "AGENTS.md",
+   "score": 61.7181,
+   "components": {
+    "bm25": 61.7181,
+    "matched_query_terms": 7
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/contributing.rst",
+   "score": 52.0801,
+   "components": {
+    "bm25": 52.0801,
+    "matched_query_terms": 4
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/contextmanagers.rst",
+   "score": 29.2269,
+   "components": {
+    "bm25": 29.2269,
+    "matched_query_terms": 5
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/tempfile.rst",
+   "score": 25.7911,
+   "components": {
+    "bm25": 25.7911,
+    "matched_query_terms": 3
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/fileio.rst",
+   "score": 22.2549,
+   "components": {
+    "bm25": 22.2549,
+    "matched_query_terms": 3
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/subinterpreters.rst",
+   "score": 16.9542,
+   "components": {
+    "bm25": 16.9542,
+    "matched_query_terms": 2
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/faq.rst",
+   "score": 16.052,
+   "components": {
+    "bm25": 16.052,
+    "matched_query_terms": 2
+   },
+   "rank": 23,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "CLAUDE.md",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 24,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/index.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 25,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/support.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 26,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

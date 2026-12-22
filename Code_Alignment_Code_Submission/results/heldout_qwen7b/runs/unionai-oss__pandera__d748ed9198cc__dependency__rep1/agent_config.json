@@ -1,0 +1,20 @@
+{
+ "sandbox": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/unionai-oss__pandera__d748ed9198cc__dependency__rep1/sandbox",
+ "model_name": "ollama/qwen2.5-coder:7b",
+ "temperature": 0.0,
+ "max_tokens": 700,
+ "step_limit": 10,
+ "wall_time_limit": 600,
+ "changed_code": [
+  "pandera/api/pandas/container.py",
+  "pandera/backends/pandas/container.py",
+  "tests/pandas/test_schemas.py"
+ ],
+ "editable_docs": [
+  "docs/source/dataframe_schemas.md"
+ ],
+ "trajectory_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/unionai-oss__pandera__d748ed9198cc__dependency__rep1/trajectory.json",
+ "result_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/unionai-oss__pandera__d748ed9198cc__dependency__rep1/agent_result.json",
+ "api_base": null,
+ "deterministic_outputs": null
+}

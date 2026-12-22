@@ -1,0 +1,620 @@
+
+===== CHANGED CODE: pandera/api/pandas/container.py [EXCERPT] =====
+"""Core pandas dataframe container specification."""
+
+import os
+import sys
+import warnings
+from pathlib import Path
+from typing import Literal, Optional, overload
+
+import pandas as pd
+
+if sys.version_info < (3, 11):
+    from typing_extensions import Self
+else:
+    from typing import Self
+
+from pandera.api.dataframe.container import DataFrameSchema as _DataFrameSchema
+from pandera.api.pandas.types import PandasDtypeInputTypes, is_table_or_field
+from pandera.config import get_config_context
+from pandera.engines import pandas_engine
+from pandera.errors import BackendNotFoundError
+from pandera.import_utils import strategy_import_error
+
+
+class DataFrameSchema(_DataFrameSchema[pd.DataFrame]):
+    """A lightweight pandas DataFrame validator."""
+
+    def __init__(
+        self,
+        columns=None,
+        checks=None,
+        parsers=None,
+        index=None,
+        dtype=None,
+        coerce: bool = False,
+        strict=False,
+        name=None,
+        ordered: bool = False,
+        unique=None,
+        report_duplicates="all",
+        unique_column_names: bool = False,
+        add_missing_columns: bool = False,
+        on_missing_columns: str | None = None,
+        title=None,
+        description=None,
+        metadata=None,
+        drop_invalid_rows: bool = False,
+    ) -> None:
+        super().__init__(
+            columns=columns,
+            checks=checks,
+            parsers=parsers,
+            index=index,
+            dtype=dtype,
+            coerce=coerce,
+            strict=strict,
+            name=name,
+            ordered=ordered,
+            unique=unique,
+            report_duplicates=report_duplicates,
+            unique_column_names=unique_column_names,
+            add_missing_columns=add_missing_columns,
+            on_missing_columns=on_missing_columns,
+            title=title,
+            description=description,
+            metadata=metadata,
+            drop_invalid_rows=drop_invalid_rows,
+        )
+        if not self.columns and isinstance(
+            self.dtype, pandas_engine.PydanticModel
+        ):
+            self.columns = {
+                name: self._build_pydantic_column(name)
+                for name in self.dtype.column_names
+            }
+
+    def _build_pydantic_column(self, name: str):
+        from pandera.api.pandas.components import Column
+
+        # Determine whether the pydantic field is Optional so the
+        # generated column allows null values.  A field is optional
+        # when its annotation includes None (e.g. ``int | None`` or
+        # ``Optional[int]``) or when it has a default of None.
+        nullable = False
+        model_type = self.dtype.type
+        try:
+            if hasattr(model_type, "model_fields"):
+                # Pydantic v2
+                field_info = model_type.model_fields.get(name)
+            else:
+                # Pydantic v1
+                field_info = model_type.__fields__.get(name)
+
+            if field_info is not None:
+                annotation = getattr(field_info, "annotation", None)
+                if annotation is not None:
+                    origin = getattr(annotation, "__origin__", None)
+                    import typing
+
+                    if origin is typing.Union:
+                        args = getattr(annotation, "__args__", ())
+                        if type(None) in args:
+                            nullable = True
+                # Also treat fields with a None default as nullable.  Pydantic
+                # v1 reports required fields as ``default=None``, so only
+                # consider the default when the field itself is optional.
+                is_required = (
+                    field_info.is_required()
+                    if hasattr(field_info, "is_required")
+                    else bool(getattr(field_info, "required", False))
+                )
+                if not nullable and not is_required:
+                    default = getattr(field_info, "default", ...)
+                    if default is None:
+                        nullable = True
+        except Exception:
+            pass
+
+        return Column(None, name=name, nullable=nullable)
+
+    @_DataFrameSchema.dtype.setter  # type: ignore[attr-defined]
+    def dtype(self, value: PandasDtypeInputTypes) -> None:
+        """Set the dtype property."""
+        self._dtype = pandas_engine.Engine.dtype(value) if value else None
+
+    def validate(
+        self,
+        check_obj: pd.DataFrame,
+        head: int | None = None,
+        tail: int | None = None,
+        sample: int | None = None,
+        random_state: int | None = None,
+        lazy: bool = False,
+        inplace: bool = False,
+    ) -> pd.DataFrame:
+        """Validate a DataFr
+===== END FILE =====
+
+===== CHANGED CODE: pandera/backends/pandas/container.py [EXCERPT] =====
+"""Pandas parsing, validation, and error-reporting backends."""
+
+import copy
+import itertools
+import traceback
+import warnings
+from collections.abc import Callable
+from typing import Any, TypeVar
+
+import pandas as pd
+from pydantic import BaseModel
+
+from pandera.api.base.error_handler import ErrorHandler, get_error_category
+from pandera.api.pandas.types import is_table
+from pandera.backends.base import ColumnInfo, CoreCheckResult, CoreParserResult
+from pandera.backends.pandas.base import (
+    PandasSchemaBackend,
+    _parsed_column_values,
+)
+from pandera.backends.pandas.error_formatters import (
+    reshape_failure_cases,
+)
+from pandera.backends.utils import convert_uniquesettings
+from pandera.config import ValidationScope
+from pandera.engines import pandas_engine
+from pandera.errors import (
+    ParserError,
+    SchemaDefinitionError,
+    SchemaError,
+    SchemaErrorReason,
+    SchemaErrors,
+    SchemaWarning,
+)
+from pandera.validation_depth import validate_scope, validation_type
+
+T = TypeVar("T")
+
+
+class DataFrameSchemaBackend(PandasSchemaBackend):
+    """Backend for pandas DataFrameSchema."""
+
+    def preprocess(self, check_obj: pd.DataFrame, inplace: bool = False):
+        """Preprocesses a check object before applying check functions."""
+        if not inplace:
+            check_obj = check_obj.copy()
+        return check_obj
+
+    def validate(
+        self,
+        check_obj: pd.DataFrame,
+        schema,
+        *,
+        head: int | None = None,
+        tail: int | None = None,
+        sample: int | None = None,
+        random_state: int | None = None,
+        lazy: bool = False,
+        inplace: bool = False,
+    ):
+        """
+        Parse and validate a check object, returning type-coerced and validated
+        object.
+        """
+
+        if not is_table(check_obj):
+            raise TypeError(f"expected pd.DataFrame, got {type(check_obj)}")
+
+        if getattr(schema, "strict", None) == "filter" and inplace:
+            warnings.warn(
+                "Using ``strict='filter'`` together with ``validate(..., "
+                "inplace=True)`` is deprecated and will no longer be "
+                "supported in a future version. Column filtering no longer "
+                "mutates the input DataFrame in place; use the filtered "
+                "DataFrame returned by ``validate`` instead.",
+                FutureWarning,
+                stacklevel=2,
+            )
+
+        if getattr(schema, "drop_invalid_rows", False) and not lazy:
+            raise SchemaDefinitionError(
+                "When drop_invalid_rows is True, lazy must be set to True."
+            )
+
+        error_handler = ErrorHandler(lazy)
+
+        # Clear parsed-column context so drop_invalid_rows restores only this run
+        _parsed_column_values.set(None)
+
+        check_obj = self.preprocess(check_obj, inplace=inplace)
+        if hasattr(check_obj, "pandera"):
+            check_obj = check_obj.pandera.add_schema(schema)
+
+        # run custom parsers
+        check_obj = self.run_parsers(schema, check_obj)
+
+        # Collect status of columns against schema
+        column_info = self.collect_column_info(check_obj, schema)
+
+        # Warn about optional columns that are absent from the input, based on
+        # the data as provided (i.e. before add_missing_columns runs).
+        self.warn_missing_optional_columns(check_obj, schema)
+
+        core_parsers: list[tuple[Callable[..., Any], tuple[Any, ...]]] = [
+            (self.add_missing_columns, (schema, column_info, lazy)),
+            (self.strict_filter_columns, (schema, column_info)),
+            (self.set_defaults, (schema,)),
+            (self.coerce_dtype, (schema,)),
+        ]
+
+        for parser, args in core_parsers:
+            try:
+                check_obj = parser(check_obj, *args)
+            except SchemaError as exc:
+                error_handler.collect_error(
+                    get_error_category(exc.reason_code), exc.reason_code, exc
+                )
+            except SchemaErrors as exc:
+                if lazy:
+                    error_handler.collect_errors(exc.schema_errors)
+                else:
+                    raise
+
+        # We may have modified columns, for example by
+        # add_missing_columns, so regenerate column info
+        column_info = self.collect_column_info(check_obj, schema)
+
+        # collect schema components
+        components = self.collect_schema_components(
+            check_obj, schema, column_info
+        )
+
+        # run the checks
+        error_handler = self.run_checks_and_handle_errors(
+            error_handler,
+            schema,
+            check_obj,
+            column_info,
+            sample,
+    
+===== END FILE =====
+
+===== FILE: AGENTS.md =====
+# AGENTS.md
+
+## Project Overview
+
+Pandera is a data validation library for Python that provides a flexible,
+expressive API for validating dataframes and series across multiple backends.
+It supports pandas, polars, pyspark, ibis, dask, modin, and geopandas.
+
+- **License:** MIT
+- **Python:** >= 3.10 (tested on 3.10-3.14)
+- **Docs:** https://pandera.readthedocs.io
+- **Repo:** https://github.com/pandera-dev/pandera
+
+## Repository Structure
+
+```
+pandera/                  # Main package
+├── api/                  # Public validation API (backend-specific schemas/models)
+│   ├── base/             # Abstract base classes (BaseSchema, BaseCheck, etc.)
+│   ├── pandas/           # Pandas DataFrameSchema, Column, Index, DataFrameModel
+│   ├── geopandas/        # GeoDataFrameSchema, GeoDataFrameModel (pandas-backed)
+│   ├── polars/           # Polars schema and model implementations
+│   ├── pyspark/          # PySpark schema and model implementations
+│   ├── ibis/             # Ibis schema and model implementations
+│   ├── dataframe/        # Shared dataframe components
+│   ├── checks.py         # Check class (ge, le, isin, str_matches, etc.)
+│   └── hypotheses.py     # Hypothesis-based statistical testing
+├── backends/             # Validation logic implementations per backend
+│   ├── base/             # Abstract backend + builtin check/hypothesis impls
+│   ├── pandas/           # Pandas backend (checks, components, container, etc.)
+│   ├── polars/           # Polars backend
+│   ├── pyspark/          # PySpark backend
+│   └── ibis/             # Ibis backend
+├── engines/              # Type system and dtype handling per backend
+│   ├── engine.py         # Engine metaclass and type registry
+│   ├── pandas_engine.py  # Pandas dtype definitions
+│   ├── numpy_engine.py   # NumPy dtype definitions
+│   ├── polars_engine.py  # Polars dtype definitions
+│   ├── pyspark_engine.py # PySpark dtype definitions
+│   ├── ibis_engine.py    # Ibis dtype definitions
+│   ├── pyarrow_engine.py # PyArrow dtype definitions
+│   └── geopandas_engine.py
+├── typing/               # Type stubs for mypy integration
+├── strategies/           # Hypothesis strategies: import ``pandera.strategies.pandas_strategies`` etc. (``strategies`` package does not import backends)
+├── schema_inference/     # Infer schemas from data
+├── schema_statistics/    # Statistical validation helpers
+├── io/                   # Serialization: ``pandera.io.pandas_io``, ``polars_io``, ``pyspark_sql_io``, ``ibis_io``, ``xarray_io`` (``pandera.io`` package has no imports)
+├── accessors/            # Pandas/PySpark accessor extensions (.pandera)
+├── config.py             # PanderaConfig, ValidationDepth, ValidationScope
+├── decorators.py         # @check_input, @check_output, @check_io, @check_types
+├── dtypes.py             # Abstract data type definitions
+├── errors.py             # SchemaError, SchemaInitError, ParserError, etc.
+├── extensions.py         # Custom check/parser extension mechanism
+├── cli.py                # Console script entry (imports ``pandera._cli.run``)
+├── _cli/                 # Typer CLI: ``common``, ``validate``, ``infer``, ``generate``
+├── pandas.py             # Pandas entry point: `import pandera.pandas as pa`
+├── geopandas.py          # GeoPandas entry (`pg`): pandas API + GeoDataFrameSchema/Model
+├── polars.py             # Polars entry point: `import pandera.polars as pa`
+├── pyspark.py            # PySpark entry point: `import pandera.pyspark as pa`
+└── ibis.py               # Ibis entry point: `import pandera.ibis as pa`
+
+tests/                    # Test suite (mirrors backend structure)
+├── base/                 # Core tests (no backend-specific deps)
+├── cli/                  # CLI tests (format/backend matrices; PySpark combos need ``PANDERA_RUN_SPARK_CLI=1``)
+├── pandas/               # Pandas backend tests (~38 files)
+├── polars/               # Polars backend tests
+├── pyspark/              # PySpark backend tests
+├── ibis/                 # Ibis backend tests
+├── dask/                 # Dask integration tests
+├── modin/                # Modin integration tests
+├── geopandas/            # GeoPandas tests
+├── strategies/           # Hypothesis strategy tests
+├── hypotheses/           # Statistical hypothesis tests
+├── io/                   # Serialization tests
+├── fastapi/              # FastAPI integration tests
+├── mypy/                 # MyPy type-checking tests
+└── conftest.py           # Shared pytest fixtures
+
+docs/source/              # Sphinx documentation (MyST markdown + RST)
+```
+
+## Architecture
+
+### Layered Design
+
+1. **API layer** (`pandera/api/`): Defines schemas, models, checks, and
+   parsers. Each backend has its own subpackage inheriting from `base/`.
+2. **Backend layer** (`pandera/backends/`): Implements actual validation logic.
+   Backends are registered via `BaseSchema.BACKEND_REGISTRY` and discovered at
+   runtime.
+3. **Engine layer** (`pandera/engines/`): Manages dtype registration and
+   coercion. Uses an `Engine` metaclass pattern for pluggable type systems.
+
+### Key Patterns
+
+- **Backend registry:** Backends register themselves at import time. The schema
+  objects delegate validation to the registered backend.
+- **Engine metaclass:** Each engine (pandas, polars, etc.) uses a metaclass that
+  maintains a dtype registry. Types are registered with `@Engine.register_dtype`.
+- **DataFrameModel:** Pydantic-style class-based schema definitions using type
+  annotations and `Field()` descriptors.
+- **Lazy validation:** Pass `lazy=True` to `schema.validate()` to collect all
+  errors instead of failing on the first one.
+
+### Entry Points
+
+Users import backend-specific modules:
+```python
+import pandera.pandas as pa    # Pandas
+import pandera.polars as pa    # Polars
+import pandera.pyspark as pa   # PySpark
+import pandera.ibis as pa      # Ibis
+```
+
+The top-level `import pandera` falls back to the pandas API for backward
+compatibility.
+
+## Backward Compatibility
+
+Pandera is a public library, so established behavior—including annotation
+semantics, backend APIs, and behavior exercised by existing tests—is part of
+the compatibility contract. Before changing such behavior, identify the
+affected user-facing contract and preserve it unless the change is
+intentional and justified. Do not rewrite existing tests simply to match a
+new implementation; add regression tests for any intentionally changed
+behavior and document migration or deprecation considerations.
+
+Any pull request that modifies an existing test must include a
+`## Backward compatibility` section in its description. Explain the behavior
+covered by the changed test, whether it changes for users, why the change is
+necessary, and how compatibility is preserved or communicated. This section
+is required even when the test change appears to be an implementation detail;
+state explicitly when there is no user-facing behavior change.
+
+## Development Setup
+
+```bash
+# Install uv and sync all extras
+make setup
+
+# macOS (uses polars-lts-cpu)
+make setup-macos
+```
+
+This runs `uv sync --all-extras` which installs all optional dependencies and
+dev/testing groups.
+
+## Running Tests
+
+Tests are organized by backend. Each backend's tests live in `tests/<backend>/`.
+
+```bash
+# Run core + pandas tests
+pytest tests/core tests/pandas
+
+# Run a specific backend's tests
+pytest tests/polars/
+pytest tests/pyspark/
+pytest tests/ibis/
+
+# Run all tests with coverage
+pytest --cov=pandera --cov-report=term-missing tests/
+
+# Run via nox (parameterized across Python/pandas/pydantic/polars versions)
+nox -db uv -s tests
+
+# Run a specific nox session
+nox -db uv -s "tests(extra='polars', pandas=None, pydantic=None, polars='1.33.1')"
+```
+
+The nox `tests` session maps extras to test directories: `extra=None` runs
+`tests/base/`, `extra='pandas'` runs `tests/pandas/`, etc.
+
+### Test Matrix (CI)
+
+- Python: 3.10, 3.11, 3.12, 3.13, 3.14
+- Pandas: 2.1.1, 2.3.3
+- Pydantic: 1.10.11, 2.12.3
+- Polars: 1.20.0, 1.33.1, 1.42.1
+
+## Code Quality
+
+### Linting and Formatting
+
+- **Ruff:** Linting (`I`, `UP` rules) and formatting. Line length: 79.
+- **isort:** Import sorting (line length 79).
+- **mypy:** Static type checking (v1.19.1). Config in `mypy.ini`.
+- **pyupgrade:** Python 3.9+ syntax upgrades.
+- **flynt:** f-string conversion.
+- **codespell:** Spell checking.
+
+`prek` hooks enforce all of the above. Run manually:
+```bash
+prek run --all-files
+```
+
+### Style Guidelines
+
+- Line length: **79 characters**
+- Target Python version: **3.10+**
+- Use f-strings (enforced by flynt)
+- Use modern Python syntax: `X | Y` unions, etc. (enforced by pyupgrade/ruff)
+- Ruff ignores `UP007` (X | Y in annotations — kept for runtime typing compat)
+
+## Dependencies
+
+### Core (always required)
+- `packaging`, `pydantic`, `typeguard`, `typing_extensions`, `typing_inspect`
+
+### Optional (by backend/feature)
+| Extra        | Key packages                          |
+|--------------|---------------------------------------|
+| `pandas`     | numpy, pandas >= 2.1.1                |
+| `polars`     | polars >= 1.20.0                     |
+| `pyspark`    | pyspark[connect] >= 3.2.0             |
+| `ibis`       | ibis-framework >= 9.0.0               |
+| `dask`       | dask[dataframe], distributed          |
+| `modin`      | modin, ray, dask                      |
+| `geopandas`  | geopandas, shapely                    |
+| `strategies` | hypothesis >= 6.92.7                  |
+| `hypotheses` | scipy                                 |
+| `io`         | pyyaml                                |
+| `fastapi`    | fastapi                               |
+| `mypy`       | pandas-stubs, scipy-stubs             |
+| `all`        | Everything above                      |
+
+## Building Documentation
+
+```bash
+# Full build with doctests (cleans first)
+make docs
+
+# Quick build (no clean, no -W flag)
+make quick-docs
+
+# Via nox
+nox -db uv -s docs
+```
+
+Documentation uses Sphinx with MyST (markdown) and RST. Source is in
+`docs/source/`. API reference is auto-generated into
+`docs/source/reference/generated/`.
+
+## Error Hierarchy
+
+- `SchemaError` — Raised when data fails validation
+- `SchemaErrors` — Container for multiple errors (lazy validation)
+- `SchemaInitError` — Raised when a schema is defined incorrectly
+- `ParserError` — Raised when data parsing/coercion fails
+- `BackendNotFoundError` — Raised when a required backend is not installed
+
+## Adding a New Check
+
+1. For builtin checks, add to `pandera/backends/base/builtin_checks.py` and
+   register in each backend's `checks.py`.
+2. For custom checks via extensions, use `pandera.extensions.register_check_method`.
+3. Add corresponding tests in the relevant `tests/<backend>/` directory.
+
+## Adding a New Backend
+
+1. Create `pandera/api/<backend>/` with schema, model, and component classes
+   inheriting from `pandera/api/base/`.
+2. Create `pandera/backends/<backend>/` with validation implementations
+   inheriting from `pandera/backends/base/`.
+3. Create `pandera/engines/<backend>_engine.py` with dtype registrations.
+4. Create a top-level entry point `pandera/<backend>.py`.
+5. Add tests in `tests/<backend>/`.
+6. Register the backend in the appropriate `register.py` file.
+
+## CI/CD
+
+- **GitHub Actions:** `.github/workflows/ci-tests.yml` runs linting, unit tests
+  across all backends/platforms, coverage, and mypy.
+- **Publishing:** `.github/workflows/publish.yml` handles PyPI releases.
+- **Versioning:** Automatic via `setuptools_scm` from git tags. Version file at
+  `pandera/_version.py`.
+
+===== END FILE =====
+
+===== FILE: CODE_OF_CONDUCT.md [TRUNCATED] =====
+# Contributor Covenant Code of Conduct
+
+## Our Pledge
+
+In the interest of fostering an open and welcoming environment, we as
+contributors and maintainers pledge to making participation in our project and
+our community a harassment-free experience for everyone, regardless of age, body
+size, disability, ethnicity, sex characteristics, gender identity and expression,
+level of experience, education, socio-economic status, nationality, personal
+appearance, race, religion, or sexual identity and orientation.
+
+## Our Standards
+
+Examples of behavior that contributes to creating a positive environment
+include:
+
+* Using welcoming and inclusive language
+* Being respectful of differing viewpoints and experiences
+* Gracefully accepting constructive criticism
+* Focusing on what is best for the community
+* Showing empathy towards other community members
+
+Examples of unacceptable behavior by participants include:
+
+* The use of sexualized language or imagery and unwelcome sexual attention or
+ advances
+* Trolling, insulting/derogatory comments, and personal or political attacks
+* Public or private harassment
+* Publishing others' private information, such as a physical or electronic
+ address, without explicit permission
+* Other conduct which could reasonably be considered inappropriate in a
+ professional setting
+
+## Our Responsibilities
+
+Project maintainers are responsible for clarifying the standards of acceptable
+behavior and are expected to take appropriate and fair corrective action in
+response to any instances of unacceptable behavior.
+
+Project maintainers have the right and responsibility to remove, edit, or
+reject comments, commits, code, wiki edits, issues, and other contributions
+that are not aligned to this Code of Conduct, or to ban temporarily or
+permanently any contributor for other behaviors that they deem inappropriate,
+threatening, offensive, or harmful.
+
+## Scope
+
+This Code of Conduct applies both within project spaces and in public spaces
+when an individual is representing the project or its community. Examples of
+representing a project or community include using an official project e-mail
+address, posting via an official social media account, or acting as an appointed
+representative at an online or offline event. Representation of a project may be
+further defined and clarified by project maintainers.
+
+## Enforcement
+
+Insta
+===== END FILE =====

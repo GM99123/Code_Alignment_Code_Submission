@@ -1,0 +1,1 @@
+{"rationale": "Added the local_port parameter to connect_tcp() to allow binding to a specific local port before connecting, justified by the code change in src/anyio/_core/_sockets.py"}

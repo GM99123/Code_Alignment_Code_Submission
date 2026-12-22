@@ -1,0 +1,615 @@
+{
+ "strategy": "baseline",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5976,
+ "candidate_files": 60,
+ "changed_code_included": [
+  {
+   "path": "dns/btreezone.py",
+   "rank": 0,
+   "estimated_tokens": 1189,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "dns/btreezone.py",
+   "rank": 0,
+   "estimated_tokens": 1189,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "estimated_tokens": 2197,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "rank": 2,
+   "estimated_tokens": 1320,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "rank": 3,
+   "estimated_tokens": 208,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "README.md",
+   "rank": 4,
+   "estimated_tokens": 867,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "SECURITY.md",
+   "rank": 5,
+   "estimated_tokens": 195,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "rank": 2,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "rank": 3,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "README.md",
+   "rank": 4,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "SECURITY.md",
+   "rank": 5,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "truncated"
+  },
+  {
+   "path": "doc/async-backend.rst",
+   "rank": 6,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-query.rst",
+   "rank": 7,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-resolver-class.rst",
+   "rank": 8,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-resolver-functions.rst",
+   "rank": 9,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-resolver.rst",
+   "rank": 10,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async.rst",
+   "rank": 11,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/community.rst",
+   "rank": 12,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/dnssec.rst",
+   "rank": 13,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/examples.rst",
+   "rank": 14,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/exceptions.rst",
+   "rank": 15,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/inbound-xfr-class.rst",
+   "rank": 16,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/index.rst",
+   "rank": 17,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/installation.rst",
+   "rank": 18,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/license.rst",
+   "rank": 19,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/manual.rst",
+   "rank": 20,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-class.rst",
+   "rank": 21,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-edns.rst",
+   "rank": 22,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-flags.rst",
+   "rank": 23,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-make.rst",
+   "rank": 24,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-opcode.rst",
+   "rank": 25,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-query.rst",
+   "rank": 26,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-rcode.rst",
+   "rank": 27,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-update.rst",
+   "rank": 28,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message.rst",
+   "rank": 29,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-class.rst",
+   "rank": 30,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-codecs.rst",
+   "rank": 31,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-dict.rst",
+   "rank": 32,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-helpers.rst",
+   "rank": 33,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-make.rst",
+   "rank": 34,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name.rst",
+   "rank": 35,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/query.rst",
+   "rank": 36,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-class.rst",
+   "rank": 37,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-make.rst",
+   "rank": 38,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-set-classes.rst",
+   "rank": 39,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-set-make.rst",
+   "rank": 40,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-subclasses.rst",
+   "rank": 41,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-types.rst",
+   "rank": 42,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata.rst",
+   "rank": 43,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdataclass-list.rst",
+   "rank": 44,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdatatype-list.rst",
+   "rank": 45,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/requirements.txt",
+   "rank": 46,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-caching.rst",
+   "rank": 47,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-class.rst",
+   "rank": 48,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-functions.rst",
+   "rank": 49,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-nameserver.rst",
+   "rank": 50,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-override.rst",
+   "rank": 51,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver.rst",
+   "rank": 52,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rfc.rst",
+   "rank": 53,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/threads.rst",
+   "rank": 54,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/utilities.rst",
+   "rank": 55,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/whatsnew.rst",
+   "rank": 56,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/zone-class.rst",
+   "rank": 57,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/zone-make.rst",
+   "rank": 58,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/zone.rst",
+   "rank": 59,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/zonefile.rst",
+   "rank": 60,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

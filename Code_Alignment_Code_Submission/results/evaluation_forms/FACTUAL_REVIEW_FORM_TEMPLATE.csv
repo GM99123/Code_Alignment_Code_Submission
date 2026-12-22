@@ -1,0 +1,1 @@
+run_id,case_id,strategy,repetition,reviewer_name,review_date,blind_to_strategy(yes/no),factual_score_0_3,unsupported_claims(list),omitted_behaviour(list),preserved_valid_statements(yes/partial/no),aligned_with_code(yes/partial/no),formatting_valid(yes/no),notes

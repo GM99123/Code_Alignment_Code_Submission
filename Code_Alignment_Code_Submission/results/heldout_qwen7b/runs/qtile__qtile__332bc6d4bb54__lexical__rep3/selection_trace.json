@@ -1,0 +1,817 @@
+{
+ "strategy": "lexical",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5980,
+ "candidate_files": 67,
+ "changed_code_included": [
+  {
+   "path": "libqtile/backend/base/core.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "libqtile/backend/wayland/core.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "libqtile/backend/x11/core.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "libqtile/confreader.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "libqtile/resources/default_config.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "test/helpers.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "test/test_hook.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "libqtile/backend/base/core.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "libqtile/backend/wayland/core.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "libqtile/backend/x11/core.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "libqtile/confreader.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "libqtile/resources/default_config.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "test/helpers.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "test/test_hook.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "docs/manual/howto/widget.rst",
+   "rank": 1,
+   "estimated_tokens": 3595,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "docs/manual/howto/widget.rst",
+   "score": 317.9582,
+   "components": {
+    "bm25": 317.9582,
+    "matched_query_terms": 39
+   },
+   "rank": 1,
+   "selection": "truncated"
+  },
+  {
+   "path": "docs/manual/faq.rst",
+   "score": 291.4483,
+   "components": {
+    "bm25": 291.4483,
+    "matched_query_terms": 28
+   },
+   "rank": 2,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/howto/layout.rst",
+   "score": 274.6695,
+   "components": {
+    "bm25": 274.6695,
+    "matched_query_terms": 30
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/screens.rst",
+   "score": 238.6966,
+   "components": {
+    "bm25": 238.6966,
+    "matched_query_terms": 23
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/index.rst",
+   "score": 227.8963,
+   "components": {
+    "bm25": 227.8963,
+    "matched_query_terms": 25
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/hooks.rst",
+   "score": 225.1261,
+   "components": {
+    "bm25": 225.1261,
+    "matched_query_terms": 18
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/hacking.rst",
+   "score": 224.357,
+   "components": {
+    "bm25": 224.357,
+    "matched_query_terms": 27
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/keys.rst",
+   "score": 216.8265,
+   "components": {
+    "bm25": 216.8265,
+    "matched_query_terms": 24
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/wayland.rst",
+   "score": 208.0155,
+   "components": {
+    "bm25": 208.0155,
+    "matched_query_terms": 18
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/qtile-cmd.rst",
+   "score": 203.8801,
+   "components": {
+    "bm25": 203.8801,
+    "matched_query_terms": 21
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/idle.rst",
+   "score": 201.7147,
+   "components": {
+    "bm25": 201.7147,
+    "matched_query_terms": 14
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/lazy.rst",
+   "score": 196.1866,
+   "components": {
+    "bm25": 196.1866,
+    "matched_query_terms": 18
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/how-to-migrate.rst",
+   "score": 172.2456,
+   "components": {
+    "bm25": 172.2456,
+    "matched_query_terms": 18
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/command_graph.rst",
+   "score": 153.4872,
+   "components": {
+    "bm25": 153.4872,
+    "matched_query_terms": 18
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/groups.rst",
+   "score": 142.221,
+   "components": {
+    "bm25": 142.221,
+    "matched_query_terms": 17
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/windows.rst",
+   "score": 141.5414,
+   "components": {
+    "bm25": 141.5414,
+    "matched_query_terms": 14
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/stacking.rst",
+   "score": 139.6311,
+   "components": {
+    "bm25": 139.6311,
+    "matched_query_terms": 13
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/advanced.rst",
+   "score": 135.9101,
+   "components": {
+    "bm25": 135.9101,
+    "matched_query_terms": 16
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/mouse.rst",
+   "score": 127.2579,
+   "components": {
+    "bm25": 127.2579,
+    "matched_query_terms": 10
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/interfaces.rst",
+   "score": 122.1109,
+   "components": {
+    "bm25": 122.1109,
+    "matched_query_terms": 14
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/qtile-repl.rst",
+   "score": 115.4699,
+   "components": {
+    "bm25": 115.4699,
+    "matched_query_terms": 9
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/contributing.rst",
+   "score": 114.164,
+   "components": {
+    "bm25": 114.164,
+    "matched_query_terms": 17
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/index.rst",
+   "score": 101.1398,
+   "components": {
+    "bm25": 101.1398,
+    "matched_query_terms": 11
+   },
+   "rank": 23,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/troubleshooting.rst",
+   "score": 100.6692,
+   "components": {
+    "bm25": 100.6692,
+    "matched_query_terms": 9
+   },
+   "rank": 24,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/navigation.rst",
+   "score": 100.1277,
+   "components": {
+    "bm25": 100.1277,
+    "matched_query_terms": 9
+   },
+   "rank": 25,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/root.rst",
+   "score": 99.8413,
+   "components": {
+    "bm25": 99.8413,
+    "matched_query_terms": 10
+   },
+   "rank": 26,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/screens.rst",
+   "score": 96.4367,
+   "components": {
+    "bm25": 96.4367,
+    "matched_query_terms": 10
+   },
+   "rank": 27,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/index.rst",
+   "score": 91.7913,
+   "components": {
+    "bm25": 91.7913,
+    "matched_query_terms": 8
+   },
+   "rank": 28,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/nixos.rst",
+   "score": 89.4568,
+   "components": {
+    "bm25": 89.4568,
+    "matched_query_terms": 8
+   },
+   "rank": 29,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/match.rst",
+   "score": 87.3253,
+   "components": {
+    "bm25": 87.3253,
+    "matched_query_terms": 10
+   },
+   "rank": 30,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/qtile-migrate.rst",
+   "score": 79.2525,
+   "components": {
+    "bm25": 79.2525,
+    "matched_query_terms": 9
+   },
+   "rank": 31,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/index.rst",
+   "score": 78.9586,
+   "components": {
+    "bm25": 78.9586,
+    "matched_query_terms": 8
+   },
+   "rank": 32,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/backend.rst",
+   "score": 76.0756,
+   "components": {
+    "bm25": 76.0756,
+    "matched_query_terms": 7
+   },
+   "rank": 33,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/dqtile-cmd.rst",
+   "score": 72.4936,
+   "components": {
+    "bm25": 72.4936,
+    "matched_query_terms": 7
+   },
+   "rank": 34,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/qtile-run.rst",
+   "score": 70.3463,
+   "components": {
+    "bm25": 70.3463,
+    "matched_query_terms": 7
+   },
+   "rank": 35,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/qtile-shell.rst",
+   "score": 70.2881,
+   "components": {
+    "bm25": 70.2881,
+    "matched_query_terms": 8
+   },
+   "rank": 36,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/layouts.rst",
+   "score": 68.9788,
+   "components": {
+    "bm25": 68.9788,
+    "matched_query_terms": 9
+   },
+   "rank": 37,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/without-dm.rst",
+   "score": 66.2295,
+   "components": {
+    "bm25": 66.2295,
+    "matched_query_terms": 7
+   },
+   "rank": 38,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.rst",
+   "score": 61.5103,
+   "components": {
+    "bm25": 61.5103,
+    "matched_query_terms": 10
+   },
+   "rank": 39,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/layouts.rst",
+   "score": 59.8331,
+   "components": {
+    "bm25": 59.8331,
+    "matched_query_terms": 7
+   },
+   "rank": 40,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/ref/hooks.rst",
+   "score": 52.7121,
+   "components": {
+    "bm25": 52.7121,
+    "matched_query_terms": 4
+   },
+   "rank": 41,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/groups.rst",
+   "score": 48.6922,
+   "components": {
+    "bm25": 48.6922,
+    "matched_query_terms": 6
+   },
+   "rank": 42,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/iqshell.rst",
+   "score": 45.9919,
+   "components": {
+    "bm25": 45.9919,
+    "matched_query_terms": 7
+   },
+   "rank": 43,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/wayland_status.rst",
+   "score": 45.1078,
+   "components": {
+    "bm25": 45.1078,
+    "matched_query_terms": 6
+   },
+   "rank": 44,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/slackware.rst",
+   "score": 37.8562,
+   "components": {
+    "bm25": 37.8562,
+    "matched_query_terms": 3
+   },
+   "rank": 45,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/bars.rst",
+   "score": 36.6114,
+   "components": {
+    "bm25": 36.6114,
+    "matched_query_terms": 5
+   },
+   "rank": 46,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/index.rst",
+   "score": 32.4722,
+   "components": {
+    "bm25": 32.4722,
+    "matched_query_terms": 4
+   },
+   "rank": 47,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/qtile-start.rst",
+   "score": 32.2903,
+   "components": {
+    "bm25": 32.2903,
+    "matched_query_terms": 4
+   },
+   "rank": 48,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/qtile-top.rst",
+   "score": 31.4447,
+   "components": {
+    "bm25": 31.4447,
+    "matched_query_terms": 4
+   },
+   "rank": 49,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/keybindings.rst",
+   "score": 28.1151,
+   "components": {
+    "bm25": 28.1151,
+    "matched_query_terms": 3
+   },
+   "rank": 50,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/releasing.rst",
+   "score": 27.0301,
+   "components": {
+    "bm25": 27.0301,
+    "matched_query_terms": 4
+   },
+   "rank": 51,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/fedora.rst",
+   "score": 26.7672,
+   "components": {
+    "bm25": 26.7672,
+    "matched_query_terms": 3
+   },
+   "rank": 52,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/config/default.rst",
+   "score": 25.5993,
+   "components": {
+    "bm25": 25.5993,
+    "matched_query_terms": 4
+   },
+   "rank": 53,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/api/widgets.rst",
+   "score": 25.438,
+   "components": {
+    "bm25": 25.438,
+    "matched_query_terms": 4
+   },
+   "rank": 54,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/license.rst",
+   "score": 23.2856,
+   "components": {
+    "bm25": 23.2856,
+    "matched_query_terms": 2
+   },
+   "rank": 55,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/ref/layouts.rst",
+   "score": 19.0749,
+   "components": {
+    "bm25": 19.0749,
+    "matched_query_terms": 3
+   },
+   "rank": 56,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/howto/git.rst",
+   "score": 18.5177,
+   "components": {
+    "bm25": 18.5177,
+    "matched_query_terms": 3
+   },
+   "rank": 57,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/commands/shell/index.rst",
+   "score": 11.4967,
+   "components": {
+    "bm25": 11.4967,
+    "matched_query_terms": 2
+   },
+   "rank": 58,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/ref/extensions.rst",
+   "score": 6.3413,
+   "components": {
+    "bm25": 6.3413,
+    "matched_query_terms": 2
+   },
+   "rank": 59,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/ref/widgets.rst",
+   "score": 6.3302,
+   "components": {
+    "bm25": 6.3302,
+    "matched_query_terms": 2
+   },
+   "rank": 60,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/funtoo.rst",
+   "score": 0.495,
+   "components": {
+    "bm25": 0.495,
+    "matched_query_terms": 1
+   },
+   "rank": 61,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/arch.rst",
+   "score": 0.4936,
+   "components": {
+    "bm25": 0.4936,
+    "matched_query_terms": 1
+   },
+   "rank": 62,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/ubuntu.rst",
+   "score": 0.4846,
+   "components": {
+    "bm25": 0.4846,
+    "matched_query_terms": 1
+   },
+   "rank": 63,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/void.rst",
+   "score": 0.476,
+   "components": {
+    "bm25": 0.476,
+    "matched_query_terms": 1
+   },
+   "rank": 64,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/install/freebsd.rst",
+   "score": 0.4744,
+   "components": {
+    "bm25": 0.4744,
+    "matched_query_terms": 1
+   },
+   "rank": 65,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "score": 0.3901,
+   "components": {
+    "bm25": 0.3901,
+    "matched_query_terms": 1
+   },
+   "rank": 66,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/manual/changelog.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 67,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

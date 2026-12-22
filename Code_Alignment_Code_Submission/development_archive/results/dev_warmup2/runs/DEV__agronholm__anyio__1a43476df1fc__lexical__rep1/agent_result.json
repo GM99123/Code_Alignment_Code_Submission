@@ -1,0 +1,69 @@
+{
+ "exit_status": "LimitsExceeded",
+ "error": null,
+ "runtime_seconds": 796.186,
+ "model_calls": 14,
+ "agent_steps": 13,
+ "model_prompt_tokens": 134995,
+ "model_completion_tokens": 1659,
+ "format_errors": 1,
+ "docctl_commands": [
+  {
+   "command": "docctl search docs/versionhistory.rst \"LockStatistics\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"Lock\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"LockStatistics\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"Lock\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"LockStatistics\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"Lock\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"LockStatistics\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"Lock\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"LockStatistics\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"Lock\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"LockStatistics\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"Lock\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst \"LockStatistics\"",
+   "rc": 0
+  }
+ ],
+ "docctl_edit_attempts": 0,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

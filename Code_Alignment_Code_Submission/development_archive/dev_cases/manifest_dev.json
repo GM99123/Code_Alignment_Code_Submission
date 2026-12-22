@@ -1,0 +1,164 @@
+[
+ {
+  "case_id": "DEV__agronholm__anyio__1a43476df1fc",
+  "repo": "agronholm/anyio",
+  "commit": "1a43476df1fcc80ed6b0303c1898cb51c7ae4fa7",
+  "parent": "c431672ad2a1896f9912ad8a6ddc12d8d653cd5a",
+  "code_paths": [
+   "src/anyio/_core/_synchronization.py",
+   "tests/test_synchronization.py"
+  ],
+  "documentation": [
+   {
+    "path": "docs/versionhistory.rst",
+    "before_sha256": "c68a9cf7502bcf72a4b521899473228e89c3e8bd18b3be9f71a028c858b197c2",
+    "after_sha256": "a40c6ed7b47f2cc4f74627d0ddf5ecfaed02d5a09df18c871f9aa9a692113f8c"
+   }
+  ],
+  "gold_doc_paths": [
+   "docs/versionhistory.rst"
+  ],
+  "workspace": "/Users/talhasaifmalik/Downloads/code_alignment_work/dev_cases/DEV__agronholm__anyio__1a43476df1fc/workspace",
+  "files_restored": 120,
+  "status": "DEV_ONLY_NOT_BENCHMARK",
+  "valid": true,
+  "all_doc_paths": [
+   ".github/pull_request_template.md",
+   "AGENTS.md",
+   "CLAUDE.md",
+   "README.rst",
+   "docs/api.rst",
+   "docs/basics.rst",
+   "docs/cancellation.rst",
+   "docs/contextmanagers.rst",
+   "docs/contributing.rst",
+   "docs/faq.rst",
+   "docs/fileio.rst",
+   "docs/index.rst",
+   "docs/migration.rst",
+   "docs/networking.rst",
+   "docs/signals.rst",
+   "docs/streams.rst",
+   "docs/subinterpreters.rst",
+   "docs/subprocesses.rst",
+   "docs/support.rst",
+   "docs/synchronization.rst",
+   "docs/tasks.rst",
+   "docs/tempfile.rst",
+   "docs/testing.rst",
+   "docs/threads.rst",
+   "docs/typedattrs.rst",
+   "docs/versionhistory.rst",
+   "docs/why.rst"
+  ]
+ },
+ {
+  "case_id": "DEV__agronholm__anyio__42871037eccb",
+  "repo": "agronholm/anyio",
+  "commit": "42871037eccba324c484b6a9362660960d541c34",
+  "parent": "e930b0e05733d147336f689d463c62fcae33bf82",
+  "code_paths": [
+   "src/anyio/_backends/_asyncio.py",
+   "src/anyio/_backends/_trio.py",
+   "src/anyio/_core/_sockets.py",
+   "src/anyio/abc/_eventloop.py",
+   "tests/test_sockets.py"
+  ],
+  "documentation": [
+   {
+    "path": "docs/versionhistory.rst",
+    "before_sha256": "0681ad66eb93608a701923a8b24b7f17d4c7be28f7f1ef1a201ec7be64bbcc6d",
+    "after_sha256": "c93f92f2d1e9f53ed155f8bacd027ffb53971e187bb42a8dbcc00888540fba65"
+   }
+  ],
+  "gold_doc_paths": [
+   "docs/versionhistory.rst"
+  ],
+  "workspace": "/Users/talhasaifmalik/Downloads/code_alignment_work/dev_cases/DEV__agronholm__anyio__42871037eccb/workspace",
+  "files_restored": 120,
+  "status": "DEV_ONLY_NOT_BENCHMARK",
+  "valid": true,
+  "all_doc_paths": [
+   ".github/pull_request_template.md",
+   "AGENTS.md",
+   "CLAUDE.md",
+   "README.rst",
+   "docs/api.rst",
+   "docs/basics.rst",
+   "docs/cancellation.rst",
+   "docs/contextmanagers.rst",
+   "docs/contributing.rst",
+   "docs/faq.rst",
+   "docs/fileio.rst",
+   "docs/index.rst",
+   "docs/migration.rst",
+   "docs/networking.rst",
+   "docs/signals.rst",
+   "docs/streams.rst",
+   "docs/subinterpreters.rst",
+   "docs/subprocesses.rst",
+   "docs/support.rst",
+   "docs/synchronization.rst",
+   "docs/tasks.rst",
+   "docs/tempfile.rst",
+   "docs/testing.rst",
+   "docs/threads.rst",
+   "docs/typedattrs.rst",
+   "docs/versionhistory.rst",
+   "docs/why.rst"
+  ]
+ },
+ {
+  "case_id": "DEV__agronholm__anyio__e5315423d8e9",
+  "repo": "agronholm/anyio",
+  "commit": "e5315423d8e9f6829e07c56adfccd88813414d24",
+  "parent": "ecd9b2aa94e69b9683169e2cd51dc3eb844c1478",
+  "code_paths": [
+   "src/anyio/_core/_sockets.py",
+   "tests/test_sockets.py"
+  ],
+  "documentation": [
+   {
+    "path": "docs/versionhistory.rst",
+    "before_sha256": "6bd89582a1b74c0527a006701efbaa4a7bf97db9dc17344ae628e91bf437944c",
+    "after_sha256": "0681ad66eb93608a701923a8b24b7f17d4c7be28f7f1ef1a201ec7be64bbcc6d"
+   }
+  ],
+  "gold_doc_paths": [
+   "docs/versionhistory.rst"
+  ],
+  "workspace": "/Users/talhasaifmalik/Downloads/code_alignment_work/dev_cases/DEV__agronholm__anyio__e5315423d8e9/workspace",
+  "files_restored": 120,
+  "status": "DEV_ONLY_NOT_BENCHMARK",
+  "valid": true,
+  "all_doc_paths": [
+   ".github/pull_request_template.md",
+   "AGENTS.md",
+   "CLAUDE.md",
+   "README.rst",
+   "docs/api.rst",
+   "docs/basics.rst",
+   "docs/cancellation.rst",
+   "docs/contextmanagers.rst",
+   "docs/contributing.rst",
+   "docs/faq.rst",
+   "docs/fileio.rst",
+   "docs/index.rst",
+   "docs/migration.rst",
+   "docs/networking.rst",
+   "docs/signals.rst",
+   "docs/streams.rst",
+   "docs/subinterpreters.rst",
+   "docs/subprocesses.rst",
+   "docs/support.rst",
+   "docs/synchronization.rst",
+   "docs/tasks.rst",
+   "docs/tempfile.rst",
+   "docs/testing.rst",
+   "docs/threads.rst",
+   "docs/typedattrs.rst",
+   "docs/versionhistory.rst",
+   "docs/why.rst"
+  ]
+ }
+]

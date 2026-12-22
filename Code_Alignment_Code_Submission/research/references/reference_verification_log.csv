@@ -1,0 +1,91 @@
+key,method,url,http_status,checked_utc,note
+dau2024docchecker,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2024.eacl-demo.20?mailto=sariasaif934@gmail.com,200,2026-10-26T07:24:35Z,ok: DocChecker: Bootstrapping Code Large Language Model for Detecting and Resolving 
+cheng2024dataflow,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2024.acl-long.431?mailto=sariasaif934@gmail.com,200,2026-10-26T07:24:36Z,ok: Dataflow-Guided Retrieval Augmentation for Repository-Level Code Completion
+github2026commitsapi,http_get,https://docs.github.com/en/rest/commits/commits,200,2026-10-26T07:24:38Z,ok: REST API endpoints for commits - GitHub Docs
+jimenez2024swebench,crossref_search,https://api.crossref.org/works?query.bibliographic=SWE-bench%3A+Can+Language+Models+Resolve+Real-World+GitHub+Issues%3F&rows=5&mailto=sariasaif934%40gmail.com&query.author=Jimenez,200,2026-10-26T07:24:41Z,5 hits
+jimenez2024swebench,arxiv_id,http://export.arxiv.org/api/query?id_list=2310.06770,200,2026-10-26T07:24:45Z,ok: SWE-bench: Can Language Models Resolve Real-World GitHub Issues?
+lee2025metamon,crossref_doi,https://api.crossref.org/works/10.1109%2FLLM4Code66737.2025.00020?mailto=sariasaif934@gmail.com,200,2026-10-26T07:24:46Z,ok: Metamon: Finding Inconsistencies between Program Documentation and Behavior usin
+liu2024lostmiddle,crossref_doi,https://api.crossref.org/works/10.1162%2Ftacl_a_00638?mailto=sariasaif934@gmail.com,200,2026-10-26T07:24:47Z,ok: Lost in the Middle: How Language Models Use Long Contexts
+liu2024repobench,crossref_search,https://api.crossref.org/works?query.bibliographic=RepoBench%3A+Benchmarking+Repository-Level+Code+Auto-Completion+Systems&rows=5&mailto=sariasaif934%40gmail.com&query.author=Liu,200,2026-10-26T07:24:50Z,5 hits
+liu2024repobench,arxiv_id,http://export.arxiv.org/api/query?id_list=2306.03091,200,2026-10-26T07:24:54Z,ok: RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems
+macke2024documentation,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2024.findings-naacl.66?mailto=sariasaif934@gmail.com,200,2026-10-26T07:24:55Z,ok: Testing the Effect of Code Documentation on Large Language Model Code Understand
+github2026requests,http_get,https://github.com/psf/requests,200,2026-10-26T07:24:57Z,"ok: GitHub - psf/requests: A simple, yet elegant, HTTP library. · GitHub"
+github2026click,http_get,https://github.com/pallets/click,200,2026-10-26T07:24:59Z,ok: GitHub - pallets/click: Python composable command line interface toolkit · GitHu
+github2026httpx,http_get,https://github.com/encode/httpx,200,2026-10-26T07:25:00Z,ok: GitHub - encode/httpx: A next generation HTTP client for Python. 🦋 · GitHub
+miniswe2026docs,http_get,https://mini-swe-agent.com/latest/quickstart/,200,2026-10-26T07:25:01Z,ok: Quick start - mini-SWE-agent documentation
+miniswe2026docs,http_get,https://mini-swe-agent.com/latest/usage/mini/,200,2026-10-26T07:25:02Z,ok: mini - mini-SWE-agent documentation
+tan2024outdated,crossref_doi,https://api.crossref.org/works/10.1007%2Fs10664-023-10397-6?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:04Z,ok: Detecting outdated code element references in software repository documentation
+wu2024repoformer,crossref_search,https://api.crossref.org/works?query.bibliographic=Repoformer%3A+Selective+Retrieval+for+Repository-Level+Code+Completion&rows=5&mailto=sariasaif934%40gmail.com&query.author=Wu,200,2026-10-26T07:25:07Z,5 hits
+wu2024repoformer,arxiv_id,http://export.arxiv.org/api/query?id_list=2403.10059,200,2026-10-26T07:25:10Z,ok: Repoformer: Selective Retrieval for Repository-Level Code Completion
+yang2024sweagent,crossref_search,https://api.crossref.org/works?query.bibliographic=SWE-agent%3A+Agent-Computer+Interfaces+Enable+Automated+Software+Engineering&rows=5&mailto=sariasaif934%40gmail.com&query.author=Yang,200,2026-10-26T07:25:13Z,5 hits
+yang2024sweagent,arxiv_id,http://export.arxiv.org/api/query?id_list=2405.15793,200,2026-10-26T07:25:17Z,ok: SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering
+zhang2023repocoder,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2023.emnlp-main.151?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:18Z,ok: RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Gene
+zhang2026sweexplore,crossref_search,https://api.crossref.org/works?query.bibliographic=SWE-Explore%3A+Benchmarking+How+Coding+Agents+Explore+Repositories&rows=5&mailto=sariasaif934%40gmail.com&query.author=Zhang,200,2026-10-26T07:25:20Z,5 hits
+zhang2026sweexplore,arxiv_id,http://export.arxiv.org/api/query?id_list=2606.07297,200,2026-10-26T07:25:24Z,ok: SWE-Explore: Benchmarking How Coding Agents Explore Repositories
+panthaplackel2021jit,crossref_doi,https://api.crossref.org/works/10.1609%2Faaai.v35i1.16119?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:25Z,ok: Deep Just-In-Time Inconsistency Detection Between Comments and Source Code
+panthaplackel2020update,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2020.acl-main.168?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:26Z,ok: Learning to Update Natural Language Comments Based on Code Changes
+wen2019inconsistencies,crossref_doi,https://api.crossref.org/works/10.1109%2FICPC.2019.00019?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:27Z,ok: A Large-Scale Empirical Study on Code-Comment Inconsistencies
+ratol2017fragile,crossref_doi,https://api.crossref.org/works/10.1109%2FASE.2017.8115624?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:28Z,ok: Detecting fragile comments
+liu2021obsolete,crossref_doi,https://api.crossref.org/works/10.1109%2FTSE.2021.3138909?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:29Z,ok: Just-In-Time Obsolete Comment Detection and Update
+aghajani2019issues,crossref_doi,https://api.crossref.org/works/10.1109%2FICSE.2019.00122?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:31Z,ok: Software Documentation Issues Unveiled
+aghajani2020practitioners,crossref_doi,https://api.crossref.org/works/10.1145%2F3377811.3380405?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:32Z,ok: Software documentation
+fluri2007coevolve,crossref_doi,https://api.crossref.org/works/10.1109%2FWCRE.2007.21?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:33Z,ok: Do Code and Comments Co-Evolve? On the Relation between Source Code and Comment 
+zhong2013apidoc,crossref_doi,https://api.crossref.org/works/10.1145%2F2509136.2509523?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:34Z,ok: Detecting API documentation errors
+tan2007icomment,crossref_doi,https://api.crossref.org/works/10.1145%2F1294261.1294276?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:35Z,ok: /*icomment
+lu2022reacc,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2022.acl-long.431?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:36Z,ok: ReACC: A Retrieval-Augmented Code Completion Framework
+shrivastava2023repoprompt,crossref_search,https://api.crossref.org/works?query.bibliographic=Repository-Level+Prompt+Generation+for+Large+Language+Models+of+Code&rows=5&mailto=sariasaif934%40gmail.com&query.author=Shrivastava,200,2026-10-26T07:25:39Z,5 hits
+shrivastava2023repoprompt,arxiv_id,http://export.arxiv.org/api/query?id_list=2206.12839,200,2026-10-26T07:25:42Z,ok: Repository-Level Prompt Generation for Large Language Models of Code
+ding2023crosscodeeval,crossref_search,https://api.crossref.org/works?query.bibliographic=CrossCodeEval%3A+A+Diverse+and+Multilingual+Benchmark+for+Cross-File+Code+Completion&rows=5&mailto=sariasaif934%40gmail.com&query.author=Ding,200,2026-10-26T07:25:45Z,5 hits
+ding2023crosscodeeval,arxiv_id,http://export.arxiv.org/api/query?id_list=2310.11248,200,2026-10-26T07:25:49Z,ok: CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completi
+shi2023distracted,crossref_search,https://api.crossref.org/works?query.bibliographic=Large+Language+Models+Can+Be+Easily+Distracted+by+Irrelevant+Context&rows=5&mailto=sariasaif934%40gmail.com&query.author=Shi,200,2026-10-26T07:25:51Z,5 hits
+shi2023distracted,arxiv_id,http://export.arxiv.org/api/query?id_list=2302.00093,200,2026-10-26T07:25:55Z,ok: Large Language Models Can Be Easily Distracted by Irrelevant Context
+levy2024sametask,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2024.acl-long.818?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:57Z,"ok: Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance "
+bai2024longbench,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2024.acl-long.172?mailto=sariasaif934@gmail.com,200,2026-10-26T07:25:58Z,"ok: LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding"
+wang2024openhands,crossref_search,https://api.crossref.org/works?query.bibliographic=OpenHands%3A+An+Open+Platform+for+AI+Software+Developers+as+Generalist+Agents&rows=5&mailto=sariasaif934%40gmail.com&query.author=Wang,200,2026-10-26T07:26:00Z,5 hits
+wang2024openhands,arxiv_id,http://export.arxiv.org/api/query?id_list=2407.16741,200,2026-10-26T07:26:04Z,ok: OpenHands: An Open Platform for AI Software Developers as Generalist Agents
+xia2024agentless,crossref_search,https://api.crossref.org/works?query.bibliographic=Agentless%3A+Demystifying+LLM-based+Software+Engineering+Agents&rows=5&mailto=sariasaif934%40gmail.com&query.author=Xia,200,2026-10-26T07:26:07Z,5 hits
+xia2024agentless,arxiv_id,http://export.arxiv.org/api/query?id_list=2407.01489,200,2026-10-26T07:26:12Z,ok: Agentless: Demystifying LLM-based Software Engineering Agents
+yang2024swebenchmm,crossref_search,https://api.crossref.org/works?query.bibliographic=SWE-bench+Multimodal%3A+Do+AI+Systems+Generalize+to+Visual+Software+Domains%3F&rows=5&mailto=sariasaif934%40gmail.com&query.author=Yang,200,2026-10-26T07:26:14Z,5 hits
+yang2024swebenchmm,arxiv_id,http://export.arxiv.org/api/query?id_list=2410.03859,200,2026-10-26T07:26:19Z,ok: SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?
+yang2025swesmith,crossref_search,https://api.crossref.org/works?query.bibliographic=SWE-smith%3A+Scaling+Data+for+Software+Engineering+Agents&rows=5&mailto=sariasaif934%40gmail.com&query.author=Yang,200,2026-10-26T07:26:22Z,5 hits
+yang2025swesmith,arxiv_id,http://export.arxiv.org/api/query?id_list=2504.21798,200,2026-10-26T07:26:25Z,ok: SWE-smith: Scaling Data for Software Engineering Agents
+zhang2024autocoderover,crossref_doi,https://api.crossref.org/works/10.1145%2F3650212.3680384?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:28Z,ok: AutoCodeRover: Autonomous Program Improvement
+bairi2024codeplan,crossref_doi,https://api.crossref.org/works/10.1145%2F3643757?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:29Z,ok: CodePlan: Repository-Level Coding using LLMs and Planning
+luo2024repoagent,crossref_doi,https://api.crossref.org/works/10.18653%2Fv1%2F2024.emnlp-demo.46?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:30Z,ok: RepoAgent: An LLM-Powered Open-Source Framework for Repository-level Code Docume
+nam2024understanding,crossref_doi,https://api.crossref.org/works/10.1145%2F3597503.3639187?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:32Z,ok: Using an LLM to Help With Code Understanding
+dagenais2010devdocs,crossref_doi,https://api.crossref.org/works/10.1145%2F1882291.1882312?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:33Z,ok: Creating and evolving developer documentation
+lethbridge2003docs,crossref_doi,https://api.crossref.org/works/10.1109%2FMS.2003.1241364?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:34Z,ok: How software engineers use documentation: the state of the practice
+wohlin2012experimentation,crossref_doi,https://api.crossref.org/works/10.1007%2F978-3-642-29044-2?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:35Z,ok: Experimentation in Software Engineering
+efron1993bootstrap,crossref_doi,https://api.crossref.org/works/10.1007%2F978-1-4899-4541-9?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:37Z,ok: An Introduction to the Bootstrap
+davison1997bootstrap,crossref_doi,https://api.crossref.org/works/10.1017%2FCBO9780511802843?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:38Z,ok: Bootstrap Methods and their Application
+robertson2009bm25,crossref_doi,https://api.crossref.org/works/10.1561%2F1500000019?mailto=sariasaif934@gmail.com,200,2026-10-26T07:26:39Z,ok: The Probabilistic Relevance Framework: BM25 and Beyond
+hui2024qwen25coder,crossref_search,https://api.crossref.org/works?query.bibliographic=Qwen2.5-Coder+Technical+Report&rows=5&mailto=sariasaif934%40gmail.com&query.author=Hui,200,2026-10-26T07:26:43Z,5 hits
+hui2024qwen25coder,arxiv_id,http://export.arxiv.org/api/query?id_list=2409.12186,200,2026-10-26T07:26:47Z,ok: Qwen2.5-Coder Technical Report
+ollama2026docs,http_get,https://docs.ollama.com/,200,2026-10-26T07:26:48Z,ok: Ollama documentation - Ollama
+ollama2026docs,http_get,https://github.com/ollama/ollama/blob/main/docs/api.md,200,2026-10-26T07:26:50Z,ok: ollama/docs/api.md at main · ollama/ollama · GitHub
+lewis2020rag,crossref_search,https://api.crossref.org/works?query.bibliographic=Retrieval-Augmented+Generation+for+Knowledge-Intensive+NLP+Tasks&rows=5&mailto=sariasaif934%40gmail.com&query.author=Lewis,200,2026-10-26T07:26:52Z,5 hits
+lewis2020rag,arxiv_id,http://export.arxiv.org/api/query?id_list=2005.11401,200,2026-10-26T07:26:55Z,ok: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+zhou2023docprompting,crossref_search,https://api.crossref.org/works?query.bibliographic=DocPrompting%3A+Generating+Code+by+Retrieving+the+Docs&rows=5&mailto=sariasaif934%40gmail.com&query.author=Zhou,200,2026-10-26T07:26:58Z,5 hits
+zhou2023docprompting,arxiv_id,http://export.arxiv.org/api/query?id_list=2207.05987,200,2026-10-26T07:27:01Z,ok: DocPrompting: Generating Code by Retrieving the Docs
+hsieh2024ruler,crossref_search,https://api.crossref.org/works?query.bibliographic=RULER%3A+What%27s+the+Real+Context+Size+of+Your+Long-Context+Language+Models%3F&rows=5&mailto=sariasaif934%40gmail.com&query.author=Hsieh,200,2026-10-26T07:27:04Z,5 hits
+hsieh2024ruler,arxiv_id,http://export.arxiv.org/api/query?id_list=2404.06654,200,2026-10-26T07:27:07Z,ok: RULER: What's the Real Context Size of Your Long-Context Language Models?
+wang2024codeact,crossref_search,https://api.crossref.org/works?query.bibliographic=Executable+Code+Actions+Elicit+Better+LLM+Agents&rows=5&mailto=sariasaif934%40gmail.com&query.author=Wang,200,2026-10-26T07:27:10Z,5 hits
+wang2024codeact,arxiv_id,http://export.arxiv.org/api/query?id_list=2402.01030,200,2026-10-26T07:27:14Z,ok: Executable Code Actions Elicit Better LLM Agents
+ahmed2022fewshot,crossref_doi,https://api.crossref.org/works/10.1145%2F3551349.3559555?mailto=sariasaif934@gmail.com,200,2026-10-26T07:27:15Z,ok: Few-shot training LLMs for project-specific code-summarization
+ibrahim2012comment,crossref_doi,https://api.crossref.org/works/10.1016%2Fj.jss.2011.09.019?mailto=sariasaif934@gmail.com,200,2026-10-26T07:27:17Z,ok: On the relationship between comment update practices and Software Bugs
+jimenez2024swebench,venue_page,https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html,200,2026-10-26T07:27:20Z,page title: SWE-bench: Can Language Models Resolve Real-world Github Issues? | accepted=True
+liu2024repobench,venue_page,https://proceedings.iclr.cc/paper_files/paper/2024/hash/d191ba4c8923ed8fd8935b7c98658b5f-Abstract-Conference.html,200,2026-10-26T07:27:22Z,page title: RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems | accepted=True
+wu2024repoformer,venue_page,https://proceedings.mlr.press/v235/wu24a.html,200,2026-10-26T07:27:23Z,page title: Repoformer: Selective Retrieval for Repository-Level Code Completion | accepted=True
+shrivastava2023repoprompt,venue_page,https://proceedings.mlr.press/v202/shrivastava23a.html,200,2026-10-26T07:27:24Z,page title: Repository-Level Prompt Generation for Large Language Models of Code | accepted=True
+shi2023distracted,venue_page,https://proceedings.mlr.press/v202/shi23a.html,200,2026-10-26T07:27:25Z,page title: Large Language Models Can Be Easily Distracted by Irrelevant Context | accepted=True
+wang2024codeact,venue_page,https://proceedings.mlr.press/v235/wang24h.html,200,2026-10-26T07:27:25Z,page title: Executable Code Actions Elicit Better LLM Agents | accepted=True
+lewis2020rag,venue_page,https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html,200,2026-10-26T07:27:27Z,page title: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | accepted=True
+zhou2023docprompting,venue_page,https://openreview.net/forum?id=ZTCxT2t2Ru,200,2026-10-26T07:27:29Z,page title: Verifying your browser | OpenReview | accepted=False
+zhou2023docprompting,openreview_api,https://api2.openreview.net/notes?forum=ZTCxT2t2Ru,403,2026-10-26T07:27:31Z,HTTP Error 403: Forbidden | accepted=False
+wang2024openhands,venue_page,https://openreview.net/forum?id=OJd3ayDDoF,200,2026-10-26T07:27:33Z,page title: Verifying your browser | OpenReview | accepted=False
+wang2024openhands,openreview_api,https://api2.openreview.net/notes?forum=OJd3ayDDoF,403,2026-10-26T07:27:34Z,HTTP Error 403: Forbidden | accepted=False
+yang2024swebenchmm,venue_page,https://openreview.net/forum?id=riTiq3i21b,200,2026-10-26T07:27:36Z,page title: Verifying your browser | OpenReview | accepted=False
+yang2024swebenchmm,openreview_api,https://api2.openreview.net/notes?forum=riTiq3i21b,403,2026-10-26T07:27:37Z,HTTP Error 403: Forbidden | accepted=False
+hsieh2024ruler,venue_page,https://openreview.net/forum?id=kIoBbc76Sy,200,2026-10-26T07:27:40Z,page title: Verifying your browser | OpenReview | accepted=False
+hsieh2024ruler,openreview_api,https://api2.openreview.net/notes?forum=kIoBbc76Sy,403,2026-10-26T07:27:41Z,HTTP Error 403: Forbidden | accepted=False
+yang2024sweagent,venue_page,https://papers.nips.cc/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html,200,2026-10-26T07:27:43Z,page title: SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering | accepted=True

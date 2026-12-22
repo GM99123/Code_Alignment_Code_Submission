@@ -1,0 +1,102 @@
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+ifeq ($(QTILE_CI_PYTHON),)
+UV_PYTHON_ARG =
+else
+UV_PYTHON_ARG = --python=$(QTILE_CI_PYTHON)
+endif
+
+ifeq ($(QTILE_CI_BACKEND),)
+PYTEST_BACKEND_ARG =
+else
+PYTEST_BACKEND_ARG = --backend=$(QTILE_CI_BACKEND)
+endif
+
+TEST_RUNNER = python3 -m pytest
+ifeq ($(GITHUB_ACTIONS),true)
+TEST_RUNNER = coverage run -m pytest
+endif
+
+.PHONY: help
+help: ## Show this help
+	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "\033[1m%-15s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+.PHONY: deps
+deps: ## Install all of qtile's dependencies.
+	uv sync $(UV_PYTHON_ARG) --all-extras
+
+.PHONY: check
+check: deps ## Run the test suite on the latest python
+	uv run ./libqtile/backend/wayland/cffi/build.py --debug
+	uv run $(UV_PYTHON_ARG) $(TEST_RUNNER) $(PYTEST_BACKEND_ARG); \
+	TEST_RESULT=$$?; \
+	if [ "$$GITHUB_ACTIONS" = "true" ]; then \
+		echo "=== Backtraces ==="; \
+		for corefile in coredumps/core*; do \
+			[ -f "$$corefile" ] && gdb -batch -ex "bt full" -c "$$corefile"; \
+		done; \
+	fi; \
+	if [ $$TEST_RESULT -ne 0 ]; then exit $$TEST_RESULT; fi
+	uv run coverage combine -q
+	uv run coverage report -m
+	uv run coverage xml
+	if [ "$$GITHUB_ACTIONS" = "true" ]; then \
+		uv tool run coveralls --service=github || true; \
+	fi
+
+TTY := $(shell [ -t 0 ] && echo "-t")
+DOCKER_RUN = docker run --rm --init -i $(TTY) \
+	-v $(PWD):/workspace:z \
+	-e USER_UID=$$(id -u) \
+	-e USER_GID=$$(id -g) \
+	-e HOME=/workspace \
+	--env-file <(env) \
+	qtile-ci
+
+.PHONY: ci-check
+ci-check: ## Run the test suite in the docker ci container
+	$(DOCKER_RUN) make check
+
+.PHONY: ci-bash
+ci-bash: ## Run the test suite in the docker ci container
+	$(DOCKER_RUN) bash
+
+.PHONY: docs
+docs: deps ## Run the sphinx build for the html docs.
+	uv run $(MAKE) -C docs html
+
+.PHONY: check-packaging
+check-packaging:  ## Check that the packaging is sane
+	uv run $(UV_PYTHON_ARG) check-manifest
+	uv run $(UV_PYTHON_ARG) python3 -m build --sdist .
+	uv run $(UV_PYTHON_ARG) twine check dist/*
+
+.PHONY: lint
+lint: ## Check the source code
+	pre-commit run -a
+
+.PHONY: clean
+clean: ## Clean generated files
+	-rm -rf dist qtile.egg-info docs/_build build/ .mypy_cache/ \
+	.pytest_cache/ .eggs/ libqtile/backend/wayland/cffi/.build/ \
+	libqtile/backend/wayland/qw/{build,proto}/ test/wayland_clients/bin/
+
+.PHONY: update-flake
+update-flake: ## Update the Nix flake.lock file, requires Nix installed with flake support, see: https://nixos.wiki/wiki/Flakes
+	nix flake update
+
+.PHONY: build-wayland
+build-wayland: ## Build wayland backend
+	@python libqtile/backend/wayland/cffi/build.py
+
+.PHONY: build-wayland-debug
+build-wayland-debug: ## Build wayland backend with debug symbols
+	@echo "Building wayland backend with debug symbols."
+	@python libqtile/backend/wayland/cffi/build.py --debug
+
+.PHONY: build-wayland-asan
+build-wayland-asan: ## Build wayland backend with address sanitisation support.
+	@echo "Building wayland backend with address sanitisation support."
+	@echo "When starting qtile, you'll need to set 'LD_PRELOAD=$(gcc -print-file-name=libasan.so)' first."
+	@python libqtile/backend/wayland/cffi/build.py --asan

@@ -1,0 +1,487 @@
+{
+ "strategy": "lexical",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5976,
+ "candidate_files": 43,
+ "changed_code_included": [
+  {
+   "path": "src/pdm/cli/commands/outdated.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/cli/test_outdated.py",
+   "rank": 0,
+   "estimated_tokens": 702,
+   "truncated": false,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "src/pdm/cli/commands/outdated.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/cli/test_outdated.py",
+   "rank": 0,
+   "estimated_tokens": 702,
+   "truncated": false,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "rank": 1,
+   "estimated_tokens": 4081,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "CHANGELOG.md",
+   "score": 227.313,
+   "components": {
+    "bm25": 227.313,
+    "matched_query_terms": 73
+   },
+   "rank": 1,
+   "selection": "truncated"
+  },
+  {
+   "path": "docs/usage/dependency.md",
+   "score": 203.927,
+   "components": {
+    "bm25": 203.927,
+    "matched_query_terms": 35
+   },
+   "rank": 2,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/lockfile.md",
+   "score": 161.7261,
+   "components": {
+    "bm25": 161.7261,
+    "matched_query_terms": 32
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "AGENTS.md",
+   "score": 157.0556,
+   "components": {
+    "bm25": 157.0556,
+    "matched_query_terms": 25
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/config.md",
+   "score": 151.5651,
+   "components": {
+    "bm25": 151.5651,
+    "matched_query_terms": 29
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/write.md",
+   "score": 151.4354,
+   "components": {
+    "bm25": 151.4354,
+    "matched_query_terms": 23
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/advanced.md",
+   "score": 145.5884,
+   "components": {
+    "bm25": 145.5884,
+    "matched_query_terms": 25
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/pep582.md",
+   "score": 128.8796,
+   "components": {
+    "bm25": 128.8796,
+    "matched_query_terms": 23
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/index.md",
+   "score": 115.0575,
+   "components": {
+    "bm25": 115.0575,
+    "matched_query_terms": 21
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "score": 108.8528,
+   "components": {
+    "bm25": 108.8528,
+    "matched_query_terms": 21
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/scripts.md",
+   "score": 108.1843,
+   "components": {
+    "bm25": 108.1843,
+    "matched_query_terms": 26
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/reference/pep621.md",
+   "score": 103.7971,
+   "components": {
+    "bm25": 103.7971,
+    "matched_query_terms": 19
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/project.md",
+   "score": 101.2156,
+   "components": {
+    "bm25": 101.2156,
+    "matched_query_terms": 22
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/venv.md",
+   "score": 97.6154,
+   "components": {
+    "bm25": 97.6154,
+    "matched_query_terms": 20
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.md",
+   "score": 87.3359,
+   "components": {
+    "bm25": 87.3359,
+    "matched_query_terms": 18
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README_zh.md",
+   "score": 67.9566,
+   "components": {
+    "bm25": 67.9566,
+    "matched_query_terms": 11
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/workspace.md",
+   "score": 66.8033,
+   "components": {
+    "bm25": 66.8033,
+    "matched_query_terms": 13
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/hooks.md",
+   "score": 65.6346,
+   "components": {
+    "bm25": 65.6346,
+    "matched_query_terms": 16
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/publish.md",
+   "score": 62.1962,
+   "components": {
+    "bm25": 62.1962,
+    "matched_query_terms": 14
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/lock-targets.md",
+   "score": 55.8756,
+   "components": {
+    "bm25": 55.8756,
+    "matched_query_terms": 12
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "SECURITY.md",
+   "score": 53.9262,
+   "components": {
+    "bm25": 53.9262,
+    "matched_query_terms": 9
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3904.feature.md",
+   "score": 37.1001,
+   "components": {
+    "bm25": 37.1001,
+    "matched_query_terms": 6
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/template.md",
+   "score": 36.1341,
+   "components": {
+    "bm25": 36.1341,
+    "matched_query_terms": 8
+   },
+   "rank": 23,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/reference/build.md",
+   "score": 26.6271,
+   "components": {
+    "bm25": 26.6271,
+    "matched_query_terms": 6
+   },
+   "rank": 24,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/uv.md",
+   "score": 23.39,
+   "components": {
+    "bm25": 23.39,
+    "matched_query_terms": 6
+   },
+   "rank": 25,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/changelog.md",
+   "score": 22.2692,
+   "components": {
+    "bm25": 22.2692,
+    "matched_query_terms": 3
+   },
+   "rank": 26,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/reference/api.md",
+   "score": 20.064,
+   "components": {
+    "bm25": 20.064,
+    "matched_query_terms": 4
+   },
+   "rank": 27,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "src/pdm/cli/templates/default/README.md",
+   "score": 15.1061,
+   "components": {
+    "bm25": 15.1061,
+    "matched_query_terms": 3
+   },
+   "rank": 28,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/fixtures.md",
+   "score": 14.6758,
+   "components": {
+    "bm25": 14.6758,
+    "matched_query_terms": 3
+   },
+   "rank": 29,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3895.bugfix.md",
+   "score": 10.8313,
+   "components": {
+    "bm25": 10.8313,
+    "matched_query_terms": 2
+   },
+   "rank": 30,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3902.bugfix.md",
+   "score": 9.0981,
+   "components": {
+    "bm25": 9.0981,
+    "matched_query_terms": 3
+   },
+   "rank": 31,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-src-package/README.md",
+   "score": 6.1503,
+   "components": {
+    "bm25": 6.1503,
+    "matched_query_terms": 1
+   },
+   "rank": 32,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/2472.doc.md",
+   "score": 5.4001,
+   "components": {
+    "bm25": 5.4001,
+    "matched_query_terms": 2
+   },
+   "rank": 33,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3903.bugfix.md",
+   "score": 3.7547,
+   "components": {
+    "bm25": 3.7547,
+    "matched_query_terms": 1
+   },
+   "rank": 34,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/benchmark.md",
+   "score": 2.6975,
+   "components": {
+    "bm25": 2.6975,
+    "matched_query_terms": 1
+   },
+   "rank": 35,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/test-monorepo/README.md",
+   "score": 2.3745,
+   "components": {
+    "bm25": 2.3745,
+    "matched_query_terms": 1
+   },
+   "rank": 36,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/contributing.md",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 37,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-module/README.md",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 38,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-package/README.md",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 39,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-parent-package/README.md",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 40,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/flit-demo/README.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 41,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/test-hatch-static/README.md",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 42,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/test-setuptools/README.md",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 43,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

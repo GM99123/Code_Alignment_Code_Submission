@@ -1,0 +1,277 @@
+{
+ "strategy": "lexical",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5980,
+ "candidate_files": 22,
+ "changed_code_included": [
+  {
+   "path": "thinc/backends/_custom_kernels.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "thinc/backends/ops.py",
+   "rank": 0,
+   "estimated_tokens": 1190,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "thinc/backends/_custom_kernels.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "thinc/backends/ops.py",
+   "rank": 0,
+   "estimated_tokens": 1190,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "website/docs/api-backends.md",
+   "rank": 1,
+   "estimated_tokens": 3597,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "website/docs/api-backends.md",
+   "score": 662.1043,
+   "components": {
+    "bm25": 662.1043,
+    "matched_query_terms": 67
+   },
+   "rank": 1,
+   "selection": "truncated"
+  },
+  {
+   "path": "website/docs/api-layers.md",
+   "score": 380.4998,
+   "components": {
+    "bm25": 380.4998,
+    "matched_query_terms": 49
+   },
+   "rank": 2,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-types.md",
+   "score": 234.9366,
+   "components": {
+    "bm25": 234.9366,
+    "matched_query_terms": 27
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-sequences.md",
+   "score": 194.6892,
+   "components": {
+    "bm25": 194.6892,
+    "matched_query_terms": 24
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-models.md",
+   "score": 189.9347,
+   "components": {
+    "bm25": 189.9347,
+    "matched_query_terms": 33
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-type-checking.md",
+   "score": 184.6959,
+   "components": {
+    "bm25": 184.6959,
+    "matched_query_terms": 24
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/concept.md",
+   "score": 142.2439,
+   "components": {
+    "bm25": 142.2439,
+    "matched_query_terms": 20
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-model.md",
+   "score": 137.832,
+   "components": {
+    "bm25": 137.832,
+    "matched_query_terms": 21
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/index.md",
+   "score": 115.7645,
+   "components": {
+    "bm25": 115.7645,
+    "matched_query_terms": 16
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/backprop101.md",
+   "score": 102.8012,
+   "components": {
+    "bm25": 102.8012,
+    "matched_query_terms": 19
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-training.md",
+   "score": 99.8256,
+   "components": {
+    "bm25": 99.8256,
+    "matched_query_terms": 16
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-config.md",
+   "score": 81.1253,
+   "components": {
+    "bm25": 81.1253,
+    "matched_query_terms": 13
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-loss.md",
+   "score": 78.3687,
+   "components": {
+    "bm25": 78.3687,
+    "matched_query_terms": 9
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-initializers.md",
+   "score": 76.8749,
+   "components": {
+    "bm25": 76.8749,
+    "matched_query_terms": 12
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-schedules.md",
+   "score": 75.4687,
+   "components": {
+    "bm25": 75.4687,
+    "matched_query_terms": 8
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-frameworks.md",
+   "score": 59.8083,
+   "components": {
+    "bm25": 59.8083,
+    "matched_query_terms": 11
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-util.md",
+   "score": 53.7824,
+   "components": {
+    "bm25": 53.7824,
+    "matched_query_terms": 10
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.md",
+   "score": 44.5104,
+   "components": {
+    "bm25": 44.5104,
+    "matched_query_terms": 7
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/README.md",
+   "score": 34.4724,
+   "components": {
+    "bm25": 34.4724,
+    "matched_query_terms": 6
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-config.md",
+   "score": 32.4825,
+   "components": {
+    "bm25": 32.4825,
+    "matched_query_terms": 6
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-optimizers.md",
+   "score": 28.433,
+   "components": {
+    "bm25": 28.433,
+    "matched_query_terms": 5
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/install.md",
+   "score": 12.2595,
+   "components": {
+    "bm25": 12.2595,
+    "matched_query_terms": 2
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

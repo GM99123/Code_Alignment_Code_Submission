@@ -1,0 +1,28 @@
+{
+ "protocol_version": "1.0",
+ "frozen_utc": "2026-10-26T07:06:45.072607Z",
+ "mini_swe_agent_version": "2.4.6",
+ "model_name": "ollama/qwen2.5-coder:7b",
+ "api_base": null,
+ "temperature": 0.0,
+ "max_tokens": 700,
+ "step_limit": 14,
+ "wall_time_limit_seconds": 900,
+ "context_budget_estimated_tokens": 6000,
+ "strategies": [
+  "baseline",
+  "lexical",
+  "dependency"
+ ],
+ "repetitions": 1,
+ "order_balancing": "Latin square over strategies per (case, repetition); cases iterated in manifest order; repetitions outermost",
+ "system_template_sha256": "109e5469ae7f88a36cb3b5e70081f2514fd24d7b9bf2f5e22d922482147c1c9e",
+ "instance_template_sha256": "517003631415f213897583d5f6faeb308d17f577a845097a4f220574f2f304ca",
+ "task_text_sha256": "29359e143ed8027065efb936f7fef3af5a11bbb752cf6ea8b45e060293880570",
+ "evidence_visibility": "selected context only (strategy output); editable docs = documentation files inside the selected context",
+ "scoring": "file P/R/F1 over documents whose content changed; exact gold match; changed-line P/R/F1; token-F1; collateral lines; usage from trajectory",
+ "label": "dev_warmup",
+ "cases": [
+  "DEV__agronholm__anyio__1a43476df1fc"
+ ]
+}

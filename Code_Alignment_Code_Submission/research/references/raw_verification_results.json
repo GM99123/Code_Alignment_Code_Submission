@@ -1,0 +1,3214 @@
+[
+  {
+    "candidate": {
+      "key": "dau2024docchecker",
+      "group": "draft",
+      "draft_text": "Dau, A., Guo, J.L.C. and Bui, N. (2024) DocChecker ... EACL 2024 System Demonstrations, pp. 187-194. https://doi.org/10.18653/v1/2024.eacl-demo.20",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Dau, A.",
+        "Guo, J.L.C.",
+        "Bui, N."
+      ],
+      "title": "DocChecker: Bootstrapping Code Large Language Model for Detecting and Resolving Code-Comment Inconsistencies",
+      "container": "EACL 2024 System Demonstrations",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.eacl-demo.20",
+      "relevance": "Code LLM tool that detects and repairs code-comment inconsistencies, the closest existing automated approach to the alignment task studied in this thesis."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "DocChecker: Bootstrapping Code Large Language Model for Detecting and Resolving Code-Comment Inconsistencies",
+      "title_main": "DocChecker: Bootstrapping Code Large Language Model for Detecting and Resolving Code-Comment Inconsistencies",
+      "container": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.eacl-demo.20",
+      "authors": [
+        {
+          "family": "Dau",
+          "given": "Anh"
+        },
+        {
+          "family": "Guo",
+          "given": "Jin L.c."
+        },
+        {
+          "family": "Bui",
+          "given": "Nghi"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "187-194",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2024.eacl-demo.20",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "DocChecker: Bootstrapping Code Large Language Model for Detecting and Resolving Code-Comment Inconsistencies",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:24:35Z"
+  },
+  {
+    "candidate": {
+      "key": "cheng2024dataflow",
+      "group": "draft",
+      "draft_text": "Cheng, W., Wu, Y. and Hu, W. (2024) Dataflow-Guided Retrieval Augmentation for Repository-Level Code Completion, ACL 2024, pp. 7957-7977. https://doi.org/10.18653/v1/2024.acl-long.431",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Cheng, W.",
+        "Wu, Y.",
+        "Hu, W."
+      ],
+      "title": "Dataflow-Guided Retrieval Augmentation for Repository-Level Code Completion",
+      "container": "ACL 2024",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.acl-long.431",
+      "relevance": "Uses dataflow structure to select cross-file context, motivating the dependency-aware context strategy."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Dataflow-Guided Retrieval Augmentation for Repository-Level Code Completion",
+      "title_main": "Dataflow-Guided Retrieval Augmentation for Repository-Level Code Completion",
+      "container": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.acl-long.431",
+      "authors": [
+        {
+          "family": "Cheng",
+          "given": "Wei"
+        },
+        {
+          "family": "Wu",
+          "given": "Yuhan"
+        },
+        {
+          "family": "Hu",
+          "given": "Wei"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "7957-7977",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2024.acl-long.431",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Dataflow-Guided Retrieval Augmentation for Repository-Level Code Completion",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:24:36Z"
+  },
+  {
+    "candidate": {
+      "key": "github2026commitsapi",
+      "group": "draft",
+      "draft_text": "GitHub (2026) REST API endpoints for commits; Compare two commits. https://docs.github.com/en/rest/commits/commits",
+      "type": "web",
+      "authors_raw": [
+        "GitHub"
+      ],
+      "title": "REST API endpoints for commits",
+      "container": "GitHub Docs",
+      "year": 2026,
+      "url": "https://docs.github.com/en/rest/commits/commits",
+      "relevance": "Documents the commit and compare endpoints used to mine historical code-plus-documentation commits."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "REST API endpoints for commits",
+      "url": "https://docs.github.com/en/rest/commits/commits",
+      "year": 2026,
+      "authors": [
+        "GitHub"
+      ],
+      "container": "GitHub Docs",
+      "doi": null,
+      "arxiv": null,
+      "page_titles": [
+        "REST API endpoints for commits - GitHub Docs"
+      ],
+      "http_statuses": [
+        200
+      ]
+    },
+    "method": "http_get",
+    "matched_title": "REST API endpoints for commits - GitHub Docs",
+    "notes": [
+      "HTTP 200"
+    ],
+    "checked_utc": "2026-10-26T07:24:38Z"
+  },
+  {
+    "candidate": {
+      "key": "jimenez2024swebench",
+      "group": "draft",
+      "draft_text": "Jimenez, C.E. et al. (2024) SWE-bench: Can Language Models Resolve Real-world Github Issues?, ICLR 2024. https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Jimenez, C.E."
+      ],
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "container": "ICLR 2024",
+      "year": 2024,
+      "arxiv": "2310.06770",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
+      "relevance": "Establishes the paradigm of building agent benchmarks from real repository history, which the thesis adapts to documentation updates."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "container": "ICLR 2024",
+      "year": 2023,
+      "doi": null,
+      "arxiv": "2310.06770",
+      "authors": [
+        {
+          "full": "Carlos E. Jimenez"
+        },
+        {
+          "full": "John Yang"
+        },
+        {
+          "full": "Alexander Wettig"
+        },
+        {
+          "full": "Shunyu Yao"
+        },
+        {
+          "full": "Kexin Pei"
+        },
+        {
+          "full": "Ofir Press"
+        },
+        {
+          "full": "Karthik Narasimhan"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2310.06770",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "notes": [
+      "best Crossref search hit sim=0.49: 'Biomedical Language Models are Robust to Sub-optimal Tokenization'"
+    ],
+    "checked_utc": "2026-10-26T07:24:45Z"
+  },
+  {
+    "candidate": {
+      "key": "lee2025metamon",
+      "group": "draft",
+      "draft_text": "Lee, H., An, G. and Yoo, S. (2025) METAMON ... LLM4Code 2025, pp. 120-127. https://doi.org/10.1109/LLM4Code66737.2025.00020",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Lee, H.",
+        "An, G.",
+        "Yoo, S."
+      ],
+      "title": "METAMON: Finding Inconsistencies between Program Documentation and Behavior using Metamorphic LLM Queries",
+      "container": "LLM4Code 2025",
+      "year": 2025,
+      "doi": "10.1109/LLM4Code66737.2025.00020",
+      "relevance": "Finds documentation-behavior inconsistencies with metamorphic LLM queries, a complementary detection approach to history-based alignment."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Metamon: Finding Inconsistencies between Program Documentation and Behavior using Metamorphic LLM Queries",
+      "title_main": "Metamon: Finding Inconsistencies between Program Documentation and Behavior using Metamorphic LLM Queries",
+      "container": "2025 IEEE/ACM International Workshop on Large Language Models for Code (LLM4Code)",
+      "article_number": null,
+      "publisher": "IEEE",
+      "year": 2025,
+      "doi": "10.1109/llm4code66737.2025.00020",
+      "authors": [
+        {
+          "family": "Lee",
+          "given": "Hyeonseok"
+        },
+        {
+          "family": "An",
+          "given": "Gabin"
+        },
+        {
+          "family": "Yoo",
+          "given": "Shin"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "120-127",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/llm4code66737.2025.00020",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Metamon: Finding Inconsistencies between Program Documentation and Behavior using Metamorphic LLM Queries",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:24:46Z"
+  },
+  {
+    "candidate": {
+      "key": "liu2024lostmiddle",
+      "group": "draft",
+      "draft_text": "Liu, N.F. et al. (2024) Lost in the Middle: How Language Models Use Long Contexts, TACL 12, pp. 157-173. https://doi.org/10.1162/tacl_a_00638",
+      "type": "article",
+      "authors_raw": [
+        "Liu, N.F."
+      ],
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "container": "Transactions of the Association for Computational Linguistics",
+      "year": 2024,
+      "doi": "10.1162/tacl_a_00638",
+      "relevance": "Shows position-dependent degradation in long contexts, motivating evidence ordering and budget control in the agent."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "title_main": "Lost in the Middle: How Language Models Use Long Contexts",
+      "container": "Transactions of the Association for Computational Linguistics",
+      "article_number": null,
+      "publisher": "MIT Press",
+      "year": 2024,
+      "doi": "10.1162/tacl_a_00638",
+      "authors": [
+        {
+          "family": "Liu",
+          "given": "Nelson F."
+        },
+        {
+          "family": "Lin",
+          "given": "Kevin"
+        },
+        {
+          "family": "Hewitt",
+          "given": "John"
+        },
+        {
+          "family": "Paranjape",
+          "given": "Ashwin"
+        },
+        {
+          "family": "Bevilacqua",
+          "given": "Michele"
+        },
+        {
+          "family": "Petroni",
+          "given": "Fabio"
+        },
+        {
+          "family": "Liang",
+          "given": "Percy"
+        }
+      ],
+      "volume": "12",
+      "issue": null,
+      "page": "157-173",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1162/tacl_a_00638",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:24:47Z"
+  },
+  {
+    "candidate": {
+      "key": "liu2024repobench",
+      "group": "draft",
+      "draft_text": "Liu, T., Xu, C. and McAuley, J. (2024) RepoBench, ICLR 2024. https://proceedings.iclr.cc/paper_files/paper/2024/hash/d191ba4c8923ed8fd8935b7c98658b5f-Abstract-Conference.html",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Liu, T.",
+        "Xu, C.",
+        "McAuley, J."
+      ],
+      "title": "RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems",
+      "container": "ICLR 2024",
+      "year": 2024,
+      "arxiv": "2306.03091",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/d191ba4c8923ed8fd8935b7c98658b5f-Abstract-Conference.html",
+      "relevance": "Benchmark separating repository-level retrieval from completion, informing the retrieval-centric evaluation design."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems",
+      "container": "ICLR 2024",
+      "year": 2023,
+      "doi": null,
+      "arxiv": "2306.03091",
+      "authors": [
+        {
+          "full": "Tianyang Liu"
+        },
+        {
+          "full": "Canwen Xu"
+        },
+        {
+          "full": "Julian McAuley"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2306.03091",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems",
+    "notes": [
+      "best Crossref search hit sim=0.62: 'ArkRepoBench: A Repository-Level Code Completion Benchmark for HarmonyOS Development'"
+    ],
+    "checked_utc": "2026-10-26T07:24:54Z"
+  },
+  {
+    "candidate": {
+      "key": "macke2024documentation",
+      "group": "draft",
+      "draft_text": "Macke, W. and Doyle, M. (2024) Testing the Effect of Code Documentation on Large Language Model Code Understanding, Findings of NAACL 2024, pp. 1044-1050. https://doi.org/10.18653/v1/2024.findings-naacl.66",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Macke, W.",
+        "Doyle, M."
+      ],
+      "title": "Testing the Effect of Code Documentation on Large Language Model Code Understanding",
+      "container": "Findings of NAACL 2024",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.findings-naacl.66",
+      "relevance": "Empirically shows that incorrect documentation degrades LLM code understanding, which is the central cost of documentation drift."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Testing the Effect of Code Documentation on Large Language Model Code Understanding",
+      "title_main": "Testing the Effect of Code Documentation on Large Language Model Code Understanding",
+      "container": "Findings of the Association for Computational Linguistics: NAACL 2024",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.findings-naacl.66",
+      "authors": [
+        {
+          "family": "Macke",
+          "given": "William"
+        },
+        {
+          "family": "Doyle",
+          "given": "Michael"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "1044-1050",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2024.findings-naacl.66",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Testing the Effect of Code Documentation on Large Language Model Code Understanding",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:24:55Z"
+  },
+  {
+    "candidate": {
+      "key": "github2026requests",
+      "group": "draft",
+      "draft_text": "GitHub (2026a) Requests repository. https://github.com/psf/requests",
+      "type": "web",
+      "authors_raw": [
+        "GitHub"
+      ],
+      "title": "psf/requests",
+      "container": "GitHub",
+      "year": 2026,
+      "url": "https://github.com/psf/requests",
+      "relevance": "Subject repository used for benchmark instance mining."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "psf/requests",
+      "url": "https://github.com/psf/requests",
+      "year": 2026,
+      "authors": [
+        "GitHub"
+      ],
+      "container": "GitHub",
+      "doi": null,
+      "arxiv": null,
+      "page_titles": [
+        "GitHub - psf/requests: A simple, yet elegant, HTTP library. · GitHub"
+      ],
+      "http_statuses": [
+        200
+      ]
+    },
+    "method": "http_get",
+    "matched_title": "GitHub - psf/requests: A simple, yet elegant, HTTP library. · GitHub",
+    "notes": [
+      "HTTP 200"
+    ],
+    "checked_utc": "2026-10-26T07:24:57Z"
+  },
+  {
+    "candidate": {
+      "key": "github2026click",
+      "group": "draft",
+      "draft_text": "GitHub (2026b) Click repository. https://github.com/pallets/click",
+      "type": "web",
+      "authors_raw": [
+        "GitHub"
+      ],
+      "title": "pallets/click",
+      "container": "GitHub",
+      "year": 2026,
+      "url": "https://github.com/pallets/click",
+      "relevance": "Subject repository used for benchmark instance mining."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "pallets/click",
+      "url": "https://github.com/pallets/click",
+      "year": 2026,
+      "authors": [
+        "GitHub"
+      ],
+      "container": "GitHub",
+      "doi": null,
+      "arxiv": null,
+      "page_titles": [
+        "GitHub - pallets/click: Python composable command line interface toolkit · GitHub"
+      ],
+      "http_statuses": [
+        200
+      ]
+    },
+    "method": "http_get",
+    "matched_title": "GitHub - pallets/click: Python composable command line interface toolkit · GitHub",
+    "notes": [
+      "HTTP 200"
+    ],
+    "checked_utc": "2026-10-26T07:24:59Z"
+  },
+  {
+    "candidate": {
+      "key": "github2026httpx",
+      "group": "draft",
+      "draft_text": "GitHub (2026c) HTTPX repository. https://github.com/encode/httpx",
+      "type": "web",
+      "authors_raw": [
+        "GitHub"
+      ],
+      "title": "encode/httpx",
+      "container": "GitHub",
+      "year": 2026,
+      "url": "https://github.com/encode/httpx",
+      "relevance": "Subject repository used for benchmark instance mining."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "encode/httpx",
+      "url": "https://github.com/encode/httpx",
+      "year": 2026,
+      "authors": [
+        "GitHub"
+      ],
+      "container": "GitHub",
+      "doi": null,
+      "arxiv": null,
+      "page_titles": [
+        "GitHub - encode/httpx: A next generation HTTP client for Python. 🦋 · GitHub"
+      ],
+      "http_statuses": [
+        200
+      ]
+    },
+    "method": "http_get",
+    "matched_title": "GitHub - encode/httpx: A next generation HTTP client for Python. 🦋 · GitHub",
+    "notes": [
+      "HTTP 200"
+    ],
+    "checked_utc": "2026-10-26T07:25:00Z"
+  },
+  {
+    "candidate": {
+      "key": "miniswe2026docs",
+      "group": "draft",
+      "draft_text": "SWE-agent contributors (2026) mini-SWE-agent: Quick start and mini CLI usage. https://mini-swe-agent.com/latest/quickstart/ and https://mini-swe-agent.com/latest/usage/mini/",
+      "type": "web",
+      "authors_raw": [
+        "SWE-agent contributors"
+      ],
+      "title": "mini-SWE-agent documentation: Quickstart and mini CLI usage",
+      "container": "mini-swe-agent.com",
+      "year": 2026,
+      "url": [
+        "https://mini-swe-agent.com/latest/quickstart/",
+        "https://mini-swe-agent.com/latest/usage/mini/"
+      ],
+      "relevance": "Official documentation of the agent harness used to execute the context strategies."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "mini-SWE-agent documentation: Quickstart and mini CLI usage",
+      "url": "https://mini-swe-agent.com/latest/quickstart/",
+      "year": 2026,
+      "authors": [
+        "SWE-agent contributors"
+      ],
+      "container": "mini-swe-agent.com",
+      "doi": null,
+      "arxiv": null,
+      "page_titles": [
+        "Quick start - mini-SWE-agent documentation",
+        "mini - mini-SWE-agent documentation"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ]
+    },
+    "method": "http_get",
+    "matched_title": "Quick start - mini-SWE-agent documentation; mini - mini-SWE-agent documentation",
+    "notes": [
+      "HTTP 200",
+      "HTTP 200"
+    ],
+    "checked_utc": "2026-10-26T07:25:02Z"
+  },
+  {
+    "candidate": {
+      "key": "tan2024outdated",
+      "group": "draft",
+      "draft_text": "Tan, W.S., Wagner, M. and Treude, C. (2024) Detecting outdated code element references in software repository documentation, EMSE 29, article 5. https://doi.org/10.1007/s10664-023-10397-6",
+      "type": "article",
+      "authors_raw": [
+        "Tan, W.S.",
+        "Wagner, M.",
+        "Treude, C."
+      ],
+      "title": "Detecting outdated code element references in software repository documentation",
+      "container": "Empirical Software Engineering",
+      "year": 2024,
+      "doi": "10.1007/s10664-023-10397-6",
+      "relevance": "Quantifies outdated code-element references in repository documentation, providing the empirical motivation for documentation drift."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Detecting outdated code element references in software repository documentation",
+      "title_main": "Detecting outdated code element references in software repository documentation",
+      "container": "Empirical Software Engineering",
+      "article_number": "5",
+      "publisher": "Springer Science and Business Media LLC",
+      "year": 2024,
+      "doi": "10.1007/s10664-023-10397-6",
+      "authors": [
+        {
+          "family": "Tan",
+          "given": "Wen Siang"
+        },
+        {
+          "family": "Wagner",
+          "given": "Markus"
+        },
+        {
+          "family": "Treude",
+          "given": "Christoph"
+        }
+      ],
+      "volume": "29",
+      "issue": "1",
+      "page": null,
+      "type": "journal-article",
+      "url": "https://doi.org/10.1007/s10664-023-10397-6",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Detecting outdated code element references in software repository documentation",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:04Z"
+  },
+  {
+    "candidate": {
+      "key": "wu2024repoformer",
+      "group": "draft",
+      "draft_text": "Wu, D. et al. (2024) Repoformer: Selective Retrieval for Repository-Level Code Completion, PMLR 235, pp. 53270-53290. https://proceedings.mlr.press/v235/wu24a.html",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Wu, D."
+      ],
+      "title": "Repoformer: Selective Retrieval for Repository-Level Code Completion",
+      "container": "Proceedings of the 41st International Conference on Machine Learning (PMLR 235)",
+      "year": 2024,
+      "arxiv": "2403.10059",
+      "url": "https://proceedings.mlr.press/v235/wu24a.html",
+      "relevance": "Shows retrieval is not always helpful and should be selective, supporting budgeted rather than maximal context."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Repoformer: Selective Retrieval for Repository-Level Code Completion",
+      "container": "Proceedings of the 41st International Conference on Machine Learning (PMLR 235)",
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2403.10059",
+      "authors": [
+        {
+          "full": "Di Wu"
+        },
+        {
+          "full": "Wasi Uddin Ahmad"
+        },
+        {
+          "full": "Dejiao Zhang"
+        },
+        {
+          "full": "Murali Krishna Ramanathan"
+        },
+        {
+          "full": "Xiaofei Ma"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2403.10059",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "Repoformer: Selective Retrieval for Repository-Level Code Completion",
+    "notes": [
+      "best Crossref search hit sim=0.69: 'CECoder: Fine-Grained Code Element Retrieval for Repository-Level Code Generation'"
+    ],
+    "checked_utc": "2026-10-26T07:25:10Z"
+  },
+  {
+    "candidate": {
+      "key": "yang2024sweagent",
+      "group": "draft",
+      "draft_text": "Yang, J. et al. (2024) SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, NeurIPS 2024. https://papers.nips.cc/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Yang, J."
+      ],
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "container": "Advances in Neural Information Processing Systems 37 (NeurIPS 2024)",
+      "year": 2024,
+      "arxiv": "2405.15793",
+      "url": "https://papers.nips.cc/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+      "relevance": "Introduces the agent-computer interface design that mini-SWE-agent simplifies; the thesis builds on this harness lineage."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "title_main": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "container": "Advances in Neural Information Processing Systems 37",
+      "article_number": null,
+      "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+      "year": 2024,
+      "doi": "10.52202/079017-1601",
+      "authors": [
+        {
+          "family": "Yang",
+          "given": "John"
+        },
+        {
+          "family": "Jimenez",
+          "given": "Carlos"
+        },
+        {
+          "family": "Wettig",
+          "given": "Alexander"
+        },
+        {
+          "family": "Lieret",
+          "given": "Kilian"
+        },
+        {
+          "family": "Yao",
+          "given": "Shunyu"
+        },
+        {
+          "family": "Narasimhan",
+          "given": "Karthik"
+        },
+        {
+          "family": "Press",
+          "given": "Ofir"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "50528-50652",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.52202/079017-1601",
+      "arxiv": "2405.15793"
+    },
+    "method": "crossref_search",
+    "matched_title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:17Z"
+  },
+  {
+    "candidate": {
+      "key": "zhang2023repocoder",
+      "group": "draft",
+      "draft_text": "Zhang, F. et al. (2023) RepoCoder, EMNLP 2023, pp. 2471-2484. https://doi.org/10.18653/v1/2023.emnlp-main.151",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Zhang, F."
+      ],
+      "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+      "container": "EMNLP 2023",
+      "year": 2023,
+      "doi": "10.18653/v1/2023.emnlp-main.151",
+      "relevance": "Iterative retrieval-generation over repositories, the baseline retrieval paradigm against which the lexical strategy is framed."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+      "title_main": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+      "container": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2023,
+      "doi": "10.18653/v1/2023.emnlp-main.151",
+      "authors": [
+        {
+          "family": "Zhang",
+          "given": "Fengji"
+        },
+        {
+          "family": "Chen",
+          "given": "Bei"
+        },
+        {
+          "family": "Zhang",
+          "given": "Yue"
+        },
+        {
+          "family": "Keung",
+          "given": "Jacky"
+        },
+        {
+          "family": "Liu",
+          "given": "Jin"
+        },
+        {
+          "family": "Zan",
+          "given": "Daoguang"
+        },
+        {
+          "family": "Mao",
+          "given": "Yi"
+        },
+        {
+          "family": "Lou",
+          "given": "Jian-Guang"
+        },
+        {
+          "family": "Chen",
+          "given": "Weizhu"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "2471-2484",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2023.emnlp-main.151",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:18Z"
+  },
+  {
+    "candidate": {
+      "key": "zhang2026sweexplore",
+      "group": "draft",
+      "draft_text": "Zhang, S. et al. (2026) SWE-Explore: Benchmarking How Coding Agents Explore Repositories, arXiv:2606.07297",
+      "type": "preprint",
+      "authors_raw": [
+        "Zhang, S."
+      ],
+      "title": "SWE-Explore: Benchmarking How Coding Agents Explore Repositories",
+      "container": "arXiv",
+      "year": 2026,
+      "arxiv": "2606.07297",
+      "relevance": "Benchmarks repository exploration behaviour of coding agents, directly related to how context is gathered under a budget."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "SWE-Explore: Benchmarking How Coding Agents Explore Repositories",
+      "container": "arXiv",
+      "year": 2026,
+      "doi": null,
+      "arxiv": "2606.07297",
+      "authors": [
+        {
+          "full": "Shaoqiu Zhang"
+        },
+        {
+          "full": "Yuhang Wang"
+        },
+        {
+          "full": "Jialiang Liang"
+        },
+        {
+          "full": "Yuling Shi"
+        },
+        {
+          "full": "Wenhao Zeng"
+        },
+        {
+          "full": "Maoquan Wang"
+        },
+        {
+          "full": "Shilin He"
+        },
+        {
+          "full": "Ningyuan Xu"
+        },
+        {
+          "full": "Siyu Ye"
+        },
+        {
+          "full": "Kai Cai"
+        },
+        {
+          "full": "Xiaodong Gu"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2606.07297",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "SWE-Explore: Benchmarking How Coding Agents Explore Repositories",
+    "notes": [
+      "best Crossref search hit sim=0.33: 'Faculty Opinions recommendation of OpenProt: a more comprehensive guide to explore eukaryotic coding potential and proteomes.'"
+    ],
+    "checked_utc": "2026-10-26T07:25:24Z"
+  },
+  {
+    "candidate": {
+      "key": "panthaplackel2021jit",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Panthaplackel, S."
+      ],
+      "title": "Deep Just-In-Time Inconsistency Detection Between Comments and Source Code",
+      "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "year": 2021,
+      "doi": "10.1609/aaai.v35i1.16119",
+      "relevance": "Detects comment-code inconsistency at commit time from code changes, the just-in-time framing adopted for historical instances."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Deep Just-In-Time Inconsistency Detection Between Comments and Source Code",
+      "title_main": "Deep Just-In-Time Inconsistency Detection Between Comments and Source Code",
+      "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "article_number": null,
+      "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+      "year": 2021,
+      "doi": "10.1609/aaai.v35i1.16119",
+      "authors": [
+        {
+          "family": "Panthaplackel",
+          "given": "Sheena"
+        },
+        {
+          "family": "Li",
+          "given": "Junyi Jessy"
+        },
+        {
+          "family": "Gligoric",
+          "given": "Milos"
+        },
+        {
+          "family": "Mooney",
+          "given": "Raymond J."
+        }
+      ],
+      "volume": "35",
+      "issue": "1",
+      "page": "427-435",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1609/aaai.v35i1.16119",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Deep Just-In-Time Inconsistency Detection Between Comments and Source Code",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:25Z"
+  },
+  {
+    "candidate": {
+      "key": "panthaplackel2020update",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Panthaplackel, S."
+      ],
+      "title": "Learning to Update Natural Language Comments Based on Code Changes",
+      "container": "ACL 2020",
+      "year": 2020,
+      "doi": "10.18653/v1/2020.acl-main.168",
+      "relevance": "Formulates comment updating conditioned on code edits, the generation counterpart of the documentation-update task."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Learning to Update Natural Language Comments Based on Code Changes",
+      "title_main": "Learning to Update Natural Language Comments Based on Code Changes",
+      "container": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2020,
+      "doi": "10.18653/v1/2020.acl-main.168",
+      "authors": [
+        {
+          "family": "Panthaplackel",
+          "given": "Sheena"
+        },
+        {
+          "family": "Nie",
+          "given": "Pengyu"
+        },
+        {
+          "family": "Gligoric",
+          "given": "Milos"
+        },
+        {
+          "family": "Li",
+          "given": "Junyi Jessy"
+        },
+        {
+          "family": "Mooney",
+          "given": "Raymond"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "1853-1868",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2020.acl-main.168",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Learning to Update Natural Language Comments Based on Code Changes",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:26Z"
+  },
+  {
+    "candidate": {
+      "key": "wen2019inconsistencies",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Wen, F.",
+        "Nagy, C.",
+        "Bavota, G.",
+        "Lanza, M."
+      ],
+      "title": "A Large-Scale Empirical Study on Code-Comment Inconsistencies",
+      "container": "ICPC 2019",
+      "year": 2019,
+      "doi": "10.1109/ICPC.2019.00019",
+      "relevance": "Large-scale taxonomy of how comments become inconsistent with code across project histories."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "A Large-Scale Empirical Study on Code-Comment Inconsistencies",
+      "title_main": "A Large-Scale Empirical Study on Code-Comment Inconsistencies",
+      "container": "2019 IEEE/ACM 27th International Conference on Program Comprehension (ICPC)",
+      "article_number": null,
+      "publisher": "IEEE",
+      "year": 2019,
+      "doi": "10.1109/icpc.2019.00019",
+      "authors": [
+        {
+          "family": "Wen",
+          "given": "Fengcai"
+        },
+        {
+          "family": "Nagy",
+          "given": "Csaba"
+        },
+        {
+          "family": "Bavota",
+          "given": "Gabriele"
+        },
+        {
+          "family": "Lanza",
+          "given": "Michele"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "53-64",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/icpc.2019.00019",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "A Large-Scale Empirical Study on Code-Comment Inconsistencies",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:27Z"
+  },
+  {
+    "candidate": {
+      "key": "ratol2017fragile",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Ratol, I.K.",
+        "Robillard, M.P."
+      ],
+      "title": "Detecting fragile comments",
+      "container": "ASE 2017",
+      "year": 2017,
+      "doi": "10.1109/ASE.2017.8115624",
+      "relevance": "Identifies comments that break under identifier renaming, an early rule-based precursor to outdated-reference detection."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Detecting fragile comments",
+      "title_main": "Detecting fragile comments",
+      "container": "2017 32nd IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+      "article_number": null,
+      "publisher": "IEEE",
+      "year": 2017,
+      "doi": "10.1109/ase.2017.8115624",
+      "authors": [
+        {
+          "family": "Ratol",
+          "given": "Inderjot Kaur"
+        },
+        {
+          "family": "Robillard",
+          "given": "Martin P."
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "112-122",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/ase.2017.8115624",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Detecting fragile comments",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:28Z"
+  },
+  {
+    "candidate": {
+      "key": "liu2021obsolete",
+      "group": "new",
+      "type": "article",
+      "authors_raw": [
+        "Liu, Z.",
+        "Xia, X.",
+        "Lo, D.",
+        "Yan, M.",
+        "Li, S."
+      ],
+      "title": "Just-In-Time Obsolete Comment Detection and Update",
+      "container": "IEEE Transactions on Software Engineering",
+      "year": 2021,
+      "doi": "10.1109/TSE.2021.3138909",
+      "relevance": "Joint detection and update of obsolete comments at commit time, directly analogous to the alignment agent's task."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Just-In-Time Obsolete Comment Detection and Update",
+      "title_main": "Just-In-Time Obsolete Comment Detection and Update",
+      "container": "IEEE Transactions on Software Engineering",
+      "article_number": null,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "year": 2023,
+      "doi": "10.1109/tse.2021.3138909",
+      "authors": [
+        {
+          "family": "Liu",
+          "given": "Zhongxin"
+        },
+        {
+          "family": "Xia",
+          "given": "Xin"
+        },
+        {
+          "family": "Lo",
+          "given": "David"
+        },
+        {
+          "family": "Yan",
+          "given": "Meng"
+        },
+        {
+          "family": "Li",
+          "given": "Shanping"
+        }
+      ],
+      "volume": "49",
+      "issue": "1",
+      "page": "1-23",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/tse.2021.3138909",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Just-In-Time Obsolete Comment Detection and Update",
+    "notes": [
+      "year differs: expected 2021 vs Crossref 2023"
+    ],
+    "checked_utc": "2026-10-26T07:25:29Z"
+  },
+  {
+    "candidate": {
+      "key": "aghajani2019issues",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Aghajani, E."
+      ],
+      "title": "Software Documentation Issues Unveiled",
+      "container": "ICSE 2019",
+      "year": 2019,
+      "doi": "10.1109/ICSE.2019.00122",
+      "relevance": "Taxonomy of documentation issues including outdated content, grounding the problem definition."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Software Documentation Issues Unveiled",
+      "title_main": "Software Documentation Issues Unveiled",
+      "container": "2019 IEEE/ACM 41st International Conference on Software Engineering (ICSE)",
+      "article_number": null,
+      "publisher": "IEEE",
+      "year": 2019,
+      "doi": "10.1109/icse.2019.00122",
+      "authors": [
+        {
+          "family": "Aghajani",
+          "given": "Emad"
+        },
+        {
+          "family": "Nagy",
+          "given": "Csaba"
+        },
+        {
+          "family": "Vega-Marquez",
+          "given": "Olga Lucero"
+        },
+        {
+          "family": "Linares-Vasquez",
+          "given": "Mario"
+        },
+        {
+          "family": "Moreno",
+          "given": "Laura"
+        },
+        {
+          "family": "Bavota",
+          "given": "Gabriele"
+        },
+        {
+          "family": "Lanza",
+          "given": "Michele"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "1199-1210",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/icse.2019.00122",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Software Documentation Issues Unveiled",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:31Z"
+  },
+  {
+    "candidate": {
+      "key": "aghajani2020practitioners",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Aghajani, E."
+      ],
+      "title": "Software Documentation: The Practitioners' Perspective",
+      "container": "ICSE 2020",
+      "year": 2020,
+      "doi": "10.1145/3377811.3380405",
+      "relevance": "Practitioner survey showing documentation up-to-dateness is a leading concern, motivating automated alignment."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Software documentation: the practitioners' perspective",
+      "title_main": "Software documentation",
+      "container": "Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering",
+      "article_number": null,
+      "publisher": "ACM",
+      "year": 2020,
+      "doi": "10.1145/3377811.3380405",
+      "authors": [
+        {
+          "family": "Aghajani",
+          "given": "Emad"
+        },
+        {
+          "family": "Nagy",
+          "given": "Csaba"
+        },
+        {
+          "family": "Linares-Vásquez",
+          "given": "Mario"
+        },
+        {
+          "family": "Moreno",
+          "given": "Laura"
+        },
+        {
+          "family": "Bavota",
+          "given": "Gabriele"
+        },
+        {
+          "family": "Lanza",
+          "given": "Michele"
+        },
+        {
+          "family": "Shepherd",
+          "given": "David C."
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "590-601",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/3377811.3380405",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Software documentation: the practitioners' perspective",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:32Z"
+  },
+  {
+    "candidate": {
+      "key": "fluri2007coevolve",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Fluri, B.",
+        "Wursch, M.",
+        "Gall, H.C."
+      ],
+      "title": "Do Code and Comments Co-Evolve? On the Relation between Source Code and Comment Changes",
+      "container": "WCRE 2007",
+      "year": 2007,
+      "doi": "10.1109/WCRE.2007.21",
+      "relevance": "Foundational history-mining study of whether comments change with code, the basis for mining paired code-documentation commits."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Do Code and Comments Co-Evolve? On the Relation between Source Code and Comment Changes",
+      "title_main": "Do Code and Comments Co-Evolve? On the Relation between Source Code and Comment Changes",
+      "container": "14th Working Conference on Reverse Engineering (WCRE 2007)",
+      "article_number": null,
+      "publisher": "IEEE",
+      "year": 2007,
+      "doi": "10.1109/wcre.2007.21",
+      "authors": [
+        {
+          "family": "Fluri",
+          "given": "Beat"
+        },
+        {
+          "family": "Wursch",
+          "given": "Michael"
+        },
+        {
+          "family": "Gall",
+          "given": "Harald C."
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "70-79",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1109/wcre.2007.21",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Do Code and Comments Co-Evolve? On the Relation between Source Code and Comment Changes",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:33Z"
+  },
+  {
+    "candidate": {
+      "key": "zhong2013apidoc",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Zhong, H.",
+        "Su, Z."
+      ],
+      "title": "Detecting API documentation errors",
+      "container": "OOPSLA 2013",
+      "year": 2013,
+      "doi": "10.1145/2509136.2509523",
+      "relevance": "Detects errors in API documentation against code, an early documentation-code consistency checker."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Detecting API documentation errors",
+      "title_main": "Detecting API documentation errors",
+      "container": "Proceedings of the 2013 ACM SIGPLAN international conference on Object oriented programming systems languages & applications",
+      "article_number": null,
+      "publisher": "ACM",
+      "year": 2013,
+      "doi": "10.1145/2509136.2509523",
+      "authors": [
+        {
+          "family": "Zhong",
+          "given": "Hao"
+        },
+        {
+          "family": "Su",
+          "given": "Zhendong"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "803-816",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/2509136.2509523",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Detecting API documentation errors",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:34Z"
+  },
+  {
+    "candidate": {
+      "key": "tan2007icomment",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Tan, L.",
+        "Yuan, D.",
+        "Krishna, G.",
+        "Zhou, Y."
+      ],
+      "title": "/*iComment: Bugs or Bad Comments?*/",
+      "container": "SOSP 2007",
+      "year": 2007,
+      "doi": "10.1145/1294261.1294276",
+      "relevance": "Classic work treating comment-code mismatches as bugs, framing inconsistency as a defect class."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "/*icomment: bugs or bad comments?*/",
+      "title_main": "/*icomment",
+      "container": "Proceedings of twenty-first ACM SIGOPS symposium on Operating systems principles",
+      "article_number": null,
+      "publisher": "ACM",
+      "year": 2007,
+      "doi": "10.1145/1294261.1294276",
+      "authors": [
+        {
+          "family": "Tan",
+          "given": "Lin"
+        },
+        {
+          "family": "Yuan",
+          "given": "Ding"
+        },
+        {
+          "family": "Krishna",
+          "given": "Gopal"
+        },
+        {
+          "family": "Zhou",
+          "given": "Yuanyuan"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "145-158",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/1294261.1294276",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "/*icomment: bugs or bad comments?*/",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:35Z"
+  },
+  {
+    "candidate": {
+      "key": "lu2022reacc",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Lu, S."
+      ],
+      "title": "ReACC: A Retrieval-Augmented Code Completion Framework",
+      "container": "ACL 2022",
+      "year": 2022,
+      "doi": "10.18653/v1/2022.acl-long.431",
+      "relevance": "Retrieval-augmented code completion combining lexical and semantic retrievers, precedent for the lexical strategy."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "ReACC: A Retrieval-Augmented Code Completion Framework",
+      "title_main": "ReACC: A Retrieval-Augmented Code Completion Framework",
+      "container": "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2022,
+      "doi": "10.18653/v1/2022.acl-long.431",
+      "authors": [
+        {
+          "family": "Lu",
+          "given": "Shuai"
+        },
+        {
+          "family": "Duan",
+          "given": "Nan"
+        },
+        {
+          "family": "Han",
+          "given": "Hojae"
+        },
+        {
+          "family": "Guo",
+          "given": "Daya"
+        },
+        {
+          "family": "Hwang",
+          "given": "Seung-won"
+        },
+        {
+          "family": "Svyatkovskiy",
+          "given": "Alexey"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "6227-6240",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2022.acl-long.431",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "ReACC: A Retrieval-Augmented Code Completion Framework",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:36Z"
+  },
+  {
+    "candidate": {
+      "key": "shrivastava2023repoprompt",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Shrivastava, D.",
+        "Larochelle, H.",
+        "Tarlow, D."
+      ],
+      "title": "Repository-Level Prompt Generation for Large Language Models of Code",
+      "container": "Proceedings of the 40th International Conference on Machine Learning (PMLR 202)",
+      "year": 2023,
+      "arxiv": "2206.12839",
+      "relevance": "Learns which repository context to place in a fixed prompt budget, the core problem of context management."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Repository-Level Prompt Generation for Large Language Models of Code",
+      "container": "Proceedings of the 40th International Conference on Machine Learning (PMLR 202)",
+      "year": 2022,
+      "doi": null,
+      "arxiv": "2206.12839",
+      "authors": [
+        {
+          "full": "Disha Shrivastava"
+        },
+        {
+          "full": "Hugo Larochelle"
+        },
+        {
+          "full": "Daniel Tarlow"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2206.12839",
+      "journal_ref": "ICML, 2023",
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "Repository-Level Prompt Generation for Large Language Models of Code",
+    "notes": [
+      "best Crossref search hit sim=0.44: 'A Comprehensive and Critical Survey of Large Language Model Inference and Feature Generation'"
+    ],
+    "checked_utc": "2026-10-26T07:25:42Z"
+  },
+  {
+    "candidate": {
+      "key": "ding2023crosscodeeval",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Ding, Y."
+      ],
+      "title": "CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completion",
+      "container": "Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track",
+      "year": 2023,
+      "arxiv": "2310.11248",
+      "relevance": "Benchmark requiring cross-file context, used to argue that single-file views are insufficient."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completion",
+      "title_main": "CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completion",
+      "container": "Advances in Neural Information Processing Systems 36",
+      "article_number": null,
+      "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+      "year": 2023,
+      "doi": "10.52202/075280-2023",
+      "authors": [
+        {
+          "family": "Ding",
+          "given": "Yangruibo"
+        },
+        {
+          "family": "Wang",
+          "given": "Zijian"
+        },
+        {
+          "family": "Ahmad",
+          "given": "Wasi"
+        },
+        {
+          "family": "Ding",
+          "given": "Hantian"
+        },
+        {
+          "family": "Tan",
+          "given": "Ming"
+        },
+        {
+          "family": "Jain",
+          "given": "Nihal"
+        },
+        {
+          "family": "Ramanathan",
+          "given": "Murali Krishna"
+        },
+        {
+          "family": "Nallapati",
+          "given": "Ramesh"
+        },
+        {
+          "family": "Bhatia",
+          "given": "Parminder"
+        },
+        {
+          "family": "Roth",
+          "given": "Dan"
+        },
+        {
+          "family": "Xiang",
+          "given": "Bing"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "46701-46723",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.52202/075280-2023",
+      "arxiv": "2310.11248"
+    },
+    "method": "crossref_search",
+    "matched_title": "CrossCodeEval: A Diverse and Multilingual Benchmark for Cross-File Code Completion",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:49Z"
+  },
+  {
+    "candidate": {
+      "key": "shi2023distracted",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Shi, F."
+      ],
+      "title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+      "container": "Proceedings of the 40th International Conference on Machine Learning (PMLR 202)",
+      "year": 2023,
+      "arxiv": "2302.00093",
+      "relevance": "Shows irrelevant context harms LLM reasoning, supporting selective evidence inclusion."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+      "container": "Proceedings of the 40th International Conference on Machine Learning (PMLR 202)",
+      "year": 2023,
+      "doi": null,
+      "arxiv": "2302.00093",
+      "authors": [
+        {
+          "full": "Freda Shi"
+        },
+        {
+          "full": "Xinyun Chen"
+        },
+        {
+          "full": "Kanishka Misra"
+        },
+        {
+          "full": "Nathan Scales"
+        },
+        {
+          "full": "David Dohan"
+        },
+        {
+          "full": "Ed Chi"
+        },
+        {
+          "full": "Nathanael Schärli"
+        },
+        {
+          "full": "Denny Zhou"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2302.00093",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+    "notes": [
+      "best Crossref search hit sim=0.44: \"How Can Large Language Models be more ethical in Healthcare: An Oversight Framework for ''Digital Doctors''\""
+    ],
+    "checked_utc": "2026-10-26T07:25:55Z"
+  },
+  {
+    "candidate": {
+      "key": "levy2024sametask",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Levy, M.",
+        "Jacoby, A.",
+        "Goldberg, Y."
+      ],
+      "title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+      "container": "ACL 2024",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.acl-long.818",
+      "relevance": "Shows reasoning degrades with input length well below the context limit, justifying tight context budgets."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+      "title_main": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+      "container": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.acl-long.818",
+      "authors": [
+        {
+          "family": "Levy",
+          "given": "Mosh"
+        },
+        {
+          "family": "Jacoby",
+          "given": "Alon"
+        },
+        {
+          "family": "Goldberg",
+          "given": "Yoav"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "15339-15353",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2024.acl-long.818",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:57Z"
+  },
+  {
+    "candidate": {
+      "key": "bai2024longbench",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Bai, Y."
+      ],
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "container": "ACL 2024",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.acl-long.172",
+      "relevance": "Long-context benchmark including code tasks, used to characterise long-context model behaviour."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "title_main": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "container": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.acl-long.172",
+      "authors": [
+        {
+          "family": "Bai",
+          "given": "Yushi"
+        },
+        {
+          "family": "Lv",
+          "given": "Xin"
+        },
+        {
+          "family": "Zhang",
+          "given": "Jiajie"
+        },
+        {
+          "family": "Lyu",
+          "given": "Hongchang"
+        },
+        {
+          "family": "Tang",
+          "given": "Jiankai"
+        },
+        {
+          "family": "Huang",
+          "given": "Zhidian"
+        },
+        {
+          "family": "Du",
+          "given": "Zhengxiao"
+        },
+        {
+          "family": "Liu",
+          "given": "Xiao"
+        },
+        {
+          "family": "Zeng",
+          "given": "Aohan"
+        },
+        {
+          "family": "Hou",
+          "given": "Lei"
+        },
+        {
+          "family": "Dong",
+          "given": "Yuxiao"
+        },
+        {
+          "family": "Tang",
+          "given": "Jie"
+        },
+        {
+          "family": "Li",
+          "given": "Juanzi"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "3119-3137",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2024.acl-long.172",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:25:58Z"
+  },
+  {
+    "candidate": {
+      "key": "wang2024openhands",
+      "group": "new",
+      "type": "preprint",
+      "authors_raw": [
+        "Wang, X."
+      ],
+      "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+      "container": "arXiv",
+      "year": 2024,
+      "arxiv": "2407.16741",
+      "relevance": "Open agent platform (formerly OpenDevin) representing the alternative harness family to mini-SWE-agent."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+      "container": "arXiv",
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2407.16741",
+      "authors": [
+        {
+          "full": "Xingyao Wang"
+        },
+        {
+          "full": "Boxuan Li"
+        },
+        {
+          "full": "Yufan Song"
+        },
+        {
+          "full": "Frank F. Xu"
+        },
+        {
+          "full": "Xiangru Tang"
+        },
+        {
+          "full": "Mingchen Zhuge"
+        },
+        {
+          "full": "Jiayi Pan"
+        },
+        {
+          "full": "Yueqi Song"
+        },
+        {
+          "full": "Bowen Li"
+        },
+        {
+          "full": "Jaskirat Singh"
+        },
+        {
+          "full": "Hoang H. Tran"
+        },
+        {
+          "full": "Fuqiang Li"
+        },
+        {
+          "full": "Ren Ma"
+        },
+        {
+          "full": "Mingzhang Zheng"
+        },
+        {
+          "full": "Bill Qian"
+        },
+        {
+          "full": "Yanjun Shao"
+        },
+        {
+          "full": "Niklas Muennighoff"
+        },
+        {
+          "full": "Yizhe Zhang"
+        },
+        {
+          "full": "Binyuan Hui"
+        },
+        {
+          "full": "Junyang Lin"
+        },
+        {
+          "full": "Robert Brennan"
+        },
+        {
+          "full": "Hao Peng"
+        },
+        {
+          "full": "Heng Ji"
+        },
+        {
+          "full": "Graham Neubig"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2407.16741",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+    "notes": [
+      "best Crossref search hit sim=0.53: 'Code Recommendation for Open Source Software Developers'"
+    ],
+    "checked_utc": "2026-10-26T07:26:04Z"
+  },
+  {
+    "candidate": {
+      "key": "xia2024agentless",
+      "group": "new",
+      "type": "preprint",
+      "authors_raw": [
+        "Xia, C.S.",
+        "Deng, Y.",
+        "Dunn, S.",
+        "Zhang, L."
+      ],
+      "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+      "container": "arXiv",
+      "year": 2024,
+      "arxiv": "2407.01489",
+      "relevance": "Shows a simple localise-then-repair pipeline rivals agents, supporting the thesis's emphasis on context selection over agent complexity."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Demystifying LLM-Based Software Engineering Agents",
+      "title_main": "Demystifying LLM-Based Software Engineering Agents",
+      "container": "Proceedings of the ACM on Software Engineering",
+      "article_number": null,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "year": 2025,
+      "doi": "10.1145/3715754",
+      "authors": [
+        {
+          "family": "Xia",
+          "given": "Chunqiu Steven"
+        },
+        {
+          "family": "Deng",
+          "given": "Yinlin"
+        },
+        {
+          "family": "Dunn",
+          "given": "Soren"
+        },
+        {
+          "family": "Zhang",
+          "given": "Lingming"
+        }
+      ],
+      "volume": "2",
+      "issue": "FSE",
+      "page": "801-824",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/3715754",
+      "arxiv": "2407.01489"
+    },
+    "method": "crossref_search",
+    "matched_title": "Demystifying LLM-Based Software Engineering Agents",
+    "notes": [
+      "published title differs slightly from expected: 'Demystifying LLM-Based Software Engineering Agents'"
+    ],
+    "checked_utc": "2026-10-26T07:26:12Z"
+  },
+  {
+    "candidate": {
+      "key": "yang2024swebenchmm",
+      "group": "new",
+      "type": "preprint",
+      "authors_raw": [
+        "Yang, J."
+      ],
+      "title": "SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?",
+      "container": "arXiv",
+      "year": 2024,
+      "arxiv": "2410.03859",
+      "relevance": "Extends history-derived benchmarks to new domains, illustrating generalisation concerns for benchmark construction."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?",
+      "container": "arXiv",
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2410.03859",
+      "authors": [
+        {
+          "full": "John Yang"
+        },
+        {
+          "full": "Carlos E. Jimenez"
+        },
+        {
+          "full": "Alex L. Zhang"
+        },
+        {
+          "full": "Kilian Lieret"
+        },
+        {
+          "full": "Joyce Yang"
+        },
+        {
+          "full": "Xindi Wu"
+        },
+        {
+          "full": "Ori Press"
+        },
+        {
+          "full": "Niklas Muennighoff"
+        },
+        {
+          "full": "Gabriel Synnaeve"
+        },
+        {
+          "full": "Karthik R. Narasimhan"
+        },
+        {
+          "full": "Diyi Yang"
+        },
+        {
+          "full": "Sida I. Wang"
+        },
+        {
+          "full": "Ofir Press"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2410.03859",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?",
+    "notes": [
+      "best Crossref search hit sim=0.48: 'A Multimodal AI Dialogue System for Unified Document, Visual, and Audio Interaction'"
+    ],
+    "checked_utc": "2026-10-26T07:26:19Z"
+  },
+  {
+    "candidate": {
+      "key": "yang2025swesmith",
+      "group": "new",
+      "type": "preprint",
+      "authors_raw": [
+        "Yang, J."
+      ],
+      "title": "SWE-smith: Scaling Data for Software Engineering Agents",
+      "container": "arXiv",
+      "year": 2025,
+      "arxiv": "2504.21798",
+      "relevance": "Synthesises task instances from repositories at scale, relevant to scaling the benchmark beyond mined commits."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "SWE-smith: Scaling Data for Software Engineering Agents",
+      "title_main": "SWE-smith: Scaling Data for Software Engineering Agents",
+      "container": "Advances in Neural Information Processing Systems 38",
+      "article_number": null,
+      "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+      "year": 2025,
+      "doi": "10.52202/085713-3239",
+      "authors": [
+        {
+          "family": "Yang",
+          "given": "John"
+        },
+        {
+          "family": "Lieret",
+          "given": "Kilian"
+        },
+        {
+          "family": "Jimenez",
+          "given": "Carlos"
+        },
+        {
+          "family": "Wettig",
+          "given": "Alexander"
+        },
+        {
+          "family": "Khandpur",
+          "given": "Kabir"
+        },
+        {
+          "family": "Zhang",
+          "given": "Yanzhe"
+        },
+        {
+          "family": "Hui",
+          "given": "Binyuan"
+        },
+        {
+          "family": "Press",
+          "given": "Ofir"
+        },
+        {
+          "family": "Schmidt",
+          "given": "Ludwig"
+        },
+        {
+          "family": "Yang",
+          "given": "Diyi"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "107402-107452",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.52202/085713-3239",
+      "arxiv": "2504.21798"
+    },
+    "method": "crossref_search",
+    "matched_title": "SWE-smith: Scaling Data for Software Engineering Agents",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:25Z"
+  },
+  {
+    "candidate": {
+      "key": "zhang2024autocoderover",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Zhang, Y.",
+        "Ruan, H.",
+        "Fan, Z.",
+        "Roychoudhury, A."
+      ],
+      "title": "AutoCodeRover: Autonomous Program Improvement",
+      "container": "ISSTA 2024",
+      "year": 2024,
+      "doi": "10.1145/3650212.3680384",
+      "relevance": "Program-structure-aware code search for agents, a dependency-aware retrieval precedent."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "AutoCodeRover: Autonomous Program Improvement",
+      "title_main": "AutoCodeRover: Autonomous Program Improvement",
+      "container": "Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis",
+      "article_number": null,
+      "publisher": "ACM",
+      "year": 2024,
+      "doi": "10.1145/3650212.3680384",
+      "authors": [
+        {
+          "family": "Zhang",
+          "given": "Yuntong"
+        },
+        {
+          "family": "Ruan",
+          "given": "Haifeng"
+        },
+        {
+          "family": "Fan",
+          "given": "Zhiyu"
+        },
+        {
+          "family": "Roychoudhury",
+          "given": "Abhik"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "1592-1604",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/3650212.3680384",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "AutoCodeRover: Autonomous Program Improvement",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:28Z"
+  },
+  {
+    "candidate": {
+      "key": "bairi2024codeplan",
+      "group": "new",
+      "type": "article",
+      "authors_raw": [
+        "Bairi, R."
+      ],
+      "title": "CodePlan: Repository-Level Coding using LLMs and Planning",
+      "container": "Proceedings of the ACM on Software Engineering (FSE 2024)",
+      "year": 2024,
+      "doi": "10.1145/3643757",
+      "relevance": "Plans repository-wide edits via dependency analysis, supporting dependency-aware evidence gathering."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "CodePlan: Repository-Level Coding using LLMs and Planning",
+      "title_main": "CodePlan: Repository-Level Coding using LLMs and Planning",
+      "container": "Proceedings of the ACM on Software Engineering",
+      "article_number": null,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "year": 2024,
+      "doi": "10.1145/3643757",
+      "authors": [
+        {
+          "family": "Bairi",
+          "given": "Ramakrishna"
+        },
+        {
+          "family": "Sonwane",
+          "given": "Atharv"
+        },
+        {
+          "family": "Kanade",
+          "given": "Aditya"
+        },
+        {
+          "family": "C.",
+          "given": "Vageesh D."
+        },
+        {
+          "family": "Iyer",
+          "given": "Arun"
+        },
+        {
+          "family": "Parthasarathy",
+          "given": "Suresh"
+        },
+        {
+          "family": "Rajamani",
+          "given": "Sriram"
+        },
+        {
+          "family": "Ashok",
+          "given": "B."
+        },
+        {
+          "family": "Shet",
+          "given": "Shashank"
+        }
+      ],
+      "volume": "1",
+      "issue": "FSE",
+      "page": "675-698",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1145/3643757",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "CodePlan: Repository-Level Coding using LLMs and Planning",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:29Z"
+  },
+  {
+    "candidate": {
+      "key": "luo2024repoagent",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Luo, Q."
+      ],
+      "title": "RepoAgent: An LLM-Powered Open-Source Framework for Repository-level Code Documentation Generation",
+      "container": "EMNLP 2024 System Demonstrations",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.emnlp-demo.46",
+      "relevance": "LLM agent that generates and maintains repository documentation, a direct comparator for documentation alignment."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "RepoAgent: An LLM-Powered Open-Source Framework for Repository-level Code Documentation Generation",
+      "title_main": "RepoAgent: An LLM-Powered Open-Source Framework for Repository-level Code Documentation Generation",
+      "container": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: System Demonstrations",
+      "article_number": null,
+      "publisher": "Association for Computational Linguistics",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.emnlp-demo.46",
+      "authors": [
+        {
+          "family": "Luo",
+          "given": "Qinyu"
+        },
+        {
+          "family": "Ye",
+          "given": "Yining"
+        },
+        {
+          "family": "Liang",
+          "given": "Shihao"
+        },
+        {
+          "family": "Zhang",
+          "given": "Zhong"
+        },
+        {
+          "family": "Qin",
+          "given": "Yujia"
+        },
+        {
+          "family": "Lu",
+          "given": "Yaxi"
+        },
+        {
+          "family": "Wu",
+          "given": "Yesai"
+        },
+        {
+          "family": "Cong",
+          "given": "Xin"
+        },
+        {
+          "family": "Lin",
+          "given": "Yankai"
+        },
+        {
+          "family": "Zhang",
+          "given": "Yingli"
+        },
+        {
+          "family": "Che",
+          "given": "Xiaoyin"
+        },
+        {
+          "family": "Liu",
+          "given": "Zhiyuan"
+        },
+        {
+          "family": "Sun",
+          "given": "Maosong"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "436-464",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.18653/v1/2024.emnlp-demo.46",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "RepoAgent: An LLM-Powered Open-Source Framework for Repository-level Code Documentation Generation",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:30Z"
+  },
+  {
+    "candidate": {
+      "key": "nam2024understanding",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Nam, D."
+      ],
+      "title": "Using an LLM to Help With Code Understanding",
+      "container": "ICSE 2024",
+      "year": 2024,
+      "doi": "10.1145/3597503.3639187",
+      "relevance": "User study of LLM assistance for code understanding, framing the human side of code comprehension."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Using an LLM to Help With Code Understanding",
+      "title_main": "Using an LLM to Help With Code Understanding",
+      "container": "Proceedings of the IEEE/ACM 46th International Conference on Software Engineering",
+      "article_number": null,
+      "publisher": "ACM",
+      "year": 2024,
+      "doi": "10.1145/3597503.3639187",
+      "authors": [
+        {
+          "family": "Nam",
+          "given": "Daye"
+        },
+        {
+          "family": "Macvean",
+          "given": "Andrew"
+        },
+        {
+          "family": "Hellendoorn",
+          "given": "Vincent"
+        },
+        {
+          "family": "Vasilescu",
+          "given": "Bogdan"
+        },
+        {
+          "family": "Myers",
+          "given": "Brad"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "1-13",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/3597503.3639187",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Using an LLM to Help With Code Understanding",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:32Z"
+  },
+  {
+    "candidate": {
+      "key": "dagenais2010devdocs",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Dagenais, B.",
+        "Robillard, M.P."
+      ],
+      "title": "Creating and evolving developer documentation: understanding the decisions of open source contributors",
+      "container": "FSE 2010",
+      "year": 2010,
+      "doi": "10.1145/1882291.1882312",
+      "relevance": "Qualitative study of how open-source documentation evolves and decays, informing the documentation-drift framing."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Creating and evolving developer documentation: understanding the decisions of open source contributors",
+      "title_main": "Creating and evolving developer documentation",
+      "container": "Proceedings of the eighteenth ACM SIGSOFT international symposium on Foundations of software engineering",
+      "article_number": null,
+      "publisher": "ACM",
+      "year": 2010,
+      "doi": "10.1145/1882291.1882312",
+      "authors": [
+        {
+          "family": "Dagenais",
+          "given": "Barthélémy"
+        },
+        {
+          "family": "Robillard",
+          "given": "Martin P."
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "127-136",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/1882291.1882312",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Creating and evolving developer documentation: understanding the decisions of open source contributors",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:33Z"
+  },
+  {
+    "candidate": {
+      "key": "lethbridge2003docs",
+      "group": "new",
+      "type": "article",
+      "authors_raw": [
+        "Lethbridge, T.C.",
+        "Singer, J.",
+        "Forward, A."
+      ],
+      "title": "How software engineers use documentation: the state of the practice",
+      "container": "IEEE Software",
+      "year": 2003,
+      "doi": "10.1109/MS.2003.1241364",
+      "relevance": "Shows engineers distrust out-of-date documentation, the practical cost the thesis targets."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "How software engineers use documentation: the state of the practice",
+      "title_main": "How software engineers use documentation: the state of the practice",
+      "container": "IEEE Software",
+      "article_number": null,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "year": 2003,
+      "doi": "10.1109/ms.2003.1241364",
+      "authors": [
+        {
+          "family": "Lethbridge",
+          "given": "T.C."
+        },
+        {
+          "family": "Singer",
+          "given": "J."
+        },
+        {
+          "family": "Forward",
+          "given": "A."
+        }
+      ],
+      "volume": "20",
+      "issue": "6",
+      "page": "35-39",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1109/ms.2003.1241364",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "How software engineers use documentation: the state of the practice",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:34Z"
+  },
+  {
+    "candidate": {
+      "key": "wohlin2012experimentation",
+      "group": "new",
+      "type": "book",
+      "authors_raw": [
+        "Wohlin, C.",
+        "Runeson, P.",
+        "Host, M.",
+        "Ohlsson, M.C.",
+        "Regnell, B.",
+        "Wesslen, A."
+      ],
+      "title": "Experimentation in Software Engineering",
+      "container": "Springer",
+      "year": 2012,
+      "doi": "10.1007/978-3-642-29044-2",
+      "relevance": "Standard methodology reference for the experimental design and validity threats."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Experimentation in Software Engineering",
+      "title_main": "Experimentation in Software Engineering",
+      "container": "Springer Berlin Heidelberg",
+      "article_number": null,
+      "publisher": "Springer Berlin Heidelberg",
+      "year": 2012,
+      "doi": "10.1007/978-3-642-29044-2",
+      "authors": [
+        {
+          "family": "Wohlin",
+          "given": "Claes"
+        },
+        {
+          "family": "Runeson",
+          "given": "Per"
+        },
+        {
+          "family": "Höst",
+          "given": "Martin"
+        },
+        {
+          "family": "Ohlsson",
+          "given": "Magnus C."
+        },
+        {
+          "family": "Regnell",
+          "given": "Björn"
+        },
+        {
+          "family": "Wesslén",
+          "given": "Anders"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "type": "book",
+      "url": "https://doi.org/10.1007/978-3-642-29044-2",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Experimentation in Software Engineering",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:35Z"
+  },
+  {
+    "candidate": {
+      "key": "efron1993bootstrap",
+      "group": "new",
+      "type": "book",
+      "authors_raw": [
+        "Efron, B.",
+        "Tibshirani, R.J."
+      ],
+      "title": "An Introduction to the Bootstrap",
+      "container": "Chapman and Hall/CRC",
+      "year": 1993,
+      "doi": "10.1007/978-1-4899-4541-9",
+      "relevance": "Source for the bootstrap confidence intervals reported on per-instance metrics."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "An Introduction to the Bootstrap",
+      "title_main": "An Introduction to the Bootstrap",
+      "container": "Springer US",
+      "article_number": null,
+      "publisher": "Springer US",
+      "year": 1993,
+      "doi": "10.1007/978-1-4899-4541-9",
+      "authors": [
+        {
+          "family": "Efron",
+          "given": "Bradley"
+        },
+        {
+          "family": "Tibshirani",
+          "given": "Robert J."
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "type": "book",
+      "url": "https://doi.org/10.1007/978-1-4899-4541-9",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "An Introduction to the Bootstrap",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:37Z"
+  },
+  {
+    "candidate": {
+      "key": "davison1997bootstrap",
+      "group": "new",
+      "type": "book",
+      "authors_raw": [
+        "Davison, A.C.",
+        "Hinkley, D.V."
+      ],
+      "title": "Bootstrap Methods and their Application",
+      "container": "Cambridge University Press",
+      "year": 1997,
+      "doi": "10.1017/CBO9780511802843",
+      "relevance": "Alternative authoritative treatment of bootstrap inference used for small-sample uncertainty."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Bootstrap Methods and their Application",
+      "title_main": "Bootstrap Methods and their Application",
+      "container": "Cambridge University Press",
+      "article_number": null,
+      "publisher": "Cambridge University Press",
+      "year": 1997,
+      "doi": "10.1017/cbo9780511802843",
+      "authors": [
+        {
+          "family": "Davison",
+          "given": "A. C."
+        },
+        {
+          "family": "Hinkley",
+          "given": "D. V."
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "type": "monograph",
+      "url": "https://doi.org/10.1017/cbo9780511802843",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Bootstrap Methods and their Application",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:38Z"
+  },
+  {
+    "candidate": {
+      "key": "robertson2009bm25",
+      "group": "new",
+      "type": "article",
+      "authors_raw": [
+        "Robertson, S.",
+        "Zaragoza, H."
+      ],
+      "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+      "container": "Foundations and Trends in Information Retrieval",
+      "year": 2009,
+      "doi": "10.1561/1500000019",
+      "relevance": "Defines BM25, the lexical ranking function underlying the lexical context strategy."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+      "title_main": "The Probabilistic Relevance Framework: BM25 and Beyond",
+      "container": "Foundations and Trends in Information Retrieval",
+      "article_number": null,
+      "publisher": "Emerald",
+      "year": 2009,
+      "doi": "10.1561/1500000019",
+      "authors": [
+        {
+          "family": "Robertson",
+          "given": "Stephen"
+        },
+        {
+          "family": "Zaragoza",
+          "given": "Hugo"
+        }
+      ],
+      "volume": "4",
+      "issue": "1-2",
+      "page": "1-174",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1561/1500000019",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:26:39Z"
+  },
+  {
+    "candidate": {
+      "key": "hui2024qwen25coder",
+      "group": "new",
+      "type": "preprint",
+      "authors_raw": [
+        "Hui, B."
+      ],
+      "title": "Qwen2.5-Coder Technical Report",
+      "container": "arXiv",
+      "year": 2024,
+      "arxiv": "2409.12186",
+      "relevance": "Technical report of the open code model family available locally through Ollama for the agent runs."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Qwen2.5-Coder Technical Report",
+      "container": "arXiv",
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2409.12186",
+      "authors": [
+        {
+          "full": "Binyuan Hui"
+        },
+        {
+          "full": "Jian Yang"
+        },
+        {
+          "full": "Zeyu Cui"
+        },
+        {
+          "full": "Jiaxi Yang"
+        },
+        {
+          "full": "Dayiheng Liu"
+        },
+        {
+          "full": "Lei Zhang"
+        },
+        {
+          "full": "Tianyu Liu"
+        },
+        {
+          "full": "Jiajun Zhang"
+        },
+        {
+          "full": "Bowen Yu"
+        },
+        {
+          "full": "Keming Lu"
+        },
+        {
+          "full": "Kai Dang"
+        },
+        {
+          "full": "Yang Fan"
+        },
+        {
+          "full": "Yichang Zhang"
+        },
+        {
+          "full": "An Yang"
+        },
+        {
+          "full": "Rui Men"
+        },
+        {
+          "full": "Fei Huang"
+        },
+        {
+          "full": "Bo Zheng"
+        },
+        {
+          "full": "Yibo Miao"
+        },
+        {
+          "full": "Shanghaoran Quan"
+        },
+        {
+          "full": "Yunlong Feng"
+        },
+        {
+          "full": "Xingzhang Ren"
+        },
+        {
+          "full": "Xuancheng Ren"
+        },
+        {
+          "full": "Jingren Zhou"
+        },
+        {
+          "full": "Junyang Lin"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2409.12186",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "Qwen2.5-Coder Technical Report",
+    "notes": [
+      "best Crossref search hit sim=0.35: 'Low-Cost, High Performance Catalyst Coated Membranes for PEM Water Electrolyzers (Final Technical Report)'"
+    ],
+    "checked_utc": "2026-10-26T07:26:47Z"
+  },
+  {
+    "candidate": {
+      "key": "ollama2026docs",
+      "group": "new",
+      "type": "web",
+      "authors_raw": [
+        "Ollama"
+      ],
+      "title": "Ollama documentation",
+      "container": "docs.ollama.com",
+      "year": 2026,
+      "url": [
+        "https://docs.ollama.com/",
+        "https://github.com/ollama/ollama/blob/main/docs/api.md"
+      ],
+      "relevance": "Documentation of the local model server used to host open-weight models for the experiments."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Ollama documentation",
+      "url": "https://docs.ollama.com/",
+      "year": 2026,
+      "authors": [
+        "Ollama"
+      ],
+      "container": "docs.ollama.com",
+      "doi": null,
+      "arxiv": null,
+      "page_titles": [
+        "Ollama documentation - Ollama",
+        "ollama/docs/api.md at main · ollama/ollama · GitHub"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ]
+    },
+    "method": "http_get",
+    "matched_title": "Ollama documentation - Ollama; ollama/docs/api.md at main · ollama/ollama · GitHub",
+    "notes": [
+      "HTTP 200",
+      "HTTP 200"
+    ],
+    "checked_utc": "2026-10-26T07:26:50Z"
+  },
+  {
+    "candidate": {
+      "key": "lewis2020rag",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Lewis, P."
+      ],
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "container": "Advances in Neural Information Processing Systems 33 (NeurIPS 2020)",
+      "year": 2020,
+      "arxiv": "2005.11401",
+      "relevance": "Origin of the retrieval-augmented generation paradigm that repository-level retrieval specialises."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "container": "Advances in Neural Information Processing Systems 33 (NeurIPS 2020)",
+      "year": 2020,
+      "doi": null,
+      "arxiv": "2005.11401",
+      "authors": [
+        {
+          "full": "Patrick Lewis"
+        },
+        {
+          "full": "Ethan Perez"
+        },
+        {
+          "full": "Aleksandra Piktus"
+        },
+        {
+          "full": "Fabio Petroni"
+        },
+        {
+          "full": "Vladimir Karpukhin"
+        },
+        {
+          "full": "Naman Goyal"
+        },
+        {
+          "full": "Heinrich Küttler"
+        },
+        {
+          "full": "Mike Lewis"
+        },
+        {
+          "full": "Wen-tau Yih"
+        },
+        {
+          "full": "Tim Rocktäschel"
+        },
+        {
+          "full": "Sebastian Riedel"
+        },
+        {
+          "full": "Douwe Kiela"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2005.11401",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "notes": [
+      "best Crossref search hit sim=0.47: 'ERATE: Efficient Retrieval Augmented Text Embeddings'"
+    ],
+    "checked_utc": "2026-10-26T07:26:55Z"
+  },
+  {
+    "candidate": {
+      "key": "zhou2023docprompting",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Zhou, S."
+      ],
+      "title": "DocPrompting: Generating Code by Retrieving the Docs",
+      "container": "ICLR 2023",
+      "year": 2023,
+      "arxiv": "2207.05987",
+      "relevance": "Shows retrieved documentation improves code generation, the converse direction of the code-to-documentation alignment problem."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "DocPrompting: Generating Code by Retrieving the Docs",
+      "container": "ICLR 2023",
+      "year": 2022,
+      "doi": null,
+      "arxiv": "2207.05987",
+      "authors": [
+        {
+          "full": "Shuyan Zhou"
+        },
+        {
+          "full": "Uri Alon"
+        },
+        {
+          "full": "Frank F. Xu"
+        },
+        {
+          "full": "Zhiruo Wang"
+        },
+        {
+          "full": "Zhengbao Jiang"
+        },
+        {
+          "full": "Graham Neubig"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2207.05987",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "DocPrompting: Generating Code by Retrieving the Docs",
+    "notes": [
+      "best Crossref search hit sim=0.47: 'Generating C Code from LOGS Specifications'"
+    ],
+    "checked_utc": "2026-10-26T07:27:01Z"
+  },
+  {
+    "candidate": {
+      "key": "hsieh2024ruler",
+      "group": "new",
+      "type": "preprint",
+      "authors_raw": [
+        "Hsieh, C.-P."
+      ],
+      "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+      "container": "arXiv",
+      "year": 2024,
+      "arxiv": "2404.06654",
+      "relevance": "Shows effective context is far below advertised context size, motivating conservative context budgets."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+      "container": "arXiv",
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2404.06654",
+      "authors": [
+        {
+          "full": "Cheng-Ping Hsieh"
+        },
+        {
+          "full": "Simeng Sun"
+        },
+        {
+          "full": "Samuel Kriman"
+        },
+        {
+          "full": "Shantanu Acharya"
+        },
+        {
+          "full": "Dima Rekesh"
+        },
+        {
+          "full": "Fei Jia"
+        },
+        {
+          "full": "Yang Zhang"
+        },
+        {
+          "full": "Boris Ginsburg"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2404.06654",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+    "notes": [
+      "best Crossref search hit sim=0.43: 'How much do contextualized representations encode long-range context?'"
+    ],
+    "checked_utc": "2026-10-26T07:27:07Z"
+  },
+  {
+    "candidate": {
+      "key": "wang2024codeact",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Wang, X."
+      ],
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "container": "Proceedings of the 41st International Conference on Machine Learning (PMLR 235)",
+      "year": 2024,
+      "arxiv": "2402.01030",
+      "relevance": "Agent action-space design (executable code as action) that underlies bash-only harnesses such as mini-SWE-agent."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "container": "Proceedings of the 41st International Conference on Machine Learning (PMLR 235)",
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2402.01030",
+      "authors": [
+        {
+          "full": "Xingyao Wang"
+        },
+        {
+          "full": "Yangyi Chen"
+        },
+        {
+          "full": "Lifan Yuan"
+        },
+        {
+          "full": "Yizhe Zhang"
+        },
+        {
+          "full": "Yunzhu Li"
+        },
+        {
+          "full": "Hao Peng"
+        },
+        {
+          "full": "Heng Ji"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2402.01030",
+      "journal_ref": null,
+      "type": "preprint"
+    },
+    "method": "arxiv",
+    "matched_title": "Executable Code Actions Elicit Better LLM Agents",
+    "notes": [
+      "best Crossref search hit sim=0.42: 'Scene-Conditioned Capability Mounting as a Visible and Executable Boundary for Situated LLM Agents'"
+    ],
+    "checked_utc": "2026-10-26T07:27:14Z"
+  },
+  {
+    "candidate": {
+      "key": "ahmed2022fewshot",
+      "group": "new",
+      "type": "inproceedings",
+      "authors_raw": [
+        "Ahmed, T.",
+        "Devanbu, P."
+      ],
+      "title": "Few-shot training LLMs for project-specific code-summarization",
+      "container": "ASE 2022",
+      "year": 2022,
+      "doi": "10.1145/3551349.3559555",
+      "relevance": "Shows project-specific context improves LLM documentation generation, supporting repository-local evidence."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "Few-shot training LLMs for project-specific code-summarization",
+      "title_main": "Few-shot training LLMs for project-specific code-summarization",
+      "container": "Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering",
+      "article_number": null,
+      "publisher": "ACM",
+      "year": 2022,
+      "doi": "10.1145/3551349.3559555",
+      "authors": [
+        {
+          "family": "Ahmed",
+          "given": "Toufique"
+        },
+        {
+          "family": "Devanbu",
+          "given": "Premkumar"
+        }
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "1-5",
+      "type": "proceedings-article",
+      "url": "https://doi.org/10.1145/3551349.3559555",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "Few-shot training LLMs for project-specific code-summarization",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:27:15Z"
+  },
+  {
+    "candidate": {
+      "key": "ibrahim2012comment",
+      "group": "new",
+      "type": "article",
+      "authors_raw": [
+        "Ibrahim, W.M.",
+        "Bettenburg, N.",
+        "Adams, B.",
+        "Hassan, A.E."
+      ],
+      "title": "On the relationship between comment update practices and Software Bugs",
+      "container": "Journal of Systems and Software",
+      "year": 2012,
+      "doi": "10.1016/j.jss.2011.09.019",
+      "relevance": "Links inconsistent comment-update practice to defects, strengthening the case that drift is costly."
+    },
+    "status": "VERIFIED",
+    "record": {
+      "title": "On the relationship between comment update practices and Software Bugs",
+      "title_main": "On the relationship between comment update practices and Software Bugs",
+      "container": "Journal of Systems and Software",
+      "article_number": null,
+      "publisher": "Elsevier BV",
+      "year": 2012,
+      "doi": "10.1016/j.jss.2011.09.019",
+      "authors": [
+        {
+          "family": "Ibrahim",
+          "given": "Walid M."
+        },
+        {
+          "family": "Bettenburg",
+          "given": "Nicolas"
+        },
+        {
+          "family": "Adams",
+          "given": "Bram"
+        },
+        {
+          "family": "Hassan",
+          "given": "Ahmed E."
+        }
+      ],
+      "volume": "85",
+      "issue": "10",
+      "page": "2293-2304",
+      "type": "journal-article",
+      "url": "https://doi.org/10.1016/j.jss.2011.09.019",
+      "arxiv": null
+    },
+    "method": "crossref_doi",
+    "matched_title": "On the relationship between comment update practices and Software Bugs",
+    "notes": [],
+    "checked_utc": "2026-10-26T07:27:17Z"
+  }
+]

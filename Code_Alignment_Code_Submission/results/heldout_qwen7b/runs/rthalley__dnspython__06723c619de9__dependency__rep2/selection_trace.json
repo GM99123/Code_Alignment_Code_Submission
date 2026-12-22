@@ -1,0 +1,1236 @@
+{
+ "strategy": "dependency",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5978,
+ "candidate_files": 60,
+ "changed_code_included": [
+  {
+   "path": "dns/btreezone.py",
+   "rank": 0,
+   "estimated_tokens": 1189,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "dns/btreezone.py",
+   "rank": 0,
+   "estimated_tokens": 1189,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "doc/zone-class.rst",
+   "rank": 1,
+   "estimated_tokens": 1420,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "doc/whatsnew.rst",
+   "rank": 2,
+   "estimated_tokens": 3369,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "doc/zone-class.rst",
+   "score": 410.4038,
+   "components": {
+    "bm25": 377.9027,
+    "matched_query_terms": 41,
+    "identifier_exact_hits": 35,
+    "identifier_examples": [
+     "BTreeDict",
+     "Bounds",
+     "DELEGATION",
+     "Delegations",
+     "GLUE",
+     "ImmutableNode"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 1,
+   "selection": "selected"
+  },
+  {
+   "path": "doc/whatsnew.rst",
+   "score": 169.5095,
+   "components": {
+    "bm25": 136.228,
+    "matched_query_terms": 55,
+    "identifier_exact_hits": 40,
+    "identifier_examples": [
+     "MutableMapping",
+     "ORIGIN",
+     "RdataType",
+     "Rdataset",
+     "ValueError",
+     "Zone"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 2,
+   "selection": "truncated"
+  },
+  {
+   "path": "AGENTS.md",
+   "score": 153.9166,
+   "components": {
+    "bm25": 126.1037,
+    "matched_query_terms": 24,
+    "identifier_exact_hits": 22,
+    "identifier_examples": [
+     "Rdataset",
+     "Zone",
+     "before",
+     "covers",
+     "cut",
+     "dataclass"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 9,
+    "same_directory": false
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-set-classes.rst",
+   "score": 138.9116,
+   "components": {
+    "bm25": 117.5242,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 10,
+    "identifier_examples": [
+     "ImmutableNode",
+     "Node",
+     "Rdataset",
+     "Zone",
+     "dataclass",
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-class.rst",
+   "score": 112.1536,
+   "components": {
+    "bm25": 95.2442,
+    "matched_query_terms": 13,
+    "identifier_exact_hits": 11,
+    "identifier_examples": [
+     "covers",
+     "create",
+     "dns",
+     "empty",
+     "flags",
+     "origin"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-subclasses.rst",
+   "score": 111.4618,
+   "components": {
+    "bm25": 90.4625,
+    "matched_query_terms": 14,
+    "identifier_exact_hits": 16,
+    "identifier_examples": [
+     "RdataType",
+     "covers",
+     "dns",
+     "flags",
+     "len",
+     "next"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-class.rst",
+   "score": 109.6662,
+   "components": {
+    "bm25": 91.8507,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 9,
+    "identifier_examples": [
+     "ORIGIN",
+     "before",
+     "create",
+     "dns",
+     "immutable",
+     "rdataset"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/threads.rst",
+   "score": 105.6402,
+   "components": {
+    "bm25": 87.1635,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 7,
+    "identifier_examples": [
+     "Node",
+     "Rdataset",
+     "Zone",
+     "create",
+     "dns",
+     "immutable"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 6,
+    "same_directory": false
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name.rst",
+   "score": 99.6312,
+   "components": {
+    "bm25": 82.2438,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 10,
+    "identifier_examples": [
+     "before",
+     "create",
+     "dns",
+     "empty",
+     "fullcompare",
+     "immutable"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-class.rst",
+   "score": 93.9642,
+   "components": {
+    "bm25": 79.7809,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 8,
+    "identifier_examples": [
+     "append",
+     "dns",
+     "flags",
+     "len",
+     "max",
+     "rdclass"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-class.rst",
+   "score": 90.2758,
+   "components": {
+    "bm25": 78.5252,
+    "matched_query_terms": 8,
+    "identifier_exact_hits": 5,
+    "identifier_examples": [
+     "NameRelation",
+     "dns",
+     "empty",
+     "origin",
+     "tuple"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/exceptions.rst",
+   "score": 77.7076,
+   "components": {
+    "bm25": 65.051,
+    "matched_query_terms": 8,
+    "identifier_exact_hits": 4,
+    "identifier_examples": [
+     "Zone",
+     "dns",
+     "rdataset",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/zonefile.rst",
+   "score": 71.1558,
+   "components": {
+    "bm25": 56.6791,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 7,
+    "identifier_examples": [
+     "dns",
+     "len",
+     "origin",
+     "rdclass",
+     "rdtype",
+     "relativize"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-types.rst",
+   "score": 61.9904,
+   "components": {
+    "bm25": 49.3338,
+    "matched_query_terms": 5,
+    "identifier_exact_hits": 4,
+    "identifier_examples": [
+     "dataclass",
+     "dns",
+     "rdataclass",
+     "rdatatype"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/dnssec.rst",
+   "score": 61.7065,
+   "components": {
+    "bm25": 50.3888,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "dns",
+     "rdataset",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata.rst",
+   "score": 59.4402,
+   "components": {
+    "bm25": 49.8486,
+    "matched_query_terms": 5,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "Rdataset",
+     "immutable"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-flags.rst",
+   "score": 49.9479,
+   "components": {
+    "bm25": 42.3562,
+    "matched_query_terms": 4,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "flags"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-set-make.rst",
+   "score": 49.9365,
+   "components": {
+    "bm25": 39.6187,
+    "matched_query_terms": 4,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "Rdataset",
+     "dns",
+     "rdataset"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-override.rst",
+   "score": 41.5315,
+   "components": {
+    "bm25": 36.3726,
+    "matched_query_terms": 4,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message.rst",
+   "score": 39.687,
+   "components": {
+    "bm25": 30.3692,
+    "matched_query_terms": 4,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "dns",
+     "flags",
+     "updates"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.md",
+   "score": 39.403,
+   "components": {
+    "bm25": 25.7276,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 6,
+    "identifier_examples": [
+     "dns",
+     "origin",
+     "rds",
+     "right",
+     "updates",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rfc.rst",
+   "score": 38.9989,
+   "components": {
+    "bm25": 27.3422,
+    "matched_query_terms": 7,
+    "identifier_exact_hits": 4,
+    "identifier_examples": [
+     "Zone",
+     "dns",
+     "rds",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/index.rst",
+   "score": 38.3871,
+   "components": {
+    "bm25": 24.7117,
+    "matched_query_terms": 4,
+    "identifier_exact_hits": 6,
+    "identifier_examples": [
+     "dns",
+     "max",
+     "origin",
+     "rds",
+     "updates",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 23,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/manual.rst",
+   "score": 32.6859,
+   "components": {
+    "bm25": 23.3681,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "dns",
+     "max",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 24,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdatatype-list.rst",
+   "score": 29.2599,
+   "components": {
+    "bm25": 20.6682,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "rdatatype"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 25,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-opcode.rst",
+   "score": 26.9271,
+   "components": {
+    "bm25": 19.3355,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "flags"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 26,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdataclass-list.rst",
+   "score": 25.3425,
+   "components": {
+    "bm25": 15.0248,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "dataclass",
+     "dns",
+     "rdataclass"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 27,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-rcode.rst",
+   "score": 25.0009,
+   "components": {
+    "bm25": 17.4093,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "flags"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 28,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-update.rst",
+   "score": 24.6906,
+   "components": {
+    "bm25": 16.0989,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "updates"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 29,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-query.rst",
+   "score": 23.5062,
+   "components": {
+    "bm25": 18.3473,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 30,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver.rst",
+   "score": 23.3435,
+   "components": {
+    "bm25": 18.1846,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 31,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-edns.rst",
+   "score": 23.0461,
+   "components": {
+    "bm25": 15.4544,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "create",
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 32,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/zone-make.rst",
+   "score": 21.2944,
+   "components": {
+    "bm25": 10.9766,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "Zone",
+     "dns",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 33,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/zone.rst",
+   "score": 21.205,
+   "components": {
+    "bm25": 10.8872,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "Zone",
+     "dns",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 34,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/installation.rst",
+   "score": 21.0712,
+   "components": {
+    "bm25": 13.4796,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "next"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 35,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "score": 19.1429,
+   "components": {
+    "bm25": 10.8251,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "dns",
+     "rds",
+     "right"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 36,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/rdata-make.rst",
+   "score": 18.7229,
+   "components": {
+    "bm25": 13.564,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 37,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-resolver-functions.rst",
+   "score": 17.0752,
+   "components": {
+    "bm25": 8.4835,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 38,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-functions.rst",
+   "score": 17.0194,
+   "components": {
+    "bm25": 8.4277,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 39,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/inbound-xfr-class.rst",
+   "score": 16.5298,
+   "components": {
+    "bm25": 7.9382,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "zone"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 40,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-query.rst",
+   "score": 16.3081,
+   "components": {
+    "bm25": 7.7164,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "Zone",
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 41,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-backend.rst",
+   "score": 16.2874,
+   "components": {
+    "bm25": 11.1285,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 42,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/query.rst",
+   "score": 16.0569,
+   "components": {
+    "bm25": 7.4652,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "Zone",
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 43,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-caching.rst",
+   "score": 15.2456,
+   "components": {
+    "bm25": 10.0867,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 44,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "score": 14.3168,
+   "components": {
+    "bm25": 7.7252,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "before",
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 45,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/message-make.rst",
+   "score": 14.2636,
+   "components": {
+    "bm25": 9.1048,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 46,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "SECURITY.md",
+   "score": 13.5606,
+   "components": {
+    "bm25": 6.9689,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "seek"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 47,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-helpers.rst",
+   "score": 9.3927,
+   "components": {
+    "bm25": 1.801,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "ename"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 48,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-codecs.rst",
+   "score": 9.3851,
+   "components": {
+    "bm25": 1.7934,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "rds"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 49,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async.rst",
+   "score": 9.2685,
+   "components": {
+    "bm25": 1.6768,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "dns",
+     "len"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 50,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/resolver-nameserver.rst",
+   "score": 7.0066,
+   "components": {
+    "bm25": 1.8477,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 51,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/utilities.rst",
+   "score": 6.97,
+   "components": {
+    "bm25": 1.8111,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 52,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-make.rst",
+   "score": 6.9365,
+   "components": {
+    "bm25": 1.7777,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 53,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-resolver-class.rst",
+   "score": 6.8373,
+   "components": {
+    "bm25": 1.6785,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 54,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/name-dict.rst",
+   "score": 6.5888,
+   "components": {
+    "bm25": 1.4299,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 55,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/async-resolver.rst",
+   "score": 6.5547,
+   "components": {
+    "bm25": 1.3958,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 56,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/community.rst",
+   "score": 4.1589,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 57,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/examples.rst",
+   "score": 4.1589,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0,
+    "identifier_exact_hits": 1,
+    "identifier_examples": [
+     "dns"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 58,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/license.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0,
+    "identifier_exact_hits": 0,
+    "identifier_examples": [],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 59,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "doc/requirements.txt",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0,
+    "identifier_exact_hits": 0,
+    "identifier_examples": [],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 60,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

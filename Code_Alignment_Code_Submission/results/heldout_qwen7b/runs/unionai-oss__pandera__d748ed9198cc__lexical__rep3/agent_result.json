@@ -1,0 +1,25 @@
+{
+ "exit_status": "TimeExceeded",
+ "error": null,
+ "runtime_seconds": 124.493,
+ "model_calls": 4,
+ "agent_steps": 2,
+ "model_prompt_tokens": 25685,
+ "model_completion_tokens": 208,
+ "format_errors": 2,
+ "docctl_commands": [
+  {
+   "command": "docctl search docs/source/dataframe_schemas.md 'strict=True'",
+   "rc": 0
+  },
+  {
+   "command": "docctl replace_lines docs/source/dataframe_schemas.md 33 33 '    strict=True,'",
+   "rc": 0
+  }
+ ],
+ "docctl_edit_attempts": 1,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

@@ -1,0 +1,33 @@
+{
+ "exit_status": "RepeatedFormatError",
+ "error": null,
+ "runtime_seconds": 76.428,
+ "model_calls": 7,
+ "agent_steps": 4,
+ "model_prompt_tokens": 51760,
+ "model_completion_tokens": 399,
+ "format_errors": 3,
+ "docctl_commands": [
+  {
+   "command": "docctl search doc/zone-class.rst 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search doc/zone-class.rst 'Node'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search doc/zone-class.rst 'BTreeDict'",
+   "rc": 0
+  },
+  {
+   "command": "docctl replace_lines doc/zone-class.rst 167 167 \"backed by a :py:class:`dns.btree.BTreeDict`.  It maintains names in DNS canonical (sorted) order, automatically tracks :py:class:`dns.btreezone.NodeFlags` (``ORIGIN``, ``DELEGATION``, and ``GLUE``) on every node as rdatasets are added or removed, and shares BTree structure between versions for efficient copy-on-write behaviour.\"",
+   "rc": 0
+  }
+ ],
+ "docctl_edit_attempts": 1,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

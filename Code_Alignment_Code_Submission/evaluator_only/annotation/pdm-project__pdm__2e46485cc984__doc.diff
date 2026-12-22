@@ -1,0 +1,9 @@
+--- before/docs/usage/venv.md
++++ gold/docs/usage/venv.md
+@@ -187,4 +187,6 @@
+ # List the packages installed
+ pdm list --venv test
++# List the outdated packages
++pdm outdated --venv test
+ ```
+ 

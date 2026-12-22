@@ -1,0 +1,434 @@
+
+===== CHANGED CODE: src/pdm/cli/commands/outdated.py [EXCERPT] =====
+from __future__ import annotations
+
+import functools
+import json
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass
+from fnmatch import fnmatch
+from itertools import zip_longest
+from typing import TYPE_CHECKING, cast
+
+from pdm.cli.commands.base import BaseCommand
+from pdm.cli.options import venv_option
+from pdm.cli.utils import normalize_pattern
+from pdm.models.requirements import strip_extras
+from pdm.utils import normalize_name
+
+if TYPE_CHECKING:
+    from argparse import ArgumentParser, Namespace
+
+    from unearth import PackageFinder
+
+    from pdm.project.core import Project
+
+
+@dataclass
+class ListPackage:
+    package: str
+    groups: list[str]
+    installed_version: str
+    pinned_version: str
+    latest_version: str = ""
+
+
+@functools.lru_cache
+def _find_first_diff(a: str, b: str) -> int:
+    a_parts = a.split(".")
+    b_parts = b.split(".")
+    for i, (x, y) in enumerate(zip_longest(a_parts, b_parts)):
+        if x != y:
+            return (len(".".join(a_parts[:i])) + 1) if i > 0 else 0
+    return 0
+
+
+class Command(BaseCommand):
+    """Check for outdated packages and list the latest versions on indexes."""
+
+    def add_arguments(self, parser: ArgumentParser) -> None:
+        venv_option.add_to_parser(parser)
+        parser.add_argument(
+            "--json", action="store_const", const="json", dest="format", default="table", help="Output in JSON format"
+        )
+        parser.add_argument("--include-sub", action="store_true", help="Include sub-dependencies")
+        parser.add_argument("patterns", nargs="*", help="The packages to check", type=normalize_pattern)
+
+    @staticmethod
+    def _match_pattern(name: str, patterns: list[str]) -> bool:
+        return not patterns or any(fnmatch(name, p) for p in patterns)
+
+    @staticmethod
+    def _populate_latest_version(finder: PackageFinder, package: ListPackage) -> None:
+        best = finder.find_best_match(package.package).best
+        if best:
+            package.latest_version = best.version or ""
+
+    @staticmethod
+    def _format_json(packages: list[ListPackage]) -> str:
+        return json.dumps([asdict(package) for package in packages], indent=2)
+
+    @staticmethod
+    def _render_version(version: str, base_version: str) -> str:
+        from packaging.version import InvalidVersion
+
+        from pdm.utils import parse_version
+
+        if not version or version == base_version:
+            return version
+        if not base_version:
+            return f"[bold red]{version}[/]"
+
+        try:
+            parsed_version = parse_version(version)
+            parsed_base_version = parse_version(base_version)
+        except InvalidVersion:
+            return version
+        first_diff = _find_first_diff(version, base_version)
+        head, tail = version[:first_diff], version[first_diff:]
+        if parsed_version.major != parsed_base_version.major:
+            return f"{head}[bold red]{tail}[/]"
+        if parsed_version.minor != parsed_base_version.minor:
+            return f"{head}[bold yellow]{tail}[/]"
+        return f"{head}[bold green]{tail}[/]"
+
+    def handle(self, project: Project, options: Namespace) -> None:
+        environment = project.environment
+        installed = environment.get_working_set()
+        resolved = {strip_extras(k)[0]: v for k, v in project.get_locked_repository().candidates.items()}
+
+        collected: list[ListPackage] = []
+        project_dependencies: dict[str, list[str]] = {}
+        for group, dependencies in project.all_dependencies.items():
+            for dep in dependencies:
+                project_dependencies.setdefault(cast(str, dep.key), []).append(group)
+
+        for name, distribution in installed.items():
+            if not self._match_pattern(name, options.patterns):
+                continue
+            if project.name and name == normalize_name(project.name):
+                continue
+            constrained_version = resolved.pop(name).version or "" if name in resolved else ""
+            if not options.include_sub and name not in project_dependencies:
+                continue
+            groups = project_dependencies.get(name, [])
+            collected.append(ListPackage(name, groups, distribution.version or "", constrained_version))
+
+        for name, candidate in resolved.items():
+            if not self._match_pattern(name, options.patterns):
+                continue
+            if candidate.req.marker and not candidate.req.marker.matches(environment.spec):
+                continue
+            if not options.include_sub and name not in project_dependencies:
+                continue
+            groups = project_dependencies.get(name, [])
+           
+===== END FILE =====
+
+===== CHANGED CODE: tests/cli/test_outdated.py =====
+import json
+from unittest import mock
+
+import pytest
+from rich.box import ASCII
+
+
+@mock.patch("pdm.termui.ROUNDED", ASCII)
+@pytest.mark.usefixtures("working_set")
+def test_outdated(project, pdm, index):
+    pdm(["add", "requests"], obj=project, strict=True, cleanup=False)
+    project.project_config["pypi.url"] = "https://my.pypi.org/simple"
+    del project.pyproject.settings["source"]
+    project.pyproject.write()
+    index["/simple/requests/"] = b"""\
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>requests</h1>
+    <a
+      href="http://fixtures.test/artifacts/requests-2.20.0-py3-none-any.whl"
+      data-requires-python=">=3.7"
+    >
+      requests-2.20.0-py3-none-any.whl
+    </a>
+  </body>
+</html>
+
+"""
+
+    result = pdm(["outdated"], obj=project, strict=True, cleanup=False)
+    assert "| requests | default | 2.19.1    | 2.19.1 | 2.20.0 |" in result.stdout
+
+    result = pdm(["outdated", "re*"], obj=project, strict=True, cleanup=False)
+    assert "| requests | default | 2.19.1    | 2.19.1 | 2.20.0 |" in result.stdout
+
+    result = pdm(["outdated", "--json"], obj=project, strict=True, cleanup=False)
+    json_output = json.loads(result.stdout)
+    assert json_output == [
+        {
+            "package": "requests",
+            "groups": ["default"],
+            "installed_version": "2.19.1",
+            "pinned_version": "2.19.1",
+            "latest_version": "2.20.0",
+        }
+    ]
+
+
+@pytest.mark.usefixtures("local_finder")
+def test_outdated_in_given_venv(project, pdm):
+    project.pyproject.metadata["requires-python"] = ">=3.7"
+    project.pyproject.write()
+    project.global_config["python.use_venv"] = True
+    pdm(["venv", "create"], obj=project, strict=True)
+    pdm(["venv", "create", "--name", "second"], obj=project, strict=True)
+    project._saved_python = None
+    pdm(["add", "first", "--no-self"], obj=project, strict=True)
+    second_lockfile = str(project.root / "pdm.2.lock")
+    pdm(
+        ["add", "-G", "second", "--no-self", "-L", second_lockfile, "--venv", "second", "zipp==3.6.0"],
+        obj=project,
+        strict=True,
+    )
+    project.environment = None
+    result1 = pdm(["outdated", "--json"], obj=project, strict=True)
+    result2 = pdm(["outdated", "--json", "--venv", "second"], obj=project, strict=True)
+    outdated_in_default = {p["package"]: p for p in json.loads(result1.stdout)}
+    outdated_in_second = {p["package"]: p for p in json.loads(result2.stdout)}
+    # zipp is only installed in the second venv
+    assert outdated_in_default.get("zipp", {}).get("installed_version", "") == "", result1.stdout
+    assert outdated_in_second["zipp"]["installed_version"] == "3.6.0", result2.stdout
+    assert outdated_in_second["zipp"]["latest_version"] == "3.7.0", result2.stdout
+
+===== END FILE =====
+
+===== FILE: CHANGELOG.md [TRUNCATED] =====
+## Release v2.29.2 (2026-09-17)
+
+### Bug Fixes
+
+- Fix writing lock files specified as bare relative filenames with `pdm lock --lockfile`. ([#3891](https://github.com/pdm-project/pdm/issues/3891))
+- Preserve local paths containing spaces and their extras and environment markers when importing requirements files. ([#3894](https://github.com/pdm-project/pdm/issues/3894))
+
+### Documentation
+
+- List the install-pdm.py options the script actually accepts. ([#3889](https://github.com/pdm-project/pdm/issues/3889))
+
+
+## Release v2.29.1 (2026-09-14)
+
+### Features & Improvements
+
+- Explain missing lockfile groups and provide group-selection recovery guidance when installing, syncing, or updating groups. ([#2682](https://github.com/pdm-project/pdm/issues/2682))
+- Allow package-specific overrides for `exclude-newer` resolution limits. ([#3809](https://github.com/pdm-project/pdm/issues/3809))
+
+### Bug Fixes
+
+- Keep the separating comma out of the operator and accept a `v` prefix when converting Poetry version constraints. ([#3860](https://github.com/pdm-project/pdm/issues/3860))
+- Escape glob characters in the virtualenv lookup prefix, so a project whose directory name contains `[` or `]` can find its own virtualenv. ([#3869](https://github.com/pdm-project/pdm/issues/3869))
+- Write `pyproject.toml` and lockfiles atomically to prevent interrupted writes from truncating them. ([#3870](https://github.com/pdm-project/pdm/issues/3870))
+- Resolve the workspace root before making member paths relative, so a root given as a relative path or reached through a symlink no longer raises `ValueError`. ([#3874](https://github.com/pdm-project/pdm/issues/3874))
+- Replace the destination of an atomic write instead of unlinking it first, so an interrupted write can no longer destroy `pyproject.toml` or the lockfile. ([#3878](https://github.com/pdm-project/pdm/issues/3878))
+- Report the version part that could not be read, instead of blaming a postrelease for every parse failure. ([#3880](https://github.com/pdm-project/pdm/issues/3880))
+- Keep quoted local paths that contain `` - `` when parsing requirements files. ([#3885](https://github.com/pdm-project/pdm/issues/3885))
+
+### Documentation
+
+- Clarify dependency command effects on project declarations, lock metadata, and installed packages in the guide and CLI help. ([#2681](https://github.com/pdm-project/pdm/issues/2681))
+
+
+## Release v2.29.0 (2026-08-29)
+
+### Features & Improvements
+
+- Export editable local dependencies with relative paths in requirements files. ([#3294](https://github.com/pdm-project/pdm/issues/3294))
+- Extend `pdm run` with `--env`, `--env-file` and `--working-dir` options to set or override the corresponding script options dynamically. ([#3829](https://github.com/pdm-project/pdm/issues/3829))
+
+### Bug Fixes
+
+- Restrict a locked package to the platform it was resolved for when it doesn't belong to every lock target, so `pdm lock --platform ... --append` no longer adds entries that get installed on the other targets. ([#3261](https://github.com/pdm-project/pdm/issues/3261))
+- Keep Poetry `include` entries restricted to the sdist format when importing, writing them to `tool.pdm.build.source-includes` instead of dropping them. ([#3854](https://github.com/pdm-project/pdm/issues/3854))
+- Accept `--no-verify-ssl` on `pdm publish`, which was misspelled as `--no-very-ssl`. The old spelling keeps working as an alias. ([#3857](https://github.com/pdm-project/pdm/issues/3857))
+- Convert Poetry tilde constraints with fewer than three components to the bounds Poetry means: `~1.2` becomes `<1.3` rather than `<2.0`, and `~1` no longer produces an invalid `~=1` specifier that aborts the import. ([#3858](https://github.com/pdm-project/pdm/issues/3858))
+- Keep the separating comma out of the operator and accept a `v` prefix when converting Poetry version constraints. ([#3860](https://github.com/pdm-project/pdm/issues/3860))
+- Keep importing a Poetry project when an author or maintainer entry does not fit the `Name <email>` pattern. ([#3861](https://github.com/pdm-project/pdm/issues/3861))
+- Skip `requires-python` when a Pipfile `[requires]` table has no python version, instead of writing `>=None`. ([#3862](https://github.com/pdm-project/pdm/issues/3862))
+- Leave the version and description empty instead of aborting when a flit module cannot be parsed. ([#3864](https://github.com/pdm-project/pdm/issues/3864))
+- Respect dependency group selection options when exporting to `pylock.toml`, producing a single-use lock file that contains only the selected packages. ([#3866](https://github.com/pdm-project/pdm/issues/3866))
+
+
+## Release v2.28.2 (2026-08-18)
+
+### Bug Fixes
+
+- Keep environment inspection working for Python 3.9 targets when PDM uses dep-logic 0.7 or newer. ([#3838](https://github.com/pdm-project/pdm/issues/3838))
+- Cache the update check timestamp even when the version lookup fails, so that pdm no longer appears to hang on every command when PyPI is unreachable. ([#3840](https://github.com/pdm-project/pdm/issues/3840))
+- Don't crash with an `IndexError` when listing scripts and one of them is blank. A blank script is now listed as `<BLANK_SCRIPT>`. ([#3842](https://github.com/pdm-project/pdm/issues/3842))
+- Keep the whole template URL when `pdm new` is given an `ssh://` or credentialed Git URL, instead of truncating it at the userinfo `@`. ([#3843](https://github.com/pdm-project/pdm/issues/3843))
+- Strip comments preceded by any whitespace, not only a plain space, when importing a `requirements.txt` file. ([#3844](https://github.com/pdm-project/pdm/issues/3844))
+- Match `--trusted-host` on host and port when importing a `requirements.txt` file, and keep the port when exporting one. ([#3845](https://github.com/pdm-project/pdm/issues/3845))
+- Expand a `~` prefix in the `venv.location` config so `pdm venv list/remove/activate/purge` find virtualenvs created under it. ([#3847](https://github.com/pdm-project/pdm/issues/3847))
+- Convert a Poetry caret constraint on a `0.x` version to the upper bound Poetry documents, so `^0.2.3` becomes `<0.3.0` and `^0.0.3` becomes `<0.0.4` instead of `<1.0.0`. ([#3848](https://github.com/pdm-project/pdm/issues/3848))
+- Fill in a placeholder `project.name` and `project.version` for the `pyproject.toml` generated for `uv`, so `pdm lock`/`pdm install` work with `use_uv` on a project that declares neither. ([#3849](https://github.com/pdm-project/pdm/issues/3849))
+- Resolve nested requirement paths relative to remote requirements file URLs. ([#3850](https://github.com/pdm-project/pdm/issues/3850))
+
+
+## Release v2.28.1 (2026-08-11)
+
+### Features & Improvements
+
+- Defer command action and Python installer imports until their corresponding runtime paths execute. ([#3673](https://github.com/pdm-project/pdm/issues/3673))
+- Add `{run_cwd}` placeholder for scripts to reference the original working directory. ([#3734](https://github.com/pdm-project/pdm/issues/3734))
+- Add opt-in canonical lock input freshness via `tool.pdm.resolution.lock_inputs` while retaining sticky lockfile behavior and legacy hash fallback for existing lock files. ([#3821](https://github.com/pdm-project/pdm/issues/3821))
+- Integrate `argcomplete` for simplified command-line completion scripts. ([#3823](https://github.com/pdm-project/pdm/issues/3823))
+
+### Bug Fixes
+
+- Keep workspace members in their explicitly declared dependency groups instead of adding them to ``default`` in the lockfile. ([#3816](https://github.com/pdm-project/pdm/issues/3816))
+- Keep the cached parsed version intact when stripping the local segment in `comparable_version()`. ([#3817](https://github.com/pdm-project/pdm/issues/3817))
+- Make `use_uv` support adding local files. ([#3822](https://github.com/pdm-project/pdm/issues/3822))
+- Add a Poetry optional dependency to every extra that lists it when importing, instead of only the first one. ([#3831](https://github.com/pdm-project/pdm/issues/3831))
+- Do not write null values into the generated `pyproject.toml` when importing a flit project that omits `author-email`/`maintainer-email` or sets only one of `include` and `exclude` in `[tool.flit.sdist]`. ([#3832](https://github.com/pdm-project/pdm/issues/3832))
+
+### Miscellany
+
+- Add Python 3.15 preview version to the CI matrix. ([#3827](https://github.com/pdm-project/pdm/issues/3827))
+
+
+## Release v2.28.0 (2026-06-23)
+
+### Features & Improvements
+
+- Add experimental workspace support for managing local member projects in a shared root lock file. ([#1505](https://github.com/pdm-project/pdm/issues/1505))
+- Defer startup-time imports for Python, virtualenv, and self-management commands. ([#3673](https://github.com/pdm-project/pdm/issues/3673))
+
+### Bug Fixes
+
+- Fix `pdm completion bash` printing `__ltrim_colon_completions: command not found` (and a similar error for `_get_comp_words_by_ref`) when the generated script is sourced in a bash without the `bash-completion` package loaded, such as Git Bash on Windows or minimal Linux containers. The script now defines small fallbacks for both helpers when they are not already available. ([#3793](https://github.com/pdm-project/pdm/issues/3793))
+- Avoid forwarding duplicate SIGINT in pdm run on POSIX. ([#3808](https://github.com/pdm-project/pdm/issues/3808))
+
+### Documentation
+
+- Fix the Windows installation instructions for a specific version. `Invoke-Expression` (`iex`) does not accept an `-Args` parameter and cannot forward arguments to a piped script, so the documented command failed. Use the `$env:PDM_VERSION` environment variable, which the install script reads, instead. ([#3792](https://github.com/pdm-project/pdm/issues/3792))
+
+
+## Release v2.27.0 (2026-05-21)
+
+### Breaking Changes
+
+- Update the minimum required Python version to 3.10. ([#3787](https://github.com/pdm-project/pdm/issues/3787))
+
+### Features & Improvements
+
+- Respect existing values of `pyproject.toml` when running `pdm init` or `pdm new`. ([#3786](https://github.com/pdm-project/pdm/issues/3786))
+- Move project plugin installations from `.pdm-plugins` under the project root to an isolated cache directory, and add a fixer to migrate existing plugin directories. ([#3790](https://github.com/pdm-project/pdm/issues/3790))
+- Remove legacy importlib compatibility wrappers and use standard-library `importlib.metadata` and `importlib.resources` APIs directly. ([#3796](https://github.com/pdm-project/pdm/issues/3796))
+
+### Bug Fixes
+
+- Fix a security issue with the installer to disallow installing to paths outside of the scheme directory. ([#3787](https://github.com/pdm-project/pdm/issues/3787))
+- Refuse to write project-local config and state files (`pdm.toml`, `.pdm-python`, `.python-version`) when the destination is a symlink, preventing an untrusted repository from clobbering files outside the project root. ([#3788](https://github.com/pdm-project/pdm/issues/3788))
+- Fix a regression issue that `PDM_LOCKFILE` env var is not respected. ([#3794](https://github.com/pdm-project/pdm/issues/3794))
+- Allow configuring the default lock `--exclude-newer` value with `strategy.exclude-newer`. ([#3795](https://github.com/pdm-project/pdm/issues/3795))
+
+
+## Release v2.26.9 (2026-05-10)
+
+### Features & Improvements
+
+- Support `exclude-newer` in `pyproject.toml` in the `[tool.pdm.resolution]` table ([#3776](https://github.com/pdm-project/pdm/issues/3776))
+
+### Bug Fixes
+
+- Preserve pylock package markers when refreshing lockfile hashes. ([#3773](https://github.com/pdm-project/pdm/issues/3773))
+
+
+## Release v2.26.8 (2026-04-21)
+
+### Features & Improvements
+
+- `pdm lock --exclude-newer` now accepts relative durations in the format `N{d|h|w}`, such as `7d`, `12h`, and `3w`, in addition to absolute UTC dates and timestamps. ([#3760](https://github.com/pdm-project/pdm/issues/3760))
+
+### Bug Fixes
+
+- Fixed `pdm add --frozen-lockfile --no-sync` to skip dependency resolution and update only `pyproject.toml` without attempting to write the lockfile. ([#3755](https://github.com/pdm-project/pdm/issues/3755))
+- Fix `[tool.pdm.options]` being loaded from the current working directory instead of the target project when `-p`/`--project` is used. ([#3756](https://github.com/pdm-project/pdm/issues/3756))
+- Put `make_file_executable` into `pdm.utils` to replace the method of the same name in `installer`. To fix a breakage introduced by `installer` v1. ([#3764](https://github.com/pdm-project/pdm/issues/3764))
+- Fix `pdm init <template>` overwriting the template's additions to `build-system.requires` when `build-system.build-backend` matches the user's selection. ([#3766](https://github.com/pdm-project/pdm/issues/3766))
+- Fixed `PySpecSet` merging to handle impossible Python version ranges like `>=3.6,<3.4` without crashing on empty or inverted gaps. ([#3767](https://github.com/pdm-project/pdm/issues/3767))
+
+### Documentation
+
+- The latest documentation version now shows a warning banner explaining that it is kept in sync with the main branch and may not match the features available in the latest released version. ([#3765](https://github.com/pdm-project/pdm/issues/3765))
+
+
+## Release v2.26.7 (2026-03-24)
+
+### Features & Improvements
+
+- Speed up dependency resolution when there are complex conflicts. ([#3751](https://github.com/pdm-project/pdm/issues/3751))
+
+### Documentation
+
+- Switch to Zensical as docs generator. ([#3752](https://github.com/pdm-project/pdm/issues/3752))
+
+### Miscellany
+
+- Add comprehensive tests for completion, show, search, and info commands to improve test coverage ([#3541](https://github.com/pdm-project/pdm/issues/3541))
+
+
+## Release v2.26.6 (2026-01-22)
+
+### Bug Fixes
+
+- Support `packaging==26.0` changes for version comparison ([#3729](https://github.com/pdm-project/pdm/issues/3729))
+
+
+## Release v2.26.5 (2026-01-21)
+
+### Bug Fixes
+
+- Respect the project path when using cookiecutter template in `pdm init` command. ([#3721](https://github.com/pdm-project/pdm/issues/3721))
+- Fix a bug that `resolution.excludes` is not applied when evaluating candidates from the lock file. ([#3726](https://github.com/pdm-project/pdm/issues/3726))
+
+### Documentation
+
+- Remove chatbot from the docs page footer. ([#3722](https://github.com/pdm-project/pdm/issues/3722))
+- Generate llms.txt for docs powered by `mkdocs-llmstxt`. ([#3723](https://github.com/pdm-project/pdm/issues/3723))
+
+
+## Release v2.26.4 (2026-01-09)
+
+### Bug Fixes
+
+- Make sure cursor closing for fixing PyPy different gc mode also add PyPy in CI. ([#3708](https://github.com/pdm-project/pdm/issues/3708))
+- Fix a bug that old HTTP cache directories cause PDM to crash when trying to clear them. ([#3715](https://github.com/pdm-project/pdm/issues/3715))
+
+
+## Release v2.26.3 (2025-12-24)
+
+### Features & Improvements
+
+- Port to `hishel` 1.0.0. ([#3700](https://github.com/pdm-project/pdm/issues/3700))
+
+### Bug Fixes
+
+- Update `.gitignore` file in the default template. ([#3686](https://github.com/pdm-project/pdm/issues/3686))
+- Correct the sysconfig variables for Python standalone build installations. ([#3693](https://github.com/pdm-project/pdm/issues/3693))
+- Ignore `packages.vcs.requested-revision` if it's None when formatting pylock.toml. ([#3694](https://github.com/pdm-project/pdm/issues/3694))
+- Fix test failures with uv test cases using non-venv Python interpreters. ([#3698](https://github.com/pdm-project/pdm/issues/3698))
+
+
+## Release v2.26.2 (2025-11-24)
+
+### Features & Improvements
+
+- Only parse TOML document with `tomlkit` when writing is required. ([#3672](https://github.com/pdm-project/pdm/issues/3672))
+- Add SHA256 checksums for binary releases during the release workflow and create an installer script that downloads binaries from GitHub releases with automatic platform detection and checksum verification. ([#3679](https://github.com/pdm-project/pdm/issues/3679))
+
+### Bug Fixes
+
+- Fix test_use_python_write_file_multiple_versions to match PDM's actual behavior. ([#3660](https://github.com/pdm-project/pdm/issues/3660))
+- Correctly calculate the venv path for `UV_PROJECT_ENVIRONMENT` env var when using uv mode. ([#3675](https://github.com/pdm-project/pdm/issues/3675))
+- Ensure `implementation.gil_disabled` is a boolean in `get_current_env_spec`. This fix an issue that free-threaded wheels get rejected incorrectly. ([#3677](https://gi
+===== END FILE =====

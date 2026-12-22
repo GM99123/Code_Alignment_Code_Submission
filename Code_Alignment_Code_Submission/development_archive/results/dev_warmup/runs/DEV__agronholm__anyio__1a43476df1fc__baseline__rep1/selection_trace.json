@@ -1,0 +1,318 @@
+{
+ "strategy": "baseline",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5976,
+ "candidate_files": 26,
+ "changed_code_included": [
+  {
+   "path": "src/anyio/_core/_synchronization.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/test_synchronization.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "src/anyio/_core/_synchronization.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/test_synchronization.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "estimated_tokens": 1159,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "CLAUDE.md",
+   "rank": 2,
+   "estimated_tokens": 15,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "README.rst",
+   "rank": 3,
+   "estimated_tokens": 834,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "docs/api.rst",
+   "rank": 4,
+   "estimated_tokens": 1583,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "CLAUDE.md",
+   "rank": 2,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "README.rst",
+   "rank": 3,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "docs/api.rst",
+   "rank": 4,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "truncated"
+  },
+  {
+   "path": "docs/basics.rst",
+   "rank": 5,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/cancellation.rst",
+   "rank": 6,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/contextmanagers.rst",
+   "rank": 7,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/contributing.rst",
+   "rank": 8,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/faq.rst",
+   "rank": 9,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/fileio.rst",
+   "rank": 10,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/index.rst",
+   "rank": 11,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/migration.rst",
+   "rank": 12,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/networking.rst",
+   "rank": 13,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/signals.rst",
+   "rank": 14,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/streams.rst",
+   "rank": 15,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/subinterpreters.rst",
+   "rank": 16,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/subprocesses.rst",
+   "rank": 17,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/support.rst",
+   "rank": 18,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/synchronization.rst",
+   "rank": 19,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/tasks.rst",
+   "rank": 20,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/tempfile.rst",
+   "rank": 21,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/testing.rst",
+   "rank": 22,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/threads.rst",
+   "rank": 23,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/typedattrs.rst",
+   "rank": 24,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/versionhistory.rst",
+   "rank": 25,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/why.rst",
+   "rank": 26,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

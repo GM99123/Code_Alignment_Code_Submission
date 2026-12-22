@@ -1,0 +1,726 @@
+
+===== CHANGED CODE: src/anyio/_core/_synchronization.py [EXCERPT] =====
+from __future__ import annotations
+
+import math
+import sys
+from collections import deque
+from collections.abc import Callable
+from dataclasses import dataclass
+from types import TracebackType
+from typing import TypeVar
+
+from ..lowlevel import checkpoint_if_cancelled
+from ._eventloop import get_async_backend
+from ._exceptions import BusyResourceError, NoEventLoopError
+from ._tasks import CancelScope
+from ._testing import TaskInfo, get_current_task
+
+if sys.version_info >= (3, 11):
+    from typing import Self
+else:
+    from typing_extensions import Self
+
+T = TypeVar("T")
+
+
+@dataclass(frozen=True)
+class EventStatistics:
+    """
+    :ivar int tasks_waiting: number of tasks waiting on :meth:`~.Event.wait`
+    """
+
+    tasks_waiting: int
+
+
+@dataclass(frozen=True)
+class CapacityLimiterStatistics:
+    """
+    :ivar int borrowed_tokens: number of tokens currently borrowed by tasks
+    :ivar float total_tokens: total number of available tokens
+    :ivar tuple borrowers: tasks or other objects currently holding tokens borrowed from
+        this limiter
+    :ivar int tasks_waiting: number of tasks waiting on
+        :meth:`~.CapacityLimiter.acquire` or
+        :meth:`~.CapacityLimiter.acquire_on_behalf_of`
+    """
+
+    borrowed_tokens: int
+    total_tokens: float
+    borrowers: tuple[object, ...]
+    tasks_waiting: int
+
+
+@dataclass(frozen=True)
+class LockStatistics:
+    """
+    :ivar bool locked: flag indicating if this lock is locked or not
+    :ivar ~anyio.TaskInfo owner: task currently holding the lock (or ``None`` if the
+        lock is not held by any task)
+    :ivar int tasks_waiting: number of tasks waiting on :meth:`~.Lock.acquire`
+    """
+
+    locked: bool
+    owner: TaskInfo | None
+    tasks_waiting: int
+
+
+@dataclass(frozen=True)
+class ConditionStatistics:
+    """
+    :ivar int tasks_waiting: number of tasks blocked on :meth:`~.Condition.wait`
+    :ivar ~anyio.LockStatistics lock_statistics: statistics of the underlying
+        :class:`~.Lock`
+    """
+
+    tasks_waiting: int
+    lock_statistics: LockStatistics
+
+
+@dataclass(frozen=True)
+class SemaphoreStatistics:
+    """
+    :ivar int tasks_waiting: number of tasks waiting on :meth:`~.Semaphore.acquire`
+
+    """
+
+    tasks_waiting: int
+
+
+class Event:
+    __slots__ = ("__weakref__",)
+
+    def __new__(cls) -> Event:
+        try:
+            return get_async_backend().create_event()
+        except NoEventLoopError:
+            return EventAdapter()
+
+    def set(self) -> None:
+        """Set the flag, notifying all listeners."""
+        raise NotImplementedError
+
+    def is_set(self) -> bool:
+        """Return ``True`` if the flag is set, ``False`` if not."""
+        raise NotImplementedError
+
+    async def wait(self) -> None:
+        """
+        Wait until the flag has been set.
+
+        If the flag has already been set when this method is called, it returns
+        immediately.
+
+        """
+        raise NotImplementedError
+
+    def statistics(self) -> EventStatistics:
+        """Return statistics about the current state of this event."""
+        raise NotImplementedError
+
+
+class EventAdapter(Event):
+    __slots__ = "_internal_event", "_is_set"
+
+    def __new__(cls) -> Self:
+        return object.__new__(cls)
+
+    def __init__(self) -> None:
+        self._internal_event: Event | None = None
+        self._is_set = False
+
+    @property
+    def _event(self) -> Event:
+        if self._internal_event is None:
+            self._internal_event = get_async_backend().create_event()
+            if self._is_set:
+                self._internal_event.set()
+
+        return self._internal_event
+
+    def set(self) -> None:
+        if self._internal_event is None:
+            self._is_set = True
+        else:
+            self._event.set()
+
+    def is_set(self) -> bool:
+        if self._internal_event is None:
+            return self._is_set
+
+        return self._internal_event.is_set()
+
+    async def wait(self) -> None:
+        await self._event.wait()
+
+    def statistics(self) -> EventStatistics:
+        if self._internal_event is None:
+            return EventStatistics(tasks_waiting=0)
+
+        return self._internal_event.statistics()
+
+
+class Lock:
+    __slots__ = ("__weakref__",)
+
+    def __new__(cls, *, fast_acquire: bool = False) -> Lock:
+        try:
+            return get_async_backend().create_lock(fast_acquire=fast_acquire)
+        except NoEventLoopError:
+            return LockAdapter(fast_acquire=fast_acquire)
+
+    async def __aenter__(self) -> None:
+        await self.acquire()
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
+===== END FILE =====
+
+===== CHANGED CODE: tests/test_synchronization.py [EXCERPT] =====
+from __future__ import annotations
+
+import asyncio
+import math
+from contextlib import AbstractContextManager
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+from anyio import (
+    CancelScope,
+    CapacityLimiter,
+    Condition,
+    Event,
+    Lock,
+    Semaphore,
+    WouldBlock,
+    create_task_group,
+    fail_after,
+    move_on_after,
+    run,
+    to_thread,
+    wait_all_tasks_blocked,
+)
+from anyio.lowlevel import checkpoint
+
+from .conftest import asyncio_params
+
+if TYPE_CHECKING:
+    from anyio.abc import TaskStatus
+
+
+class TestLock:
+    async def test_contextmanager(self) -> None:
+        async def task() -> None:
+            assert lock.locked()
+            async with lock:
+                results.append("2")
+
+        results = []
+        lock = Lock()
+        async with create_task_group() as tg, lock:
+            tg.start_soon(task)
+            await wait_all_tasks_blocked()
+            results.append("1")
+
+        assert not lock.locked()
+        assert results == ["1", "2"]
+
+    async def test_manual_acquire(self) -> None:
+        async def task() -> None:
+            assert lock.locked()
+            await lock.acquire()
+            try:
+                results.append("2")
+            finally:
+                lock.release()
+
+        results = []
+        lock = Lock()
+        async with create_task_group() as tg:
+            await lock.acquire()
+            try:
+                tg.start_soon(task)
+                await wait_all_tasks_blocked()
+                results.append("1")
+            finally:
+                lock.release()
+
+        assert not lock.locked()
+        assert results == ["1", "2"]
+
+    async def test_fast_acquire(self) -> None:
+        """
+        Test that fast_acquire=True does not yield back control to the event loop when
+        there is no contention.
+
+        """
+        other_task_called = False
+
+        async def other_task() -> None:
+            nonlocal other_task_called
+            other_task_called = True
+
+        lock = Lock(fast_acquire=True)
+        async with create_task_group() as tg:
+            tg.start_soon(other_task)
+            async with lock:
+                assert not other_task_called
+
+    async def test_acquire_nowait(self) -> None:
+        lock = Lock()
+        lock.acquire_nowait()
+        assert lock.locked()
+
+    async def test_acquire_nowait_wouldblock(self) -> None:
+        async def try_lock() -> None:
+            pytest.raises(WouldBlock, lock.acquire_nowait)
+
+        lock = Lock()
+        async with lock, create_task_group() as tg:
+            assert lock.locked()
+            tg.start_soon(try_lock)
+
+    @pytest.mark.parametrize("fast_acquire", [True, False])
+    async def test_acquire_twice_async(self, fast_acquire: bool) -> None:
+        lock = Lock(fast_acquire=fast_acquire)
+        await lock.acquire()
+        with pytest.raises(
+            RuntimeError, match="Attempted to acquire an already held Lock"
+        ):
+            await lock.acquire()
+
+    async def test_acquire_twice_sync(self) -> None:
+        lock = Lock()
+        lock.acquire_nowait()
+        with pytest.raises(
+            RuntimeError, match="Attempted to acquire an already held Lock"
+        ):
+            lock.acquire_nowait()
+
+    @pytest.mark.parametrize(
+        "release_first",
+        [pytest.param(False, id="releaselast"), pytest.param(True, id="releasefirst")],
+    )
+    async def test_cancel_during_acquire(self, release_first: bool) -> None:
+        acquired = False
+
+        async def task(*, task_status: TaskStatus) -> None:
+            nonlocal acquired
+            task_status.started()
+            async with lock:
+                acquired = True
+
+        lock = Lock()
+        async with create_task_group() as tg:
+            await lock.acquire()
+            await tg.start(task)
+            tg.cancel_scope.cancel()
+            with CancelScope(shield=True):
+                if release_first:
+                    lock.release()
+                    await wait_all_tasks_blocked()
+                else:
+                    await wait_all_tasks_blocked()
+                    lock.release()
+
+        assert not acquired
+        assert not lock.locked()
+
+    async def test_statistics(self) -> None:
+        async def waiter() -> None:
+            async with lock:
+                pass
+
+        lock = Lock()
+        async with create_task_group() as tg:
+            assert not lock.statistics().locked
+            assert lock.statistics().tasks_waiting == 0
+            async with lock:
+                assert lock.statistics().locked
+                assert lock.statistics().tasks_waiting == 0
+                for i in range(1, 3):
+                    tg.star
+===== END FILE =====
+
+===== FILE: AGENTS.md =====
+# AGENTS.md — Guidelines for AI Agents working on anyio
+
+## Project Overview
+
+AnyIO is a high-level asynchronous concurrency and networking library for Python that works on top of both **asyncio** and **Trio**. Source code lives in `src/`, tests in `tests/`.
+
+## Building & Testing
+
+- **Python**: Check the minimum Python version by looking at the `requires-python` field in `pyproject.toml`.
+- **Install the project and test dependencies**: `pip install --group test -e .`.
+- **Run tests**: `pytest` (runs from the `tests/` directory automatically via `pyproject.toml` config). Tests run against all supported backends by default.
+- **Linting**: The project uses **pre-commit** for linting, formatting and static type checking. Run `pre-commit run -a` to check everything.
+
+## Code Style
+
+- Follow the existing code style — the project enforces it via Ruff (see `[tool.ruff]` in `pyproject.toml`).
+- Import order is managed by Ruff's isort integration; always add `from __future__ import annotations` as the first import.
+- Use the latest idioms supported by the minimum Python version (such as `X | Y` union syntax in annotations, etc.).
+- Always add a blank line after a control block ends, and there is more code to follow. Do not add blank lines between related parts of the same control block (e.g. `if...elif...else`).
+
+## Pull Request Guidelines
+
+Important: Before making a pull request, check if anyone else has already made a PR that fixes the same issue or implements the same feature.
+If there is an existing PR that does what your PR would do, and your PR would not be substantially superior, then do not send it.
+Instead, collaborate with the original PR author to improve that one. Duplicate AI-generated PRs are grounds for a ban.
+
+Every pull request **must** follow the PR template in `.github/pull_request_template.md`. Do **not** erase or replace the template contents — PRs that do so will be closed without review.
+
+A properly filled-out PR contains:
+
+### 1. Changes section
+
+- Reference the related issue number, if applicable (e.g., `Fixes #123.`).
+- Provide a short description of what the PR changes and why. This should be a terse, information-dense summary of what problem was fixed or what feature was added, or otherwise what was changed.
+
+### 2. Checklist
+
+Complete the checklist where applicable:
+- **Tests** — Add or update tests in `tests/` that would fail without the patch.
+- **Documentation** — Update docs in `docs/` if behavior changes or new features are introduced.
+- **Changelog** — Add a new entry in `docs/versionhistory.rst`.
+
+Trivial changes (typo fixes, code reformatting) may skip the checklist items.
+
+### 3. Changelog entry format
+
+A changelog entry should look like:
+
+```md
+- Fix big bad boo-boo in task groups
+  (`#123 <https://github.com/agronholm/anyio/issues/123>`_; PR by @yourgithubaccount)
+```
+
+If there is no linked issue, link to the pull request itself instead (update the changelog after the PR is created to get the PR number).
+
+### 4. Changelog entry placement
+
+If the PR warrants a changelog entry, it must be added under the `**UNRELEASED**` section.
+If there is no such section yet, add it to the top, right below the note about semantic versioning.
+Entries in the changelog should be ordered as follows:
+
+#. Backwards incompatible changes (prefixed with `**BACKWARDS INCOMPATIBLE**`)
+#. New features (should start with the word `Added`)
+#. Backwards compatible uncategorized but user-visible code changes (should start with the word `Changed`; add the entry below any new features but before bug fixes)
+#. Bug fixes (should start with the word `Fixed`; add the entry to the bottom of the section)
+
+### 5. Good and bad examples
+
+Here is a good example of a PR that adds a new feature: https://github.com/agronholm/anyio/pull/1100
+Here is a bad example of a PR that overwrites the PR template and lacks tests and a changelog entry: https://github.com/agronholm/anyio/pull/1112
+
+## Repository Layout
+
+| Path                               | Description                        |
+|------------------------------------|------------------------------------|
+| `src/anyio/`                       | Main library source                |
+| `src/anyio/_backends/`             | Backend implementations            |
+| `tests/`                           | Test suite (pytest + anyio plugin) |
+| `docs/`                            | Sphinx documentation               |
+| `docs/versionhistory.rst`          | Changelog                          |
+| `.github/pull_request_template.md` | PR template (must be respected)    |
+
+===== END FILE =====
+
+===== FILE: CLAUDE.md =====
+@AGENTS.md
+
+===== END FILE =====
+
+===== FILE: README.rst =====
+.. image:: https://github.com/agronholm/anyio/actions/workflows/test.yml/badge.svg
+  :target: https://github.com/agronholm/anyio/actions/workflows/test.yml
+  :alt: Build Status
+.. image:: https://coveralls.io/repos/github/agronholm/anyio/badge.svg?branch=master
+  :target: https://coveralls.io/github/agronholm/anyio?branch=master
+  :alt: Code Coverage
+.. image:: https://readthedocs.org/projects/anyio/badge/?version=latest
+  :target: https://anyio.readthedocs.io/en/latest/?badge=latest
+  :alt: Documentation
+.. image:: https://badges.gitter.im/gitterHQ/gitter.svg
+  :target: https://gitter.im/python-trio/AnyIO
+  :alt: Gitter chat
+.. image:: https://tidelift.com/badges/package/pypi/anyio
+  :target: https://tidelift.com/subscription/pkg/pypi-anyio
+  :alt: Tidelift
+
+AnyIO is an asynchronous networking and concurrency library that works on top of either asyncio_ or
+Trio_. It implements Trio-like `structured concurrency`_ (SC) on top of asyncio and works in harmony
+with the native SC of Trio itself.
+
+Applications and libraries written against AnyIO's API will run unmodified on either asyncio_ or
+Trio_. AnyIO can also be adopted into a library or application incrementally – bit by bit, no full
+refactoring necessary. It will blend in with the native libraries of your chosen backend.
+
+To find out why you might want to use AnyIO's APIs instead of asyncio's, you can read about it
+`here <https://anyio.readthedocs.io/en/stable/why.html>`_.
+
+Documentation
+-------------
+
+View full documentation at: https://anyio.readthedocs.io/
+
+Features
+--------
+
+AnyIO offers the following functionality:
+
+* Task groups (nurseries_ in trio terminology)
+* High-level networking (TCP, UDP and UNIX sockets)
+
+  * `Happy eyeballs`_ algorithm for TCP connections (more robust than that of asyncio on Python
+    3.8)
+  * async/await style UDP sockets (unlike asyncio where you still have to use Transports and
+    Protocols)
+
+* A versatile API for byte streams and object streams
+* Inter-task synchronization and communication (locks, conditions, events, semaphores, object
+  streams and futures)
+* Worker threads
+* Subprocesses
+* Subinterpreter support for code parallelization (on Python 3.13 and later)
+* Asynchronous file I/O (using worker threads)
+* Signal handling
+* Asynchronous versions of the functools_ and itertools_ modules
+
+AnyIO also comes with its own pytest_ plugin which also supports asynchronous fixtures.
+It even works with the popular Hypothesis_ library.
+
+.. _asyncio: https://docs.python.org/3/library/asyncio.html
+.. _Trio: https://github.com/python-trio/trio
+.. _structured concurrency: https://en.wikipedia.org/wiki/Structured_concurrency
+.. _nurseries: https://trio.readthedocs.io/en/stable/reference-core.html#nurseries-and-spawning
+.. _Happy eyeballs: https://en.wikipedia.org/wiki/Happy_Eyeballs
+.. _pytest: https://docs.pytest.org/en/latest/
+.. _functools: https://docs.python.org/3/library/functools.html
+.. _itertools: https://docs.python.org/3/library/itertools.html
+.. _Hypothesis: https://hypothesis.works/
+
+Security contact information
+----------------------------
+
+To report a security vulnerability, please use the `Tidelift security contact`_.
+Tidelift will coordinate the fix and disclosure.
+
+.. _Tidelift security contact: https://tidelift.com/security
+
+===== END FILE =====
+
+===== FILE: docs/api.rst [TRUNCATED] =====
+API reference
+=============
+
+Event loop
+----------
+
+.. autofunction:: anyio.run
+.. autofunction:: anyio.get_all_backends
+.. autofunction:: anyio.get_available_backends
+.. autofunction:: anyio.get_cancelled_exc_class
+.. autofunction:: anyio.sleep
+.. autofunction:: anyio.sleep_forever
+.. autofunction:: anyio.sleep_until
+.. autofunction:: anyio.current_time
+
+Asynchronous resources
+----------------------
+
+.. autofunction:: anyio.aclose_forcefully
+
+.. autoclass:: anyio.abc.AsyncResource
+
+Typed attributes
+----------------
+
+.. autofunction:: anyio.typed_attribute
+
+.. autoclass:: anyio.TypedAttributeSet
+.. autoclass:: anyio.TypedAttributeProvider
+
+Timeouts and cancellation
+-------------------------
+
+.. autofunction:: anyio.move_on_after
+.. autofunction:: anyio.move_on_at
+.. autofunction:: anyio.fail_after
+.. autofunction:: anyio.fail_at
+.. autofunction:: anyio.current_effective_deadline
+
+.. autoclass:: anyio.CancelScope
+
+Task groups
+-----------
+
+.. autofunction:: anyio.create_task_group
+.. autoclass:: anyio.TaskHandle
+
+.. autoclass:: anyio.abc.TaskGroup
+.. autoclass:: anyio.abc.TaskStatus
+
+Running code in worker threads
+------------------------------
+
+.. autofunction:: anyio.to_thread.run_sync
+.. autofunction:: anyio.to_thread.current_default_thread_limiter
+
+Running code in subinterpreters
+-------------------------------
+
+.. autofunction:: anyio.to_interpreter.run_sync
+.. autofunction:: anyio.to_interpreter.current_default_interpreter_limiter
+
+Running code in worker processes
+--------------------------------
+
+.. autofunction:: anyio.to_process.run_sync
+.. autofunction:: anyio.to_process.current_default_process_limiter
+
+Running asynchronous code from other threads
+--------------------------------------------
+
+.. autofunction:: anyio.from_thread.run
+.. autofunction:: anyio.from_thread.run_sync
+.. autofunction:: anyio.from_thread.check_cancelled
+.. autofunction:: anyio.from_thread.start_blocking_portal
+
+.. autoclass:: anyio.from_thread.BlockingPortal
+.. autoclass:: anyio.from_thread.BlockingPortalProvider
+
+Async file I/O
+--------------
+
+.. autofunction:: anyio.open_file
+.. autofunction:: anyio.wrap_file
+
+.. autoclass:: anyio.AsyncFile
+.. autoclass:: anyio.Path
+
+Temporary files and directories
+-------------------------------
+
+.. autofunction:: anyio.mkstemp
+.. autofunction:: anyio.mkdtemp
+.. autofunction:: anyio.gettempdir
+.. autofunction:: anyio.gettempdirb
+
+.. autoclass:: anyio.TemporaryFile
+.. autoclass:: anyio.NamedTemporaryFile
+.. autoclass:: anyio.SpooledTemporaryFile
+.. autoclass:: anyio.TemporaryDirectory
+
+Context manager mix-in classes
+------------------------------
+
+.. autoclass:: anyio.ContextManagerMixin
+   :special-members: __contextmanager__
+
+.. autoclass:: anyio.AsyncContextManagerMixin
+   :special-members: __asynccontextmanager__
+
+Streams and stream wrappers
+---------------------------
+
+.. autofunction:: anyio.create_memory_object_stream
+
+.. autoclass:: anyio.abc.UnreliableObjectReceiveStream()
+.. autoclass:: anyio.abc.UnreliableObjectSendStream()
+.. autoclass:: anyio.abc.UnreliableObjectStream()
+.. autoclass:: anyio.abc.ObjectReceiveStream()
+.. autoclass:: anyio.abc.ObjectSendStream()
+.. autoclass:: anyio.abc.ObjectStream()
+.. autoclass:: anyio.abc.ByteReceiveStream
+.. autoclass:: anyio.abc.ByteSendStream
+.. autoclass:: anyio.abc.ByteStream
+.. autoclass:: anyio.abc.Listener
+.. autoclass:: anyio.abc.ObjectStreamConnectable
+.. autoclass:: anyio.abc.ByteStreamConnectable
+
+.. autodata:: anyio.abc.AnyUnreliableByteReceiveStream
+.. autodata:: anyio.abc.AnyUnreliableByteSendStream
+.. autodata:: anyio.abc.AnyUnreliableByteStream
+.. autodata:: anyio.abc.AnyByteReceiveStream
+.. autodata:: anyio.abc.AnyByteSendStream
+.. autodata:: anyio.abc.AnyByteStream
+.. autodata:: anyio.abc.AnyByteStreamConnectable
+
+.. autoclass:: anyio.streams.buffered.BufferedByteReceiveStream
+.. autoclass:: anyio.streams.buffered.BufferedByteStream
+.. autoclass:: anyio.streams.file.FileStreamAttribute
+.. autoclass:: anyio.streams.file.FileReadStream
+.. autoclass:: anyio.streams.file.FileWriteStream
+.. autoclass:: anyio.streams.memory.MemoryObjectReceiveStream
+.. autoclass:: anyio.streams.memory.MemoryObjectSendStream
+.. autoclass:: anyio.streams.memory.MemoryObjectStreamStatistics
+.. autoclass:: anyio.streams.stapled.MultiListener
+.. autoclass:: anyio.streams.stapled.StapledByteStream
+.. autoclass:: anyio.streams.stapled.StapledObjectStream
+.. autoclass:: anyio.streams.text.TextReceiveStream
+.. autoclass:: anyio.streams.text.TextSendStream
+.. autoclass:: anyio.streams.text.TextStream
+.. autoclass:: anyio.streams.text.TextConnectable
+.. autoclass:: anyio.streams.tls.TLSAttribute
+.. autoclass:: anyio.streams.tls.TLSStream
+.. autoclass:: anyio.streams.tls.TLSListener
+.. autoclass:: anyio.streams.tls.TLSConnectable
+
+Sockets and networking
+----------------------
+
+.. autofunction:: anyio.as_connectable
+.. autofunction:: anyio.connect_tcp
+.. autofunction:: anyio.connect_unix
+.. autofunction:: anyio.create_tcp_listener
+.. autofunction:: anyio.create_unix_listener
+.. autofunction:: anyio.create_udp_socket
+.. autofunction:: anyio.create_connected_udp_socket
+.. autofunction:: anyio.getaddrinfo
+.. autofunction:: anyio.getnameinfo
+.. autofunction:: anyio.wait_readable
+.. autofunction:: anyio.wait_socket_readable
+.. autofunction:: anyio.wait_socket_writable
+.. autofunction:: anyio.wait_writable
+
+.. autoclass:: anyio.abc.SocketAttribute
+.. autoclass:: anyio.abc.SocketStream()
+.. autoclass:: anyio.abc.SocketListener()
+.. autoclass:: anyio.abc.UDPSocket()
+.. autoclass:: anyio.abc.ConnectedUDPSocket()
+.. autoclass:: anyio.abc.UNIXSocketStream()
+.. autoclass:: anyio.abc.UNIXDatagramSocket()
+.. autoclass:: anyio.abc.ConnectedUNIXDatagramSocket()
+.. autoclass:: anyio.TCPConnectable
+.. autoclass:: anyio.UNIXConnectable
+
+Subprocesses
+------------
+
+.. autofunction:: anyio.run_process
+.. autofunction:: anyio.open_process
+
+.. autoclass:: anyio.abc.Process
+
+Synchronization
+---------------
+
+.. autoclass:: anyio.Event
+.. autoclass:: anyio.Future
+.. autoclass:: anyio.Lock
+.. autoclass:: anyio.Condition
+.. autoclass:: anyio.Semaphore
+.. autoclass:: anyio.CapacityLimiter
+.. autoclass:: anyio.ResourceGuard
+
+.. autoclass:: anyio.LockStatistics
+.. autoclass:: anyio.EventStatistics
+.. autoclass:: anyio.ConditionStatis
+===== END FILE =====

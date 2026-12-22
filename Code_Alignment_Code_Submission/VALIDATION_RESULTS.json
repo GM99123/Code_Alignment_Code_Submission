@@ -1,0 +1,31 @@
+{
+  "validation_date_utc": "2026-10-26T15:59:35.063269+00:00",
+  "unit_tests": {
+    "passed": 12,
+    "failed": 0,
+    "command": "python -m pytest -q tests"
+  },
+  "reconstruction": {
+    "repackaged_input_archives": 5,
+    "restored_case_count": 5,
+    "structural_audit": "PASS",
+    "interface_isolation": "ISOLATION_VERIFIED_INTERFACE_LEVEL"
+  },
+  "historical_heldout": {
+    "cases": 5,
+    "strategies": 3,
+    "repetitions": 3,
+    "runs": 45,
+    "normal_submissions": 10,
+    "target_document_edits": 6,
+    "exact_historical_matches": 0,
+    "human_blinded_factual_reviews": 0
+  },
+  "caveats": [
+    "No new real LLM generation was conducted here.",
+    "Repackaged archives differ in byte hash from the absent original input archives.",
+    "The archived settings-freeze timestamp occurs after initial historical runs.",
+    "No OS-level container sandbox verification or human factual correctness measurement."
+  ],
+  "source": "original saved heldout run records and independently executed local tests, restore/audit and rescore commands"
+}

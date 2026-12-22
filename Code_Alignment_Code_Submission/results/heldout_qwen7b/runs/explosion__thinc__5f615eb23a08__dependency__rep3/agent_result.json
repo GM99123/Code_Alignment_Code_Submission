@@ -1,0 +1,25 @@
+{
+ "exit_status": "RepeatedFormatError",
+ "error": null,
+ "runtime_seconds": 90.191,
+ "model_calls": 5,
+ "agent_steps": 2,
+ "model_prompt_tokens": 32966,
+ "model_completion_tokens": 516,
+ "format_errors": 3,
+ "docctl_commands": [
+  {
+   "command": "docctl search website/docs/api-backends.md \"seq2col\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl replace_lines website/docs/api-backends.md 141 141 \"### Ops.seq2col {#seq2col tag=\\\"method\\\"}\\n\\n<inline-list>\\n\\n- **default:** <i name=\\\"yes\\\"></i> (`nW=1` only)\\n- **numpy:** <i name=\\\"yes\\\"></i>\\n- **cupy:** <i name=\\\"yes\\\"></i>\\n\\n</inline-list>\\n\\nGiven an `(M, N)` sequence of vectors, return an `(M, N*(nW*2+1))` sequence. The\\nnew sequence is constructed by concatenating `nW` preceding and succeeding\\nvectors onto each column in the sequence, to extract a window of features.\\n\\n| Argument       | Type                      | Description                                                       |\\n| -------------- | ------------------------- | ----------------------------------------------------------------- |\\n| `seq`          | <tt>Floats2d</tt>         | The original sequence.                                            |\\n| `nW`           | <tt>int</tt>              | The window size.                                                  |\\n| _keyword-only_ |                           |                                                                   |\\n| `lengths`      | <tt>Optional[Ints1d]</tt> | Sequence lengths, introduces padding around sequences.            |\\n| **RETURNS**    | <tt>Floats2d</tt>         | The created sequence containing preceding and succeeding vectors. |\\n\\n\"",
+   "rc": 0
+  }
+ ],
+ "docctl_edit_attempts": 1,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

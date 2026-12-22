@@ -1,0 +1,453 @@
+{
+ "strategy": "baseline",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5976,
+ "candidate_files": 43,
+ "changed_code_included": [
+  {
+   "path": "src/pdm/cli/commands/outdated.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/cli/test_outdated.py",
+   "rank": 0,
+   "estimated_tokens": 702,
+   "truncated": false,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "src/pdm/cli/commands/outdated.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/cli/test_outdated.py",
+   "rank": 0,
+   "estimated_tokens": 702,
+   "truncated": false,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "estimated_tokens": 913,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "rank": 2,
+   "estimated_tokens": 3168,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "rank": 2,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "truncated"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "rank": 3,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.md",
+   "rank": 4,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README_zh.md",
+   "rank": 5,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "SECURITY.md",
+   "rank": 6,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/benchmark.md",
+   "rank": 7,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/changelog.md",
+   "rank": 8,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/contributing.md",
+   "rank": 9,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/fixtures.md",
+   "rank": 10,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/dev/write.md",
+   "rank": 11,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/index.md",
+   "rank": 12,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/reference/api.md",
+   "rank": 13,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/reference/build.md",
+   "rank": 14,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/reference/pep621.md",
+   "rank": 15,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/advanced.md",
+   "rank": 16,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/config.md",
+   "rank": 17,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/dependency.md",
+   "rank": 18,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/hooks.md",
+   "rank": 19,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/lock-targets.md",
+   "rank": 20,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/lockfile.md",
+   "rank": 21,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/pep582.md",
+   "rank": 22,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/project.md",
+   "rank": 23,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/publish.md",
+   "rank": 24,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/scripts.md",
+   "rank": 25,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/template.md",
+   "rank": 26,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/uv.md",
+   "rank": 27,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/venv.md",
+   "rank": 28,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/usage/workspace.md",
+   "rank": 29,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/2472.doc.md",
+   "rank": 30,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3895.bugfix.md",
+   "rank": 31,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3902.bugfix.md",
+   "rank": 32,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3903.bugfix.md",
+   "rank": 33,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "news/3904.feature.md",
+   "rank": 34,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "src/pdm/cli/templates/default/README.md",
+   "rank": 35,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-module/README.md",
+   "rank": 36,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-package/README.md",
+   "rank": 37,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-parent-package/README.md",
+   "rank": 38,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/demo-src-package/README.md",
+   "rank": 39,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/flit-demo/README.rst",
+   "rank": 40,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/test-hatch-static/README.md",
+   "rank": 41,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/test-monorepo/README.md",
+   "rank": 42,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "tests/fixtures/projects/test-setuptools/README.md",
+   "rank": 43,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

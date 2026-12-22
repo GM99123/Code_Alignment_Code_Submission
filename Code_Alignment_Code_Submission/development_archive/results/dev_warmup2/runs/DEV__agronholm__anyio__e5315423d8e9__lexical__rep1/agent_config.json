@@ -1,0 +1,19 @@
+{
+ "sandbox": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/dev_warmup2/runs/DEV__agronholm__anyio__e5315423d8e9__lexical__rep1/sandbox",
+ "model_name": "ollama/qwen2.5-coder:7b",
+ "temperature": 0.0,
+ "max_tokens": 700,
+ "step_limit": 14,
+ "wall_time_limit": 900,
+ "changed_code": [
+  "src/anyio/_core/_sockets.py",
+  "tests/test_sockets.py"
+ ],
+ "editable_docs": [
+  "docs/versionhistory.rst"
+ ],
+ "trajectory_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/dev_warmup2/runs/DEV__agronholm__anyio__e5315423d8e9__lexical__rep1/trajectory.json",
+ "result_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/dev_warmup2/runs/DEV__agronholm__anyio__e5315423d8e9__lexical__rep1/agent_result.json",
+ "api_base": null,
+ "deterministic_outputs": null
+}

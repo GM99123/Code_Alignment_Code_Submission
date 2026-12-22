@@ -1,0 +1,102 @@
+[
+  {
+    "case_id": "pdm-project__pdm__2e46485cc984",
+    "repo": "pdm-project/pdm",
+    "commit": "2e46485cc9843206d81ed8292b24b8a8e05798f6",
+    "parent": "4f632e1b772bc9a711f8030edc3da134a65d87f9",
+    "code_paths": [
+      "src/pdm/cli/commands/outdated.py",
+      "tests/cli/test_outdated.py"
+    ],
+    "documentation": [
+      {
+        "path": "docs/usage/venv.md",
+        "before_sha256": "0d9119c28155fd6c8b20eecc8030b8f77f98a79bbcc557d1a2f1ba53217a1684",
+        "after_sha256": "0a063651f4a8e91af87a0c555db87e79c282126fc1e5eabe63891109eb25bb83"
+      }
+    ],
+    "input_archive": "pdm-project__pdm__2e46485cc984.tar.gz",
+    "repackaged_archive_sha256": "887b9907b96731ca9884e1f5be9fa9d7c29e2ee5a08779ad6b1ce39093048be1"
+  },
+  {
+    "case_id": "rthalley__dnspython__06723c619de9",
+    "repo": "rthalley/dnspython",
+    "commit": "06723c619de9c828ca6a1f3dbbf9a1367e1854cf",
+    "parent": "25e603811e27280c0be6d67603238845ce8cc8ad",
+    "code_paths": [
+      "dns/btreezone.py"
+    ],
+    "documentation": [
+      {
+        "path": "doc/whatsnew.rst",
+        "before_sha256": "44491f8474da423f3086b6a4f3c9820609b30adfa53a050ff340c8b1f30b2eae",
+        "after_sha256": "0aeb520ad8c4b7c0a8c4ed468fe9a5755b8869f65e94159115ea4f94a64a827b"
+      }
+    ],
+    "input_archive": "rthalley__dnspython__06723c619de9.tar.gz",
+    "repackaged_archive_sha256": "db35c783ca90bf073ee8da006b2600a8353b452dec2b86c9c2fba17d005b2c8c"
+  },
+  {
+    "case_id": "explosion__thinc__5f615eb23a08",
+    "repo": "explosion/thinc",
+    "commit": "5f615eb23a08e3e7bccc9eddecd0440f64cd06d9",
+    "parent": "4e7b2bb747a86de8a1e4422048dc986c0dcade7f",
+    "code_paths": [
+      "thinc/backends/_custom_kernels.py",
+      "thinc/backends/ops.py"
+    ],
+    "documentation": [
+      {
+        "path": "website/docs/api-backends.md",
+        "before_sha256": "bbe03ebb1801b100e6bae1610b9df33a447373cd8d6ceac9b74ed6bae55883a5",
+        "after_sha256": "f96e4540ccc3edc0b38ae4c975d08fcdc1aeb0a1c191122f102ece6a0bcc9c6a"
+      }
+    ],
+    "input_archive": "explosion__thinc__5f615eb23a08.tar.gz",
+    "repackaged_archive_sha256": "48087ca8e83b237c83d39eba7cc835af655cb27944911f43c5e97b826f51a6b2"
+  },
+  {
+    "case_id": "unionai-oss__pandera__d748ed9198cc",
+    "repo": "unionai-oss/pandera",
+    "commit": "d748ed9198cc27c6cd4b82c3520bc1dadc7c1ffc",
+    "parent": "2c57ca1421750128fd86445481149cc83848bb90",
+    "code_paths": [
+      "pandera/api/pandas/container.py",
+      "pandera/backends/pandas/container.py",
+      "tests/pandas/test_schemas.py"
+    ],
+    "documentation": [
+      {
+        "path": "docs/source/dataframe_schemas.md",
+        "before_sha256": "0818806c3c57159f8aa6a1ede47cce04daf045340164c8dcc4cce6d78c0184cf",
+        "after_sha256": "67b42fcbf1e66b94a42b15d0b9bfe56b84e5ae668486b992bdbbbe3901bd66d4"
+      }
+    ],
+    "input_archive": "unionai-oss__pandera__d748ed9198cc.tar.gz",
+    "repackaged_archive_sha256": "63f5cd75ef7c05a513df5cb48f7cfccbdf5e18489cc3b447cc82f6d74510d857"
+  },
+  {
+    "case_id": "qtile__qtile__332bc6d4bb54",
+    "repo": "qtile/qtile",
+    "commit": "332bc6d4bb54f3baf5b16d4d8431b33279c9ed1d",
+    "parent": "61578c549c479f208445a4566e524426eb4f1554",
+    "code_paths": [
+      "libqtile/backend/base/core.py",
+      "libqtile/backend/wayland/core.py",
+      "libqtile/backend/x11/core.py",
+      "libqtile/confreader.py",
+      "libqtile/resources/default_config.py",
+      "test/helpers.py",
+      "test/test_hook.py"
+    ],
+    "documentation": [
+      {
+        "path": "docs/manual/config/index.rst",
+        "before_sha256": "78a7b3859081f4821d787109fe4fe3e96defc562b392c9951d8122893118be6b",
+        "after_sha256": "e6c66cef19a87e5744d0c0e0957f79324cef8a9b7b2003f79297029539d794ef"
+      }
+    ],
+    "input_archive": "qtile__qtile__332bc6d4bb54.tar.gz",
+    "repackaged_archive_sha256": "3e4710d08596167de8dfee65aae10142c9d71f6580e7d4f0a2e9fb4dd06c6784"
+  }
+]

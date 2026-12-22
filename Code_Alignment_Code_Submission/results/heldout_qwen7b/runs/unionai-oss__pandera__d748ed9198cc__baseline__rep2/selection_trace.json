@@ -1,0 +1,912 @@
+{
+ "strategy": "baseline",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5978,
+ "candidate_files": 92,
+ "changed_code_included": [
+  {
+   "path": "pandera/api/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "pandera/backends/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1194,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/pandas/test_schemas.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "pandera/api/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "pandera/backends/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1194,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/pandas/test_schemas.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "estimated_tokens": 2983,
+   "truncated": false,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "selected"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "rank": 2,
+   "estimated_tokens": 609,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "AGENTS.md",
+   "rank": 1,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "selected"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "rank": 2,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "truncated"
+  },
+  {
+   "path": "README.md",
+   "rank": 3,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "adrs/20260819-01-dataframe-model-column-typing.md",
+   "rank": 4,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "adrs/20260819-02-dataframe-model-optionality.md",
+   "rank": 5,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "asv_bench/README.md",
+   "rank": 6,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/class.rst",
+   "rank": 7,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/dtype.rst",
+   "rank": 8,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/model_component_class.rst",
+   "rank": 9,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/modin_class.rst",
+   "rank": 10,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/module.rst",
+   "rank": 11,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/strategies_module.rst",
+   "rank": 12,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/checks.md",
+   "rank": 13,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/cli.rst",
+   "rank": 14,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/cli_guide.md",
+   "rank": 15,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/configuration.md",
+   "rank": 16,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dask.md",
+   "rank": 17,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/data_format_conversion.md",
+   "rank": 18,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/data_synthesis_strategies.md",
+   "rank": 19,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dataframe_models.md",
+   "rank": 20,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dataframe_schemas.md",
+   "rank": 21,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/datafusion.md",
+   "rank": 22,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/decorators.md",
+   "rank": 23,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/drop_invalid_rows.md",
+   "rank": 24,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dtype_validation.md",
+   "rank": 25,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dtypes.md",
+   "rank": 26,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/error_report.md",
+   "rank": 27,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/extensions.md",
+   "rank": 28,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/fastapi.md",
+   "rank": 29,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/frictionless.md",
+   "rank": 30,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/fugue.md",
+   "rank": 31,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/geopandas.md",
+   "rank": 32,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/hypothesis.md",
+   "rank": 33,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/ibis.md",
+   "rank": 34,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/index.md",
+   "rank": 35,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/integrations.md",
+   "rank": 36,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/lazy_validation.md",
+   "rank": 37,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/modin.md",
+   "rank": 38,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/mypy_integration.md",
+   "rank": 39,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/narwhals_backend.md",
+   "rank": 40,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/parsers.md",
+   "rank": 41,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/polars.md",
+   "rank": 42,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyarrow.md",
+   "rank": 43,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pydantic_integration.md",
+   "rank": 44,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyspark.md",
+   "rank": 45,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyspark_sql.md",
+   "rank": 46,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/error_reporting.md",
+   "rank": 47,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/index.md",
+   "rank": 48,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_checks.md",
+   "rank": 49,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_io.md",
+   "rank": 50,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_model.md",
+   "rank": 51,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_schema.md",
+   "rank": 52,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_schema_inference.md",
+   "rank": 53,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_strategies.md",
+   "rank": 54,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/core.rst",
+   "rank": 55,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/dataframe_models.rst",
+   "rank": 56,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/decorators.rst",
+   "rank": 57,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/dtypes.rst",
+   "rank": 58,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/errors.rst",
+   "rank": 59,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/extensions.rst",
+   "rank": 60,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/geopandas.rst",
+   "rank": 61,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/index.md",
+   "rank": 62,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/io.rst",
+   "rank": 63,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/narwhals.rst",
+   "rank": 64,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/pytorch.rst",
+   "rank": 65,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/schema_inference.rst",
+   "rank": 66,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/strategies.rst",
+   "rank": 67,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/xarray.rst",
+   "rank": 68,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/schema_inference.md",
+   "rank": 69,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/series_schemas.md",
+   "rank": 70,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/supported_libraries.md",
+   "rank": 71,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/cf_conventions.md",
+   "rank": 72,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/checks_and_parsers.md",
+   "rank": 73,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/configuration.md",
+   "rank": 74,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_array_schema.md",
+   "rank": 75,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_models.md",
+   "rank": 76,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_tree.md",
+   "rank": 77,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/dataset_schema.md",
+   "rank": 78,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/decorators.md",
+   "rank": 79,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/duck_arrays.md",
+   "rank": 80,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/encoding.md",
+   "rank": 81,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/error_reporting.md",
+   "rank": 82,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/hypothesis_strategies.md",
+   "rank": 83,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/index.md",
+   "rank": 84,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/io_serialization.md",
+   "rank": 85,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/schema_inference.md",
+   "rank": 86,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/derived-columns-and-system-one.md",
+   "rank": 87,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/generic-dataframe.md",
+   "rank": 88,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/optimized-strategies.md",
+   "rank": 89,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/pluggable-data-synthesis.md",
+   "rank": 90,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/pytorch-tensordict.md",
+   "rank": 91,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/xarray.md",
+   "rank": 92,
+   "score": 0.0,
+   "components": {
+    "order": "path"
+   },
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

@@ -1,0 +1,644 @@
+
+===== CHANGED CODE: libqtile/backend/base/core.py [EXCERPT] =====
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import typing
+from abc import ABCMeta, abstractmethod
+from typing import Any
+
+from libqtile import config, hook
+from libqtile.backend.base.idle_inhibit import IdleInhibitorManager
+from libqtile.backend.base.idle_notify import IdleNotifier
+from libqtile.command.base import CommandObject, ItemT, expose_command
+from libqtile.config import Screen
+from libqtile.group import _Group
+
+if typing.TYPE_CHECKING:
+    from libqtile.backend.base import Internal
+    from libqtile.core.manager import Qtile
+
+
+class Core(CommandObject, metaclass=ABCMeta):
+    painter: Any
+    supports_restarting: bool = True
+    qtile: Qtile
+    idle_inhibitor_manager: IdleInhibitorManager[Any]
+    idle_notifier: IdleNotifier
+    screen_change_timer: asyncio.TimerHandle | None = None
+
+    @property
+    @abstractmethod
+    def name(self) -> str:
+        """The name of the backend"""
+
+    def _items(self, name: str) -> ItemT:
+        return None
+
+    def _select(self, name, sel):
+        return None
+
+    @abstractmethod
+    def finalize(self):
+        """Destructor/Clean up resources"""
+
+    @property
+    @abstractmethod
+    def display_name(self) -> str:
+        pass
+
+    @abstractmethod
+    def setup_listener(self) -> None:
+        """Setup a listener for the given qtile instance"""
+
+    @abstractmethod
+    def remove_listener(self) -> None:
+        """Setup a listener for the given qtile instance"""
+
+    def update_desktops(self, groups: list[_Group], index: int) -> None:
+        """Set the current desktops of the window manager"""
+
+    @abstractmethod
+    def get_output_info(self) -> list[config.Output]:
+        """Get the output information"""
+
+    @abstractmethod
+    def grab_key(self, key: config.Key | config.KeyChord) -> tuple[int, int]:
+        """Configure the backend to grab the key event"""
+
+    @abstractmethod
+    def ungrab_key(self, key: config.Key | config.KeyChord) -> tuple[int, int]:
+        """Release the given key event"""
+
+    @abstractmethod
+    def ungrab_keys(self) -> None:
+        """Release the grabbed key events"""
+
+    @abstractmethod
+    def grab_button(self, mouse: config.Mouse) -> int:
+        """Configure the backend to grab the mouse event"""
+
+    def ungrab_buttons(self) -> None:
+        """Release the grabbed button events"""
+
+    def grab_pointer(self) -> None:
+        """Configure the backend to grab mouse events"""
+
+    def ungrab_pointer(self) -> None:
+        """Release grabbed pointer events"""
+
+    def on_config_load(self, initial: bool) -> None:
+        """
+        Respond to config loading. `initial` will be `True` if Qtile just started.
+        """
+
+    def warp_pointer(self, x: int, y: int) -> None:
+        """Warp the pointer to the given coordinates relative."""
+
+    @contextlib.contextmanager
+    def masked(self):
+        """A context manager to suppress window events while operating on many windows."""
+        yield
+
+    def create_internal(
+        self, x: int, y: int, width: int, height: int, depth: int = 32
+    ) -> Internal:
+        """Create an internal window controlled by Qtile."""
+        raise NotImplementedError  # Only error when called, not when instantiating class
+
+    def flush(self) -> None:
+        """If needed, flush the backend's event queue."""
+
+    def fire_screen_change(self, event: Any = None) -> None:
+        if self.screen_change_timer is not None:
+            self.screen_change_timer.cancel()
+            self.screen_change_timer = None
+
+        # the wayland backend generates a screen change event when the initial
+        # output is created in Core.__init__(), before the Qtile instance is
+        # attached to the core; there is nothing to debounce yet, so fire the
+        # hook directly
+        qtile = getattr(self, "qtile", None)
+        if qtile is None:
+            hook.fire("screen_change", event)
+            return
+
+        timeout = qtile.config.screen_change_debounce_timeout
+        if timeout > 0:
+            self.screen_change_timer = qtile.call_later(
+                timeout, self.debounced_screen_change, event
+            )
+        else:
+            hook.fire("screen_change", event)
+
+    def debounced_screen_change(self, event: Any) -> None:
+        self.screen_change_timer = None
+        hook.fire("screen_change", event)
+
+    def simulate_keypress(self, modifiers: list[str], key: str) -> None:
+        """Simulate a keypress with given modifiers"""
+
+    def keysym_from_name(self, name: str) -> int:
+        """Get the keysym for a key from its name"""
+        raise NotImplementedError
+
+    def get_mouse_position(self) -> tuple[int, int]:
+        """Get mouse coordinates."""
+
+===== END FILE =====
+
+===== CHANGED CODE: libqtile/backend/wayland/core.py [EXCERPT] =====
+# Copyright (c) 2018 Sean Vig
+#
+# This file contains code copied or adapted from pywlroots,
+# which is licensed under the MIT License.
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights to
+# use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+# of the Software, and to permit persons to whom the Software is furnished to do
+# so, subject to the following conditions:
+#
+# - Redistributions of source code must retain the above copyright notice, this
+#   list of conditions and the following disclaimers.
+#
+# - Redistributions in binary form must reproduce the above copyright notice,
+#   this list of conditions and the following disclaimers in the documentation
+#   and/or other materials provided with the distribution.
+#
+# - Neither the names of the developers nor the names of its contributors may be
+#   used to endorse or promote products derived from this Software without
+#   specific prior written permission.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# CONTRIBUTORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+#
+# Modifications Copyright (c) 2025 The Qtile Project
+#
+# Licensed under the MIT License.
+# See the LICENSE file in the root of this repository for details.
+
+import asyncio
+import contextlib
+import functools
+import logging
+import operator
+import os
+import signal
+import sys
+import time
+from collections import defaultdict
+from collections.abc import Generator
+from pathlib import Path
+from typing import Any
+
+from libqtile import config, hook
+from libqtile.backend import base
+from libqtile.backend.wayland import inputs
+from libqtile.backend.wayland.idle_inhibit import IdleInhibitorManager
+from libqtile.backend.wayland.idle_notify import IdleNotifier
+from libqtile.backend.wayland.window import Base, Internal, Static, Window
+from libqtile.command.base import allow_when_locked, expose_command
+from libqtile.config import Output, Screen, ScreenRect
+from libqtile.images import Img
+from libqtile.log_utils import logger
+from libqtile.utils import ColorType, QtileError, reap_zombies, rgb
+
+try:
+    from libqtile.backend.wayland._ffi import ffi, lib
+
+except ModuleNotFoundError:
+    print("Warning: Wayland backend not built. Backend will not run.")
+
+    from libqtile.backend.wayland.ffi_stub import ffi, lib
+
+
+def translate_masks(modifiers: list[str]) -> int:
+    """
+    Translate a modifier mask specified as a list of strings into an or-ed
+    bit representation.
+    """
+    masks = []
+    assert ffi is not None
+    assert lib is not None
+    for i in modifiers:
+        code = int(lib.qw_util_get_modifier_code(i.lower().encode()))
+        if code == -1:
+            raise QtileError(f"unknown modifier: {i}")
+        masks.append(code)
+    if masks:
+        return functools.reduce(operator.or_, masks)
+    else:
+        return 0
+
+
+@ffi.def_extern()
+def log_cb(importance: int, formatted_str: ffi.CData) -> None:
+    """Callback that logs the string at the given level"""
+    log_str = ffi.string(formatted_str).decode()
+    if importance == lib.WLR_ERROR:
+        logger.error(log_str)
+    elif importance == lib.WLR_INFO:
+        logger.info(log_str)
+    elif importance == lib.WLR_DEBUG:
+        logger.debug(log_str)
+
+
+@ffi.def_extern()
+def keyboard_key_cb(keysym: int, mask: int, userdata: ffi.CData) -> int:
+    core = ffi.from_handle(userdata)
+    if core.handle_keyboard_key(keysym, mask):
+        return 1
+    return 0
+
+
+@ffi.def_extern()
+def manage_view_cb(view: ffi.CData, userdata: ffi.CData) -> None:
+    core = ffi.from_handle(userdata)
+    core.handle_manage_view(view)
+
+
+@ffi.def_extern()
+def unmanage_view_cb(view: ffi.CData, userdata: ffi.CData) -> None:
+    core = ffi.from_handle(userdata)
+    core.handle_unmanage_view(view)
+
+
+@ffi.def_extern()
+def cursor_motion_cb(userdata: ffi.CData) -> None:
+    core = ffi.from_handle(userdata)
+    core.handle_cursor_motion()
+
+
+@ffi.def_extern()
+def cursor_button_cb(
+    button: int, mask: int, pressed: bool, x: int, y: int, userdata: ffi.CData
+) -> int:
+    core = ffi.from_handle(userdata)
+    if core.handle_cursor_button(button, mask, pressed, x, y):
+        return 1
+    return 0
+
+
+@ffi.
+===== END FILE =====
+
+===== FILE: CONTRIBUTING.md =====
+# How to contribute
+
+Instead of making this document a copy of [the _contributing_ section of our
+documentation](https://docs.qtile.org/en/latest/manual/contributing.html),
+we just link to it here.
+
+===== END FILE =====
+
+===== FILE: README.rst =====
+|logo|
+
+**A full-featured, hackable tiling window manager written and configured in Python**
+
+|website| |pypi| |ci| |rtd| |license| |ruff| |coverage|
+
+Features
+========
+
+* Simple, small and extensible. It's easy to write your own layouts,
+  widgets and commands.
+* Configured in Python.
+* Runs as an X11 WM or a Wayland compositor.
+* Command shell that allows all aspects of Qtile to be managed and
+  inspected.
+* Complete remote scriptability - write scripts to set up workspaces,
+  manipulate windows, update status bar widgets and more.
+* Qtile's remote scriptability makes it one of the most thoroughly
+  unit-tested window managers around.
+
+Community
+=========
+
+Qtile is supported by a dedicated group of users. If you need any help, please
+don't hesitate to fire off an email to our mailing list or join us on IRC. You
+can also ask questions on the discussions board.
+
+:Q&A: https://github.com/qtile/qtile/discussions/categories/q-a
+:IRC: irc://irc.oftc.net:6667/qtile
+:Discord: https://discord.gg/ehh233wCrC (Bridged with IRC)
+
+Example code
+============
+
+Check out the `qtile-examples`_ repo which contains examples of users' configurations,
+scripts and other useful links.
+
+.. _`qtile-examples`: https://github.com/qtile/qtile-examples
+
+Contributing
+============
+
+Please report any suggestions, feature requests, bug reports, or annoyances to
+the GitHub `issue tracker`_. There are also a few `tips & tricks`_,
+and `guidelines`_ for contributing in the documentation.
+
+Please also consider submitting useful scripts etc. to the qtile-examples repo
+(see above).
+
+.. _`issue tracker`: https://github.com/qtile/qtile/issues
+.. _`tips & tricks`: https://docs.qtile.org/en/latest/manual/hacking.html
+.. _`guidelines`: https://docs.qtile.org/en/latest/manual/contributing.html
+
+.. |logo| image:: https://raw.githubusercontent.com/qtile/qtile/master/libqtile/resources/logo.png
+    :alt: Logo
+    :target: https://qtile.org
+.. |website| image:: https://img.shields.io/badge/website-qtile.org-blue.svg
+    :alt: Website
+    :target: https://qtile.org
+.. |pypi| image:: https://img.shields.io/pypi/v/qtile.svg
+    :alt: PyPI
+    :target: https://pypi.org/project/qtile/
+.. |ci| image:: https://github.com/qtile/qtile/actions/workflows/ci.yml/badge.svg?branch=master
+    :alt: CI status
+    :target: https://github.com/qtile/qtile/actions
+.. |rtd| image:: https://readthedocs.org/projects/qtile/badge/?version=latest
+    :alt: Read the Docs
+    :target: https://docs.qtile.org/en/latest/
+.. |license| image:: https://img.shields.io/github/license/qtile/qtile.svg
+    :alt: License
+    :target: https://github.com/qtile/qtile/blob/master/LICENSE
+.. |ruff| image:: https://img.shields.io/badge/code%20style-ruff-000000.svg
+    :alt: Codestyle
+    :target: https://github.com/astral-sh/ruff
+.. |coverage| image:: https://coveralls.io/repos/github/qtile/qtile/badge.svg
+    :alt: Coverage
+    :target: https://coveralls.io/github/qtile/qtile
+
+Acknowledgements
+================
+
+Special thanks to the authors of `SwayWM`_, `LabWC`_, and `DWL`_, whose implementations 
+and source code served as inspiration and reference for protocol implementations and 
+architectural patterns while building the Wayland backend (`wayc`) for Qtile.
+
+.. _`SwayWM`: https://github.com/swaywm/sway/blob/master/LICENSE
+.. _`LabWC`: https://github.com/labwc/labwc/blob/master/LICENSE
+.. _`DWL`: https://codeberg.org/dwl/dwl/src/branch/main/LICENSE
+
+Maintainers
+===========
+
+| `@tych0`_ GPG: ``3CCA B226 289D E016 0C61  BDB4 18D1 8F1B C464 DCA3``
+| `@elParaguayo`_ GPG: ``A6BA A1E1 7D26 64AD B97B  2C6F 58A9 AA7C 8672 7DF7``
+| `@jwijenbergh`_ GPG: ``B1C8 1CF3 063B 5836 4946  3687 4827 061B D417 C233``
+| `@richcarni`_ GPG: ``FBB5 0201 8A0E 9CCF AF00  A5F0 9317 80BE 8CA8 83B5``
+
+.. _`@tych0`: https://github.com/tych0
+.. _`@elParaguayo`: https://github.com/elparaguayo
+.. _`@jwijenbergh`: https://github.com/jwijenbergh
+.. _`@richcarni`: https://github.com/richcarni
+
+Maintainers Emeritus
+====================
+| `@cortesi`_
+| `@ramnes`_ GPG: ``99CC A84E 2C8C 74F3 2E12  AD53 8C17 0207 0803 487A``
+| `@m-col`_ GPG: ``35D9 2E7C C735 7A81 173E  A1C9 74F9 FDD2 0984 FBEC``
+| `@flacjacket`_ GPG: ``58B5 F350 8339 BFE5 CA93  AC9F 439D 9701 E7EA C588``
+
+.. _`@cortesi`: https://github.com/cortesi
+.. _`@ramnes`: https://github.com/ramnes
+.. _`@m-col`: https://github.com/m-col
+.. _`@flacjacket`: https://github.com/flacjacket
+
+===== END FILE =====
+
+===== FILE: docs/index.rst =====
+.. image:: /_static/qtile-logo.svg
+    :align: center
+
+=======================================
+Everything you need to know about Qtile
+=======================================
+
+Qtile is a full-featured, hackable tiling window manager written and configured
+in Python. It's available both as an X11 window manager and also as
+:ref:`a Wayland compositor <wayland>`.
+
+This documentation is designed to help you :doc:`install <manual/install/index>`
+and :doc:`configure <manual/config/index>` Qtile. Once it's up and running you'll
+probably want to start adding your own :doc:`customisations <manual/hacking>`
+to have it running exactly the way you want.
+
+You'll find a lot of what you need within these docs but, if you still have some
+questions, you can find support in the following places:
+
+:Q&A: https://github.com/qtile/qtile/discussions/categories/q-a
+:IRC: irc://irc.oftc.net:6667/qtile
+:Discord: https://discord.gg/ehh233wCrC (Bridged with IRC)
+
+.. toctree::
+    :maxdepth: 1
+    :caption: Getting Started
+    :hidden:
+
+    manual/install/index
+    Wayland <manual/wayland>
+    Wayland Status <manual/wayland_status>
+    manual/troubleshooting
+    manual/commands/shell/index
+
+.. toctree::
+    :maxdepth: 1
+    :caption: Configuration
+    :hidden:
+
+    manual/config/default
+    manual/config/index
+    manual/ref/layouts
+    manual/ref/widgets
+    manual/ref/hooks
+    manual/ref/extensions
+    manual/commands/keybindings
+    manual/stacking
+    manual/idle
+
+.. toctree::
+    :maxdepth: 1
+    :caption: Scripting
+    :hidden:
+
+    manual/commands/index
+    manual/commands/interfaces
+    manual/commands/api/index
+
+.. toctree::
+    :maxdepth: 1
+    :caption: Hacking
+    :hidden:
+
+    manual/hacking
+    manual/contributing
+
+.. toctree::
+    :maxdepth: 1
+    :caption: Miscellaneous
+    :hidden:
+
+    manual/faq
+    manual/howto/widget
+    manual/howto/layout
+    manual/howto/git
+    manual/license
+    manual/changelog
+
+===== END FILE =====
+
+===== FILE: docs/manual/changelog.rst =====
+=========
+Changelog
+=========
+
+.. literalinclude:: ../../CHANGELOG
+
+===== END FILE =====
+
+===== FILE: docs/manual/commands/advanced.rst [TRUNCATED] =====
+=========================
+Command graph development
+=========================
+
+This page provides further detail on how Qtile's command graph works.
+If you just want to script your Qtile window manager the :doc:`earlier information <index>`, in
+addition to the documentation on the :doc:`available commands <api/index>` should be enough to get started.
+
+To develop the Qtile manager itself, we can dig into how Qtile represents these objects,
+which will lead to the way the commands are dispatched.
+
+Client-Server Scripting Model
+=============================
+
+Qtile has a client-server control model - the main Qtile instance listens on a
+named pipe, over which marshalled command calls and response data is passed.
+This allows Qtile to be controlled fully from external scripts. Remote
+interaction occurs through an instance of the
+``libqtile.command.interface.IPCCommandInterface`` class. This class
+establishes a connection to the currently running instance of Qtile.  A
+``libqtile.command.client.InteractiveCommandClient`` can use this connection to dispatch
+commands to the running instance.  Commands then appear as methods with the
+appropriate signature on the ``InteractiveCommandClient`` object.  The object hierarchy is
+described in the :ref:`commands-api` section of this manual. Full
+command documentation is available through the :ref:`Qtile Shell
+<qtile-shell>`.
+
+Digging Deeper: Command Objects
+===============================
+
+All of the configured objects setup by Qtile are ``CommandObject`` subclasses.
+These objects are so named because we can issue commands against them using the
+command scripting API.  Looking through the code, the commands that are exposed
+are commands that are decorated with the ``@expose_command()`` decorator.
+When writing custom layouts, widgets, or any other object, you can add your own
+custom functions and, once you add the decorator, they will be callable using the
+standard command infrastructure. An available command can be extracted by calling
+``.command()`` with the name of the command.
+
+In addition to having a set of associated commands, each command object also
+has a collection of items associated with it.  This is what forms the graph
+that is shown above.  For a given object type, the ``items()`` method returns
+all of the names of the associated objects of that type and whether or not
+there is a defaultable value.  For example, from the root, ``.items("group")``
+returns the name of all of the groups and that there is a default value, the
+currently focused group.
+
+To navigate from one command object to the next, the ``.select()`` method is
+used.  This method resolves a requested object from the command graph by
+iteratively selecting objects.  A selector like ``[("group", "b"), ("screen",
+None)]`` would be to first resolve group "b", then the screen associated to the
+group.
+
+The Command Graph
+=================
+
+In order to help in specifying command objects, there is the abstract command
+graph structure.  The command graph structure allows us to address any valid
+command object and issue any command against it without needing to have any
+Qtile instance running or have anything to resolve the objects to.  This is
+particularly useful when constructing lazy calls, where the Qtile instance does
+not exist to specify the path that will be resolved when the command is
+executed.  The only limitation of traversing the command graph is that it must
+follow the allowed edges specified in the first section above.
+
+Every object in the command graph is represented by a ``CommandGraphNode``.
+Any call can be resolved from a given node.  In addition, each node knows about
+all of the children objects that can be reached from it and have the ability to
+``.navigate()`` to the other nodes in the command graph.  Each of the object
+types are represented as ``CommandGraphObject`` types and the root node of the
+graph, the ``CommandGraphRoot`` represents the Qtile instance.  When a call is
+performed on an object, it returns a ``CommandGraphCall``.  Each call will know
+its own name as well as be able to resolve the path through the command graph
+to be able to find itself.
+
+Note that the command graph itself can standalone, there is no other
+functionality within Qtile that it relies on.  While we could have started here
+and built up, it is helpful to understand the objects that the graph is meant
+to represent, as the graph is just a representation of a traversal of the real
+objects in a running Qtile window manager.  In order to tie the running Qtile
+instance to the abstract command graph, we move on to the command interface.
+
+.. _command-interface:
+
+Executing graph commands: Command Interface
+===========================================
+
+The ``CommandInterface`` is what lets us take an abstract call on the command
+graph and resolve it against a running command object.  Put another way, this
+is what takes the graph traversal ``.group["b"].screen.info()`` and executes
+the ``info()`` command against the addressed ``screen`` object.  Additional
+functionality can be used to check that a given traversal resolves to actual
+objcets and that the requested command actually exists.  Note that by
+construction of the command graph, the traversals here must be feasible, even
+if they cannot be resolved for a given configuration state.  For example, it is
+possible to check the screen assoctiated to a group, even though the group may
+not be on a screen, but it is not possible to check the widget associated to a
+group.
+
+The simplest form of the command interface is the ``QtileCommandInterface``,
+which can take an in-process ``Qtile`` instance as the root ``CommandObject``
+and execute requested commands.  This is typically how we run the unit tests
+for Qtile.
+
+The other primary example of this is the ``IPCCommandInterface`` which is able
+to then route all calls through an IPC client connected to a running Qtile
+instance.  In this case, the command graph call can be constructed on the
+client side without having to dispatch to Qtile and once the call is
+constructed and deemed valid, the call can be executed.
+
+In both of these cases, executing a command on a command interface will return
+the result of executing the command on a running Qtile instance.  To support
+lazy execution, the ``LazyCommandInterface`` instead returns a ``LazyCall``
+which is able to be resolved later by the running Qtile instance when it is
+configured to fire.
+
+Tying it together: Command Client
+=================================
+
+So far, we have our running Command Objects and the Command Interface to
+dispatch commands against these objects as well as the Command Graph structure
+itself which encodes how to traverse the connections between the objects.  The
+final component which ties everything together is the Command Client, which
+allows us to navigate through the graph to resolve objects, find their
+associated commands, and execute the commands against the held command
+interface.
+
+The idea of the command client is that it is created with a reference into the
+command graph and a command interface.  All navigation can be done against the
+command graph, and traversal is done by creating a new command client starting
+from the new node.  When a command is executed against a node, that command is
+dispatched to the held command interface.  The key decision here is how to
+perform the traversal.  The command client exists in two different flavors: the
+standard ``CommandClient`` which is useful for handling more progr
+===== END FILE =====

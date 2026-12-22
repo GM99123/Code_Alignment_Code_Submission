@@ -1,0 +1,57 @@
+{
+ "exit_status": "LimitsExceeded",
+ "error": null,
+ "runtime_seconds": 61.428,
+ "model_calls": 10,
+ "agent_steps": 10,
+ "model_prompt_tokens": 70000,
+ "model_completion_tokens": 195,
+ "format_errors": 0,
+ "docctl_commands": [
+  {
+   "command": "docctl search dns/btreezone.py 'NodeFlags'",
+   "rc": 1
+  },
+  {
+   "command": "docctl files",
+   "rc": 0
+  },
+  {
+   "command": "docctl search README.md 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search CONTRIBUTING.md 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search AGENTS.md 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search CODE_OF_CONDUCT.md 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search SECURITY.md 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search README.md 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search CONTRIBUTING.md 'NodeFlags'",
+   "rc": 0
+  },
+  {
+   "command": "docctl search AGENTS.md 'NodeFlags'",
+   "rc": 0
+  }
+ ],
+ "docctl_edit_attempts": 0,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

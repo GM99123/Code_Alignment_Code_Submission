@@ -1,0 +1,19 @@
+{
+ "sandbox": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/rthalley__dnspython__06723c619de9__dependency__rep2/sandbox",
+ "model_name": "ollama/qwen2.5-coder:7b",
+ "temperature": 0.0,
+ "max_tokens": 700,
+ "step_limit": 10,
+ "wall_time_limit": 600,
+ "changed_code": [
+  "dns/btreezone.py"
+ ],
+ "editable_docs": [
+  "doc/zone-class.rst",
+  "doc/whatsnew.rst"
+ ],
+ "trajectory_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/rthalley__dnspython__06723c619de9__dependency__rep2/trajectory.json",
+ "result_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/rthalley__dnspython__06723c619de9__dependency__rep2/agent_result.json",
+ "api_base": null,
+ "deterministic_outputs": null
+}

@@ -1,0 +1,32 @@
+{
+ "exit_status": "Submitted",
+ "error": null,
+ "runtime_seconds": 170.338,
+ "model_calls": 6,
+ "agent_steps": 4,
+ "model_prompt_tokens": 44381,
+ "model_completion_tokens": 305,
+ "format_errors": 2,
+ "docctl_commands": [
+  {
+   "command": "docctl search docs/versionhistory.rst 'local_port'",
+   "rc": 0
+  },
+  {
+   "command": "docctl replace_lines docs/versionhistory.rst 206 206 \"    - Added the ``local_port`` parameter to ``connect_tcp()`` to allow binding to a specific local port before connecting\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl submit 'Added the local_port parameter to connect_tcp() to allow binding to a specific local port before connecting, justified by the code change in src/anyio/_core/_sockets.py'",
+   "rc": 0
+  },
+  {
+   "command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+  }
+ ],
+ "docctl_edit_attempts": 1,
+ "docctl_edit_failures": 0,
+ "submitted": true,
+ "rationale": "Added the local_port parameter to connect_tcp() to allow binding to a specific local port before connecting, justified by the code change in src/anyio/_core/_sockets.py",
+ "mini_version": "2.4.6"
+}

@@ -1,0 +1,995 @@
+{
+ "strategy": "lexical",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5984,
+ "candidate_files": 92,
+ "changed_code_included": [
+  {
+   "path": "pandera/api/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "pandera/backends/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1194,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/pandas/test_schemas.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "pandera/api/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "pandera/backends/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1194,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/pandas/test_schemas.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "docs/source/dataframe_schemas.md",
+   "rank": 1,
+   "estimated_tokens": 3598,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "docs/source/dataframe_schemas.md",
+   "score": 537.9254,
+   "components": {
+    "bm25": 537.9254,
+    "matched_query_terms": 53
+   },
+   "rank": 1,
+   "selection": "truncated"
+  },
+  {
+   "path": "specs/xarray.md",
+   "score": 378.2538,
+   "components": {
+    "bm25": 378.2538,
+    "matched_query_terms": 49
+   },
+   "rank": 2,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/narwhals_backend.md",
+   "score": 354.3346,
+   "components": {
+    "bm25": 354.3346,
+    "matched_query_terms": 40
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/derived-columns-and-system-one.md",
+   "score": 353.1241,
+   "components": {
+    "bm25": 353.1241,
+    "matched_query_terms": 46
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/polars.md",
+   "score": 348.867,
+   "components": {
+    "bm25": 348.867,
+    "matched_query_terms": 38
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/generic-dataframe.md",
+   "score": 343.707,
+   "components": {
+    "bm25": 343.707,
+    "matched_query_terms": 44
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dataframe_models.md",
+   "score": 340.0387,
+   "components": {
+    "bm25": 340.0387,
+    "matched_query_terms": 40
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_array_schema.md",
+   "score": 265.06,
+   "components": {
+    "bm25": 265.06,
+    "matched_query_terms": 31
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/cli_guide.md",
+   "score": 264.4636,
+   "components": {
+    "bm25": 264.4636,
+    "matched_query_terms": 28
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/ibis.md",
+   "score": 263.458,
+   "components": {
+    "bm25": 263.458,
+    "matched_query_terms": 30
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/error_reporting.md",
+   "score": 262.6589,
+   "components": {
+    "bm25": 262.6589,
+    "matched_query_terms": 28
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/pluggable-data-synthesis.md",
+   "score": 250.0056,
+   "components": {
+    "bm25": 250.0056,
+    "matched_query_terms": 41
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/optimized-strategies.md",
+   "score": 246.5464,
+   "components": {
+    "bm25": 246.5464,
+    "matched_query_terms": 44
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/index.md",
+   "score": 241.9486,
+   "components": {
+    "bm25": 241.9486,
+    "matched_query_terms": 31
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dtype_validation.md",
+   "score": 240.5716,
+   "components": {
+    "bm25": 240.5716,
+    "matched_query_terms": 28
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/parsers.md",
+   "score": 239.8386,
+   "components": {
+    "bm25": 239.8386,
+    "matched_query_terms": 26
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/data_synthesis_strategies.md",
+   "score": 238.0576,
+   "components": {
+    "bm25": 238.0576,
+    "matched_query_terms": 26
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/extensions.md",
+   "score": 234.2579,
+   "components": {
+    "bm25": 234.2579,
+    "matched_query_terms": 22
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/checks_and_parsers.md",
+   "score": 224.2474,
+   "components": {
+    "bm25": 224.2474,
+    "matched_query_terms": 24
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pydantic_integration.md",
+   "score": 223.1977,
+   "components": {
+    "bm25": 223.1977,
+    "matched_query_terms": 22
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/datafusion.md",
+   "score": 219.6176,
+   "components": {
+    "bm25": 219.6176,
+    "matched_query_terms": 24
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/checks.md",
+   "score": 218.2964,
+   "components": {
+    "bm25": 218.2964,
+    "matched_query_terms": 26
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/dataset_schema.md",
+   "score": 216.832,
+   "components": {
+    "bm25": 216.832,
+    "matched_query_terms": 27
+   },
+   "rank": 23,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dtypes.md",
+   "score": 211.0638,
+   "components": {
+    "bm25": 211.0638,
+    "matched_query_terms": 26
+   },
+   "rank": 24,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyspark_sql.md",
+   "score": 210.3793,
+   "components": {
+    "bm25": 210.3793,
+    "matched_query_terms": 28
+   },
+   "rank": 25,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/pytorch-tensordict.md",
+   "score": 210.2964,
+   "components": {
+    "bm25": 210.2964,
+    "matched_query_terms": 32
+   },
+   "rank": 26,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "AGENTS.md",
+   "score": 205.6215,
+   "components": {
+    "bm25": 205.6215,
+    "matched_query_terms": 25
+   },
+   "rank": 27,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_model.md",
+   "score": 204.355,
+   "components": {
+    "bm25": 204.355,
+    "matched_query_terms": 21
+   },
+   "rank": 28,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/lazy_validation.md",
+   "score": 190.8226,
+   "components": {
+    "bm25": 190.8226,
+    "matched_query_terms": 21
+   },
+   "rank": 29,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/drop_invalid_rows.md",
+   "score": 188.2402,
+   "components": {
+    "bm25": 188.2402,
+    "matched_query_terms": 19
+   },
+   "rank": 30,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/error_reporting.md",
+   "score": 174.6338,
+   "components": {
+    "bm25": 174.6338,
+    "matched_query_terms": 17
+   },
+   "rank": 31,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_schema.md",
+   "score": 168.9597,
+   "components": {
+    "bm25": 168.9597,
+    "matched_query_terms": 18
+   },
+   "rank": 32,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_models.md",
+   "score": 163.0546,
+   "components": {
+    "bm25": 163.0546,
+    "matched_query_terms": 22
+   },
+   "rank": 33,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/fugue.md",
+   "score": 162.351,
+   "components": {
+    "bm25": 162.351,
+    "matched_query_terms": 19
+   },
+   "rank": 34,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "adrs/20260819-02-dataframe-model-optionality.md",
+   "score": 160.1978,
+   "components": {
+    "bm25": 160.1978,
+    "matched_query_terms": 19
+   },
+   "rank": 35,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/series_schemas.md",
+   "score": 142.4954,
+   "components": {
+    "bm25": 142.4954,
+    "matched_query_terms": 16
+   },
+   "rank": 36,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/data_format_conversion.md",
+   "score": 128.9865,
+   "components": {
+    "bm25": 128.9865,
+    "matched_query_terms": 15
+   },
+   "rank": 37,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/index.md",
+   "score": 128.1278,
+   "components": {
+    "bm25": 128.1278,
+    "matched_query_terms": 17
+   },
+   "rank": 38,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/duck_arrays.md",
+   "score": 126.559,
+   "components": {
+    "bm25": 126.559,
+    "matched_query_terms": 16
+   },
+   "rank": 39,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/decorators.md",
+   "score": 123.1729,
+   "components": {
+    "bm25": 123.1729,
+    "matched_query_terms": 16
+   },
+   "rank": 40,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_checks.md",
+   "score": 122.7973,
+   "components": {
+    "bm25": 122.7973,
+    "matched_query_terms": 14
+   },
+   "rank": 41,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/mypy_integration.md",
+   "score": 122.6018,
+   "components": {
+    "bm25": 122.6018,
+    "matched_query_terms": 17
+   },
+   "rank": 42,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyarrow.md",
+   "score": 111.6788,
+   "components": {
+    "bm25": 111.6788,
+    "matched_query_terms": 15
+   },
+   "rank": 43,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/encoding.md",
+   "score": 105.0486,
+   "components": {
+    "bm25": 105.0486,
+    "matched_query_terms": 14
+   },
+   "rank": 44,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "adrs/20260819-01-dataframe-model-column-typing.md",
+   "score": 105.0027,
+   "components": {
+    "bm25": 105.0027,
+    "matched_query_terms": 14
+   },
+   "rank": 45,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/hypothesis.md",
+   "score": 99.8769,
+   "components": {
+    "bm25": 99.8769,
+    "matched_query_terms": 13
+   },
+   "rank": 46,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/index.md",
+   "score": 93.5212,
+   "components": {
+    "bm25": 93.5212,
+    "matched_query_terms": 13
+   },
+   "rank": 47,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/schema_inference.md",
+   "score": 89.4297,
+   "components": {
+    "bm25": 89.4297,
+    "matched_query_terms": 13
+   },
+   "rank": 48,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/geopandas.md",
+   "score": 87.4663,
+   "components": {
+    "bm25": 87.4663,
+    "matched_query_terms": 14
+   },
+   "rank": 49,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/core.rst",
+   "score": 87.1924,
+   "components": {
+    "bm25": 87.1924,
+    "matched_query_terms": 12
+   },
+   "rank": 50,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyspark.md",
+   "score": 86.6159,
+   "components": {
+    "bm25": 86.6159,
+    "matched_query_terms": 12
+   },
+   "rank": 51,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_strategies.md",
+   "score": 85.6765,
+   "components": {
+    "bm25": 85.6765,
+    "matched_query_terms": 11
+   },
+   "rank": 52,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/modin.md",
+   "score": 83.4862,
+   "components": {
+    "bm25": 83.4862,
+    "matched_query_terms": 12
+   },
+   "rank": 53,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.md",
+   "score": 82.2326,
+   "components": {
+    "bm25": 82.2326,
+    "matched_query_terms": 12
+   },
+   "rank": 54,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/error_report.md",
+   "score": 78.175,
+   "components": {
+    "bm25": 78.175,
+    "matched_query_terms": 12
+   },
+   "rank": 55,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/supported_libraries.md",
+   "score": 78.0796,
+   "components": {
+    "bm25": 78.0796,
+    "matched_query_terms": 12
+   },
+   "rank": 56,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/decorators.md",
+   "score": 76.9271,
+   "components": {
+    "bm25": 76.9271,
+    "matched_query_terms": 12
+   },
+   "rank": 57,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/dataframe_models.rst",
+   "score": 76.6131,
+   "components": {
+    "bm25": 76.6131,
+    "matched_query_terms": 9
+   },
+   "rank": 58,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_schema_inference.md",
+   "score": 70.8393,
+   "components": {
+    "bm25": 70.8393,
+    "matched_query_terms": 10
+   },
+   "rank": 59,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/index.md",
+   "score": 69.5715,
+   "components": {
+    "bm25": 69.5715,
+    "matched_query_terms": 11
+   },
+   "rank": 60,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/narwhals.rst",
+   "score": 66.8153,
+   "components": {
+    "bm25": 66.8153,
+    "matched_query_terms": 11
+   },
+   "rank": 61,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/cf_conventions.md",
+   "score": 65.5435,
+   "components": {
+    "bm25": 65.5435,
+    "matched_query_terms": 10
+   },
+   "rank": 62,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/configuration.md",
+   "score": 65.2607,
+   "components": {
+    "bm25": 65.2607,
+    "matched_query_terms": 10
+   },
+   "rank": 63,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/xarray.rst",
+   "score": 57.6002,
+   "components": {
+    "bm25": 57.6002,
+    "matched_query_terms": 9
+   },
+   "rank": 64,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/cli.rst",
+   "score": 55.1976,
+   "components": {
+    "bm25": 55.1976,
+    "matched_query_terms": 8
+   },
+   "rank": 65,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_tree.md",
+   "score": 54.8738,
+   "components": {
+    "bm25": 54.8738,
+    "matched_query_terms": 8
+   },
+   "rank": 66,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dask.md",
+   "score": 53.7095,
+   "components": {
+    "bm25": 53.7095,
+    "matched_query_terms": 9
+   },
+   "rank": 67,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/configuration.md",
+   "score": 50.1463,
+   "components": {
+    "bm25": 50.1463,
+    "matched_query_terms": 9
+   },
+   "rank": 68,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/hypothesis_strategies.md",
+   "score": 49.3819,
+   "components": {
+    "bm25": 49.3819,
+    "matched_query_terms": 10
+   },
+   "rank": 69,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/dtypes.rst",
+   "score": 48.002,
+   "components": {
+    "bm25": 48.002,
+    "matched_query_terms": 6
+   },
+   "rank": 70,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_io.md",
+   "score": 46.667,
+   "components": {
+    "bm25": 46.667,
+    "matched_query_terms": 9
+   },
+   "rank": 71,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/fastapi.md",
+   "score": 31.7745,
+   "components": {
+    "bm25": 31.7745,
+    "matched_query_terms": 6
+   },
+   "rank": 72,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/io_serialization.md",
+   "score": 31.337,
+   "components": {
+    "bm25": 31.337,
+    "matched_query_terms": 5
+   },
+   "rank": 73,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/frictionless.md",
+   "score": 29.846,
+   "components": {
+    "bm25": 29.846,
+    "matched_query_terms": 5
+   },
+   "rank": 74,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/pytorch.rst",
+   "score": 29.4669,
+   "components": {
+    "bm25": 29.4669,
+    "matched_query_terms": 6
+   },
+   "rank": 75,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/schema_inference.md",
+   "score": 23.8877,
+   "components": {
+    "bm25": 23.8877,
+    "matched_query_terms": 5
+   },
+   "rank": 76,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/strategies_module.rst",
+   "score": 21.5303,
+   "components": {
+    "bm25": 21.5303,
+    "matched_query_terms": 3
+   },
+   "rank": 77,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/errors.rst",
+   "score": 19.0691,
+   "components": {
+    "bm25": 19.0691,
+    "matched_query_terms": 3
+   },
+   "rank": 78,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/integrations.md",
+   "score": 17.0483,
+   "components": {
+    "bm25": 17.0483,
+    "matched_query_terms": 5
+   },
+   "rank": 79,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/geopandas.rst",
+   "score": 15.5143,
+   "components": {
+    "bm25": 15.5143,
+    "matched_query_terms": 4
+   },
+   "rank": 80,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/model_component_class.rst",
+   "score": 14.0751,
+   "components": {
+    "bm25": 14.0751,
+    "matched_query_terms": 1
+   },
+   "rank": 81,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "score": 12.8962,
+   "components": {
+    "bm25": 12.8962,
+    "matched_query_terms": 1
+   },
+   "rank": 82,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "asv_bench/README.md",
+   "score": 10.9126,
+   "components": {
+    "bm25": 10.9126,
+    "matched_query_terms": 2
+   },
+   "rank": 83,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/io.rst",
+   "score": 7.7401,
+   "components": {
+    "bm25": 7.7401,
+    "matched_query_terms": 3
+   },
+   "rank": 84,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/schema_inference.rst",
+   "score": 7.4145,
+   "components": {
+    "bm25": 7.4145,
+    "matched_query_terms": 3
+   },
+   "rank": 85,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/dtype.rst",
+   "score": 5.7682,
+   "components": {
+    "bm25": 5.7682,
+    "matched_query_terms": 1
+   },
+   "rank": 86,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/decorators.rst",
+   "score": 5.0056,
+   "components": {
+    "bm25": 5.0056,
+    "matched_query_terms": 2
+   },
+   "rank": 87,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/strategies.rst",
+   "score": 4.5506,
+   "components": {
+    "bm25": 4.5506,
+    "matched_query_terms": 2
+   },
+   "rank": 88,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/extensions.rst",
+   "score": 0.7244,
+   "components": {
+    "bm25": 0.7244,
+    "matched_query_terms": 1
+   },
+   "rank": 89,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/class.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 90,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/modin_class.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 91,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/module.rst",
+   "score": 0.0,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0
+   },
+   "rank": 92,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

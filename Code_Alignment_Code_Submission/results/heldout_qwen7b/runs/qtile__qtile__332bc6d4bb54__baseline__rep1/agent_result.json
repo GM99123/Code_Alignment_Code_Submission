@@ -1,0 +1,25 @@
+{
+ "exit_status": "RepeatedFormatError",
+ "error": null,
+ "runtime_seconds": 167.662,
+ "model_calls": 5,
+ "agent_steps": 2,
+ "model_prompt_tokens": 34384,
+ "model_completion_tokens": 290,
+ "format_errors": 3,
+ "docctl_commands": [
+  {
+   "command": "docctl search CONTRIBUTING.md \"contributing\"",
+   "rc": 0
+  },
+  {
+   "command": "docctl replace CONTRIBUTING.md \"Instead of making this document a copy of [the _contributing_ section of our\\ndocumentation](https://docs.qtile.org/en/latest/manual/contributing.html),\" \"Instead of making this document a copy of [the _contributing_ section of our\\ndocumentation](https://docs.qtile.org/en/latest/manual/contributing.html),\\nwe just link to it here.\"",
+   "rc": 0
+  }
+ ],
+ "docctl_edit_attempts": 1,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

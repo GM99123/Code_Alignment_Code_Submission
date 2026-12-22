@@ -1,0 +1,563 @@
+{
+ "strategy": "dependency",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5980,
+ "candidate_files": 22,
+ "changed_code_included": [
+  {
+   "path": "thinc/backends/_custom_kernels.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "thinc/backends/ops.py",
+   "rank": 0,
+   "estimated_tokens": 1190,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "thinc/backends/_custom_kernels.py",
+   "rank": 0,
+   "estimated_tokens": 1193,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "thinc/backends/ops.py",
+   "rank": 0,
+   "estimated_tokens": 1190,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "website/docs/api-backends.md",
+   "rank": 1,
+   "estimated_tokens": 3597,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "website/docs/api-backends.md",
+   "score": 699.9539,
+   "components": {
+    "bm25": 662.1043,
+    "matched_query_terms": 67,
+    "identifier_exact_hits": 201,
+    "identifier_examples": [
+     " and ",
+     "Allocate an array of a certain shape.",
+     "Array3d",
+     "ArrayXd",
+     "Batchable",
+     "DTypes"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 6,
+    "same_directory": false
+   },
+   "rank": 1,
+   "selection": "truncated"
+  },
+  {
+   "path": "website/docs/api-layers.md",
+   "score": 411.3661,
+   "components": {
+    "bm25": 380.4998,
+    "matched_query_terms": 49,
+    "identifier_exact_hits": 103,
+    "identifier_examples": [
+     " and ",
+     "Array3d",
+     "ArrayXd",
+     "DTypes",
+     "Floats1d",
+     "Floats2d"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 2,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-types.md",
+   "score": 263.3412,
+   "components": {
+    "bm25": 234.9366,
+    "matched_query_terms": 27,
+    "identifier_exact_hits": 68,
+    "identifier_examples": [
+     " and ",
+     "Array3d",
+     "ArrayXd",
+     "Batchable",
+     "DTypes",
+     "DTypesFloat"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-sequences.md",
+   "score": 221.9475,
+   "components": {
+    "bm25": 194.6892,
+    "matched_query_terms": 24,
+    "identifier_exact_hits": 56,
+    "identifier_examples": [
+     " and ",
+     "ArrayXd",
+     "Ops",
+     "Padded",
+     "alloc",
+     "alloc2f"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-models.md",
+   "score": 220.3014,
+   "components": {
+    "bm25": 189.9347,
+    "matched_query_terms": 33,
+    "identifier_exact_hits": 80,
+    "identifier_examples": [
+     " and ",
+     "Floats2d",
+     "FloatsXd",
+     "Padded",
+     "Tuple",
+     "ValueError"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-type-checking.md",
+   "score": 212.7422,
+   "components": {
+    "bm25": 184.6959,
+    "matched_query_terms": 24,
+    "identifier_exact_hits": 64,
+    "identifier_examples": [
+     " and ",
+     "Array3d",
+     "ArrayXd",
+     "Floats1d",
+     "Floats2d",
+     "Floats3d"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/concept.md",
+   "score": 169.0657,
+   "components": {
+    "bm25": 142.2439,
+    "matched_query_terms": 20,
+    "identifier_exact_hits": 52,
+    "identifier_examples": [
+     " and ",
+     "Floats2d",
+     "Floats3d",
+     "Tuple",
+     "abs",
+     "alloc"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-model.md",
+   "score": 165.8038,
+   "components": {
+    "bm25": 137.832,
+    "matched_query_terms": 21,
+    "identifier_exact_hits": 45,
+    "identifier_examples": [
+     " and ",
+     "Floats2d",
+     "FloatsXd",
+     "NumpyOps",
+     "Ops",
+     "Tuple"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/index.md",
+   "score": 139.43,
+   "components": {
+    "bm25": 115.7645,
+    "matched_query_terms": 16,
+    "identifier_exact_hits": 36,
+    "identifier_examples": [
+     " and ",
+     "Floats2d",
+     "NumpyOps",
+     "Ops",
+     "Tuple",
+     "abs"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/backprop101.md",
+   "score": 127.2733,
+   "components": {
+    "bm25": 102.8012,
+    "matched_query_terms": 19,
+    "identifier_exact_hits": 49,
+    "identifier_examples": [
+     " and ",
+     "Tuple",
+     "alloc",
+     "append",
+     "arr",
+     "array"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-training.md",
+   "score": 124.9265,
+   "components": {
+    "bm25": 99.8256,
+    "matched_query_terms": 16,
+    "identifier_exact_hits": 46,
+    "identifier_examples": [
+     " and ",
+     "Generator",
+     "Ops",
+     "SizedGenerator",
+     "abs",
+     "argmax"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-config.md",
+   "score": 103.9508,
+   "components": {
+    "bm25": 81.1253,
+    "matched_query_terms": 13,
+    "identifier_exact_hits": 37,
+    "identifier_examples": [
+     " and ",
+     "Generator",
+     "ValueError",
+     "abs",
+     "base",
+     "batch_size"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-initializers.md",
+   "score": 99.0787,
+   "components": {
+    "bm25": 76.8749,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 28,
+    "identifier_examples": [
+     " and ",
+     "FloatsXd",
+     "NumpyOps",
+     "Ops",
+     "Shape",
+     "abs"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-loss.md",
+   "score": 98.9173,
+   "components": {
+    "bm25": 78.3687,
+    "matched_query_terms": 9,
+    "identifier_exact_hits": 25,
+    "identifier_examples": [
+     " and ",
+     "Floats2d",
+     "Ints1d",
+     "Tuple",
+     "base",
+     "code"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-schedules.md",
+   "score": 93.8109,
+   "components": {
+    "bm25": 75.4687,
+    "matched_query_terms": 8,
+    "identifier_exact_hits": 17,
+    "identifier_examples": [
+     " and ",
+     "abs",
+     "base",
+     "batch_size",
+     "decay",
+     "eps"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/usage-frameworks.md",
+   "score": 84.7873,
+   "components": {
+    "bm25": 59.8083,
+    "matched_query_terms": 11,
+    "identifier_exact_hits": 32,
+    "identifier_examples": [
+     " and ",
+     "Tuple",
+     "_alloc",
+     "alloc",
+     "alloc2f",
+     "arr"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-util.md",
+   "score": 76.0957,
+   "components": {
+    "bm25": 53.7824,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 24,
+    "identifier_examples": [
+     " and ",
+     "ArrayXd",
+     "Floats2d",
+     "IntsXd",
+     "Padded",
+     "alloc"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.md",
+   "score": 67.2855,
+   "components": {
+    "bm25": 44.5104,
+    "matched_query_terms": 7,
+    "identifier_exact_hits": 26,
+    "identifier_examples": [
+     " and ",
+     "Generator",
+     "arr",
+     "code",
+     "cupy",
+     "decay"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/README.md",
+   "score": 55.2474,
+   "components": {
+    "bm25": 34.4724,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 26,
+    "identifier_examples": [
+     " and ",
+     "ArrayXd",
+     "Tuple",
+     "abs",
+     "arr",
+     "array"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-config.md",
+   "score": 50.7497,
+   "components": {
+    "bm25": 32.4825,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 20,
+    "identifier_examples": [
+     " and ",
+     "base",
+     "batch_size",
+     "copy",
+     "dot",
+     "drop"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/api-optimizers.md",
+   "score": 48.7463,
+   "components": {
+    "bm25": 28.433,
+    "matched_query_terms": 5,
+    "identifier_exact_hits": 24,
+    "identifier_examples": [
+     " and ",
+     "FloatsXd",
+     "Generator",
+     "Ops",
+     "Tuple",
+     "adam"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 1,
+    "same_directory": false
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "website/docs/install.md",
+   "score": 32.2587,
+   "components": {
+    "bm25": 12.2595,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 16,
+    "identifier_examples": [
+     " and ",
+     "arr",
+     "array",
+     "best",
+     "code",
+     "cupy"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

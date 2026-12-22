@@ -1,0 +1,28 @@
+{
+ "sandbox": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/qtile__qtile__332bc6d4bb54__baseline__rep1/sandbox",
+ "model_name": "ollama/qwen2.5-coder:7b",
+ "temperature": 0.0,
+ "max_tokens": 700,
+ "step_limit": 10,
+ "wall_time_limit": 600,
+ "changed_code": [
+  "libqtile/backend/base/core.py",
+  "libqtile/backend/wayland/core.py",
+  "libqtile/backend/x11/core.py",
+  "libqtile/confreader.py",
+  "libqtile/resources/default_config.py",
+  "test/helpers.py",
+  "test/test_hook.py"
+ ],
+ "editable_docs": [
+  "CONTRIBUTING.md",
+  "README.rst",
+  "docs/index.rst",
+  "docs/manual/changelog.rst",
+  "docs/manual/commands/advanced.rst"
+ ],
+ "trajectory_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/qtile__qtile__332bc6d4bb54__baseline__rep1/trajectory.json",
+ "result_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/qtile__qtile__332bc6d4bb54__baseline__rep1/agent_result.json",
+ "api_base": null,
+ "deterministic_outputs": null
+}

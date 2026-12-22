@@ -1,0 +1,53 @@
+{
+ "exit_status": "LimitsExceeded",
+ "error": null,
+ "runtime_seconds": 267.693,
+ "model_calls": 14,
+ "agent_steps": 12,
+ "model_prompt_tokens": 34992,
+ "model_completion_tokens": 1652,
+ "format_errors": 2,
+ "docctl_commands": [
+  {
+   "command": "docctl evidence 1"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'EventStatistics'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'Event'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'Event'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'EventStatistics'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'Event'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'EventStatistics'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'Event'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'EventStatistics'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'Event'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'EventStatistics'"
+  },
+  {
+   "command": "docctl search docs/versionhistory.rst 'Event'"
+  }
+ ],
+ "docctl_edit_attempts": 0,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

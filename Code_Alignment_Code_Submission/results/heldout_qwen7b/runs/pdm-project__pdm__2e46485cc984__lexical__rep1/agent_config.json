@@ -1,0 +1,19 @@
+{
+ "sandbox": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/pdm-project__pdm__2e46485cc984__lexical__rep1/sandbox",
+ "model_name": "ollama/qwen2.5-coder:7b",
+ "temperature": 0.0,
+ "max_tokens": 700,
+ "step_limit": 10,
+ "wall_time_limit": 600,
+ "changed_code": [
+  "src/pdm/cli/commands/outdated.py",
+  "tests/cli/test_outdated.py"
+ ],
+ "editable_docs": [
+  "CHANGELOG.md"
+ ],
+ "trajectory_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/pdm-project__pdm__2e46485cc984__lexical__rep1/trajectory.json",
+ "result_path": "/Users/talhasaifmalik/Downloads/code_alignment_work/final/results/heldout_qwen7b/runs/pdm-project__pdm__2e46485cc984__lexical__rep1/agent_result.json",
+ "api_base": null,
+ "deterministic_outputs": null
+}

@@ -1,0 +1,257 @@
+[
+ {
+  "case_id": "pdm-project__pdm__2e46485cc984",
+  "strategy": "baseline",
+  "candidate_files": 43,
+  "selected": 4,
+  "estimated_tokens": 5976,
+  "gold_doc_rank": 28,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "AGENTS.md",
+   "CHANGELOG.md",
+   "CONTRIBUTING.md",
+   "README.md",
+   "README_zh.md"
+  ]
+ },
+ {
+  "case_id": "pdm-project__pdm__2e46485cc984",
+  "strategy": "lexical",
+  "candidate_files": 43,
+  "selected": 3,
+  "estimated_tokens": 5976,
+  "gold_doc_rank": 14,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "CHANGELOG.md",
+   "docs/usage/dependency.md",
+   "docs/usage/lockfile.md",
+   "AGENTS.md",
+   "docs/usage/config.md"
+  ]
+ },
+ {
+  "case_id": "pdm-project__pdm__2e46485cc984",
+  "strategy": "dependency",
+  "candidate_files": 43,
+  "selected": 3,
+  "estimated_tokens": 5976,
+  "gold_doc_rank": 14,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "CHANGELOG.md",
+   "docs/usage/dependency.md",
+   "docs/usage/lockfile.md",
+   "AGENTS.md",
+   "docs/dev/write.md"
+  ]
+ },
+ {
+  "case_id": "rthalley__dnspython__06723c619de9",
+  "strategy": "baseline",
+  "candidate_files": 60,
+  "selected": 6,
+  "estimated_tokens": 5976,
+  "gold_doc_rank": 56,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "AGENTS.md",
+   "CODE_OF_CONDUCT.md",
+   "CONTRIBUTING.md",
+   "README.md",
+   "SECURITY.md"
+  ]
+ },
+ {
+  "case_id": "rthalley__dnspython__06723c619de9",
+  "strategy": "lexical",
+  "candidate_files": 60,
+  "selected": 3,
+  "estimated_tokens": 5978,
+  "gold_doc_rank": 2,
+  "gold_doc_in_context": true,
+  "gold_doc_truncated": true,
+  "top5": [
+   "doc/zone-class.rst",
+   "doc/whatsnew.rst",
+   "AGENTS.md",
+   "doc/rdata-set-classes.rst",
+   "doc/message-class.rst"
+  ]
+ },
+ {
+  "case_id": "rthalley__dnspython__06723c619de9",
+  "strategy": "dependency",
+  "candidate_files": 60,
+  "selected": 3,
+  "estimated_tokens": 5978,
+  "gold_doc_rank": 2,
+  "gold_doc_in_context": true,
+  "gold_doc_truncated": true,
+  "top5": [
+   "doc/zone-class.rst",
+   "doc/whatsnew.rst",
+   "AGENTS.md",
+   "doc/rdata-set-classes.rst",
+   "doc/message-class.rst"
+  ]
+ },
+ {
+  "case_id": "explosion__thinc__5f615eb23a08",
+  "strategy": "baseline",
+  "candidate_files": 22,
+  "selected": 4,
+  "estimated_tokens": 5977,
+  "gold_doc_rank": 3,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "README.md",
+   "website/README.md",
+   "website/docs/api-backends.md",
+   "website/docs/api-config.md",
+   "website/docs/api-initializers.md"
+  ]
+ },
+ {
+  "case_id": "explosion__thinc__5f615eb23a08",
+  "strategy": "lexical",
+  "candidate_files": 22,
+  "selected": 3,
+  "estimated_tokens": 5980,
+  "gold_doc_rank": 1,
+  "gold_doc_in_context": true,
+  "gold_doc_truncated": true,
+  "top5": [
+   "website/docs/api-backends.md",
+   "website/docs/api-layers.md",
+   "website/docs/api-types.md",
+   "website/docs/usage-sequences.md",
+   "website/docs/usage-models.md"
+  ]
+ },
+ {
+  "case_id": "explosion__thinc__5f615eb23a08",
+  "strategy": "dependency",
+  "candidate_files": 22,
+  "selected": 3,
+  "estimated_tokens": 5980,
+  "gold_doc_rank": 1,
+  "gold_doc_in_context": true,
+  "gold_doc_truncated": true,
+  "top5": [
+   "website/docs/api-backends.md",
+   "website/docs/api-layers.md",
+   "website/docs/api-types.md",
+   "website/docs/usage-sequences.md",
+   "website/docs/usage-models.md"
+  ]
+ },
+ {
+  "case_id": "unionai-oss__pandera__d748ed9198cc",
+  "strategy": "baseline",
+  "candidate_files": 92,
+  "selected": 5,
+  "estimated_tokens": 5978,
+  "gold_doc_rank": 21,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "AGENTS.md",
+   "CODE_OF_CONDUCT.md",
+   "README.md",
+   "adrs/20260819-01-dataframe-model-column-typing.md",
+   "adrs/20260819-02-dataframe-model-optionality.md"
+  ]
+ },
+ {
+  "case_id": "unionai-oss__pandera__d748ed9198cc",
+  "strategy": "lexical",
+  "candidate_files": 92,
+  "selected": 4,
+  "estimated_tokens": 5984,
+  "gold_doc_rank": 1,
+  "gold_doc_in_context": true,
+  "gold_doc_truncated": true,
+  "top5": [
+   "docs/source/dataframe_schemas.md",
+   "specs/xarray.md",
+   "docs/source/narwhals_backend.md",
+   "specs/derived-columns-and-system-one.md",
+   "docs/source/polars.md"
+  ]
+ },
+ {
+  "case_id": "unionai-oss__pandera__d748ed9198cc",
+  "strategy": "dependency",
+  "candidate_files": 92,
+  "selected": 4,
+  "estimated_tokens": 5984,
+  "gold_doc_rank": 1,
+  "gold_doc_in_context": true,
+  "gold_doc_truncated": true,
+  "top5": [
+   "docs/source/dataframe_schemas.md",
+   "specs/xarray.md",
+   "docs/source/narwhals_backend.md",
+   "specs/derived-columns-and-system-one.md",
+   "specs/generic-dataframe.md"
+  ]
+ },
+ {
+  "case_id": "qtile__qtile__332bc6d4bb54",
+  "strategy": "baseline",
+  "candidate_files": 67,
+  "selected": 12,
+  "estimated_tokens": 5981,
+  "gold_doc_rank": 33,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "CONTRIBUTING.md",
+   "README.rst",
+   "docs/index.rst",
+   "docs/manual/changelog.rst",
+   "docs/manual/commands/advanced.rst"
+  ]
+ },
+ {
+  "case_id": "qtile__qtile__332bc6d4bb54",
+  "strategy": "lexical",
+  "candidate_files": 67,
+  "selected": 8,
+  "estimated_tokens": 5980,
+  "gold_doc_rank": 5,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "docs/manual/howto/widget.rst",
+   "docs/manual/faq.rst",
+   "docs/manual/howto/layout.rst",
+   "docs/manual/config/screens.rst",
+   "docs/manual/config/index.rst"
+  ]
+ },
+ {
+  "case_id": "qtile__qtile__332bc6d4bb54",
+  "strategy": "dependency",
+  "candidate_files": 67,
+  "selected": 8,
+  "estimated_tokens": 5980,
+  "gold_doc_rank": 6,
+  "gold_doc_in_context": false,
+  "gold_doc_truncated": null,
+  "top5": [
+   "docs/manual/howto/widget.rst",
+   "docs/manual/faq.rst",
+   "docs/manual/howto/layout.rst",
+   "docs/manual/hacking.rst",
+   "docs/manual/config/screens.rst"
+  ]
+ }
+]

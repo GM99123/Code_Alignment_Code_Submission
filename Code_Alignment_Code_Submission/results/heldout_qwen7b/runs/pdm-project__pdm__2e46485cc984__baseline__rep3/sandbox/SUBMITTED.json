@@ -1,0 +1,1 @@
+{"rationale": "The documentation for the `pdm outdated` command was updated to include information about the `--include-sub` and `--json` options, which were added in the implementation code."}

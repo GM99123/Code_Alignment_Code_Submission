@@ -1,0 +1,1 @@
+Documentation alignment task: the implementation files listed below were changed in this repository. Using only the evidence bundle, identify documentation statements that are now inaccurate or incomplete because of these changes and correct them with minimal, factual edits.

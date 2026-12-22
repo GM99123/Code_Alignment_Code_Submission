@@ -1,0 +1,2165 @@
+{
+ "strategy": "dependency",
+ "budget_estimated_tokens": 6000,
+ "context_estimated_tokens": 5984,
+ "candidate_files": 92,
+ "changed_code_included": [
+  {
+   "path": "pandera/api/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "pandera/backends/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1194,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/pandas/test_schemas.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  }
+ ],
+ "selected_files": [
+  {
+   "path": "pandera/api/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1192,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "pandera/backends/pandas/container.py",
+   "rank": 0,
+   "estimated_tokens": 1194,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "selected"
+  },
+  {
+   "path": "tests/pandas/test_schemas.py",
+   "rank": 0,
+   "estimated_tokens": 0,
+   "truncated": true,
+   "is_doc": false,
+   "role": "changed_code",
+   "selection": "skipped_code_cap"
+  },
+  {
+   "path": "docs/source/dataframe_schemas.md",
+   "rank": 1,
+   "estimated_tokens": 3598,
+   "truncated": true,
+   "is_doc": true,
+   "role": "candidate_doc",
+   "selection": "truncated"
+  }
+ ],
+ "trace": [
+  {
+   "path": "docs/source/dataframe_schemas.md",
+   "score": 595.5753,
+   "components": {
+    "bm25": 537.9254,
+    "matched_query_terms": 53,
+    "identifier_exact_hits": 139,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "Alice",
+     "Bob",
+     "COLUMN_NOT_IN_SCHEMA",
+     "COLUMN_NOT_ORDERED"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 1,
+    "import_module_overlap": 16,
+    "same_directory": false
+   },
+   "rank": 1,
+   "selection": "truncated"
+  },
+  {
+   "path": "specs/xarray.md",
+   "score": 441.3575,
+   "components": {
+    "bm25": 378.2538,
+    "matched_query_terms": 49,
+    "identifier_exact_hits": 150,
+    "identifier_examples": [
+     "1.0",
+     "ArraySchema",
+     "ArraySchemaBackend",
+     "BaseModel",
+     "Check",
+     "Column"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 27,
+    "same_directory": false
+   },
+   "rank": 2,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/narwhals_backend.md",
+   "score": 405.5302,
+   "components": {
+    "bm25": 354.3346,
+    "matched_query_terms": 40,
+    "identifier_exact_hits": 92,
+    "identifier_examples": [
+     "2.0",
+     "CONFIG",
+     "Check",
+     "Column",
+     "Config",
+     "DATATYPE_COERCION"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 18,
+    "same_directory": false
+   },
+   "rank": 3,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/derived-columns-and-system-one.md",
+   "score": 405.5111,
+   "components": {
+    "bm25": 353.1241,
+    "matched_query_terms": 46,
+    "identifier_exact_hits": 133,
+    "identifier_examples": [
+     "Category",
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 17,
+    "same_directory": false
+   },
+   "rank": 4,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/generic-dataframe.md",
+   "score": 402.4817,
+   "components": {
+    "bm25": 343.707,
+    "matched_query_terms": 44,
+    "identifier_exact_hits": 120,
+    "identifier_examples": [
+     "ArraySchema",
+     "BackendNotFoundError",
+     "BaseModel",
+     "CONFIG",
+     "Check",
+     "Column"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 24,
+    "same_directory": false
+   },
+   "rank": 5,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/polars.md",
+   "score": 398.7907,
+   "components": {
+    "bm25": 348.867,
+    "matched_query_terms": 38,
+    "identifier_exact_hits": 104,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "Check",
+     "Column",
+     "DATAFRAME_CHECK",
+     "DataFrame"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 16,
+    "same_directory": false
+   },
+   "rank": 6,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dataframe_models.md",
+   "score": 390.4559,
+   "components": {
+    "bm25": 340.0387,
+    "matched_query_terms": 40,
+    "identifier_exact_hits": 113,
+    "identifier_examples": [
+     "2.0",
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 16,
+    "same_directory": false
+   },
+   "rank": 7,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_array_schema.md",
+   "score": 311.3521,
+   "components": {
+    "bm25": 265.06,
+    "matched_query_terms": 31,
+    "identifier_exact_hits": 79,
+    "identifier_examples": [
+     "1.0",
+     "ArraySchema",
+     "BaseModel",
+     "Check",
+     "Config",
+     "Field"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 14,
+    "same_directory": false
+   },
+   "rank": 8,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/pluggable-data-synthesis.md",
+   "score": 309.8297,
+   "components": {
+    "bm25": 250.0056,
+    "matched_query_terms": 41,
+    "identifier_exact_hits": 121,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "BackendNotFoundError",
+     "Check",
+     "Column",
+     "Config"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 25,
+    "same_directory": false
+   },
+   "rank": 9,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/ibis.md",
+   "score": 308.5231,
+   "components": {
+    "bm25": 263.458,
+    "matched_query_terms": 30,
+    "identifier_exact_hits": 90,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 12,
+    "same_directory": false
+   },
+   "rank": 10,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/optimized-strategies.md",
+   "score": 304.1099,
+   "components": {
+    "bm25": 246.5464,
+    "matched_query_terms": 44,
+    "identifier_exact_hits": 137,
+    "identifier_examples": [
+     "1.0",
+     "ArraySchema",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 25,
+    "same_directory": false
+   },
+   "rank": 11,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/error_reporting.md",
+   "score": 304.0635,
+   "components": {
+    "bm25": 262.6589,
+    "matched_query_terms": 28,
+    "identifier_exact_hits": 68,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "ArraySchema",
+     "Category",
+     "Check",
+     "DATAFRAME_CHECK"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 13,
+    "same_directory": false
+   },
+   "rank": 12,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/cli_guide.md",
+   "score": 303.5076,
+   "components": {
+    "bm25": 264.4636,
+    "matched_query_terms": 28,
+    "identifier_exact_hits": 54,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "DataFrame",
+     "Series",
+     "TypeError",
+     "_dtype"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 12,
+    "same_directory": false
+   },
+   "rank": 13,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/index.md",
+   "score": 288.3347,
+   "components": {
+    "bm25": 241.9486,
+    "matched_query_terms": 31,
+    "identifier_exact_hits": 95,
+    "identifier_examples": [
+     "2.0",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 16,
+    "same_directory": false
+   },
+   "rank": 14,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dtype_validation.md",
+   "score": 287.6179,
+   "components": {
+    "bm25": 240.5716,
+    "matched_query_terms": 28,
+    "identifier_exact_hits": 64,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 16,
+    "same_directory": false
+   },
+   "rank": 15,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/data_synthesis_strategies.md",
+   "score": 282.6425,
+   "components": {
+    "bm25": 238.0576,
+    "matched_query_terms": 26,
+    "identifier_exact_hits": 83,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 15,
+    "same_directory": false
+   },
+   "rank": 16,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/parsers.md",
+   "score": 274.546,
+   "components": {
+    "bm25": 239.8386,
+    "matched_query_terms": 26,
+    "identifier_exact_hits": 51,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 17,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/extensions.md",
+   "score": 273.9232,
+   "components": {
+    "bm25": 234.2579,
+    "matched_query_terms": 22,
+    "identifier_exact_hits": 60,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 12,
+    "same_directory": false
+   },
+   "rank": 18,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pydantic_integration.md",
+   "score": 265.7649,
+   "components": {
+    "bm25": 223.1977,
+    "matched_query_terms": 22,
+    "identifier_exact_hits": 42,
+    "identifier_examples": [
+     "BaseModel",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 14,
+    "same_directory": false
+   },
+   "rank": 19,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/checks_and_parsers.md",
+   "score": 263.652,
+   "components": {
+    "bm25": 224.2474,
+    "matched_query_terms": 24,
+    "identifier_exact_hits": 68,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "ArraySchema",
+     "Check",
+     "Config",
+     "Parser"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 11,
+    "same_directory": false
+   },
+   "rank": 20,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "AGENTS.md",
+   "score": 262.2815,
+   "components": {
+    "bm25": 205.6215,
+    "matched_query_terms": 25,
+    "identifier_exact_hits": 71,
+    "identifier_examples": [
+     "2.0",
+     "BackendNotFoundError",
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 25,
+    "same_directory": false
+   },
+   "rank": 21,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "specs/pytorch-tensordict.md",
+   "score": 261.3616,
+   "components": {
+    "bm25": 210.2964,
+    "matched_query_terms": 32,
+    "identifier_exact_hits": 90,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 18,
+    "same_directory": false
+   },
+   "rank": 22,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/dataset_schema.md",
+   "score": 260.9699,
+   "components": {
+    "bm25": 216.832,
+    "matched_query_terms": 27,
+    "identifier_exact_hits": 65,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "ArraySchema",
+     "BaseModel",
+     "Check",
+     "Column"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 13,
+    "same_directory": false
+   },
+   "rank": 23,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/datafusion.md",
+   "score": 258.5516,
+   "components": {
+    "bm25": 219.6176,
+    "matched_query_terms": 24,
+    "identifier_exact_hits": 53,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "Field"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 9,
+    "same_directory": false
+   },
+   "rank": 24,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/checks.md",
+   "score": 257.9564,
+   "components": {
+    "bm25": 218.2964,
+    "matched_query_terms": 26,
+    "identifier_exact_hits": 71,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema",
+     "SchemaError",
+     "SchemaWarning"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 11,
+    "same_directory": false
+   },
+   "rank": 25,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dtypes.md",
+   "score": 256.0171,
+   "components": {
+    "bm25": 211.0638,
+    "matched_query_terms": 26,
+    "identifier_exact_hits": 63,
+    "identifier_examples": [
+     "Category",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema",
+     "Engine"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 14,
+    "same_directory": false
+   },
+   "rank": 26,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyspark_sql.md",
+   "score": 254.4422,
+   "components": {
+    "bm25": 210.3793,
+    "matched_query_terms": 28,
+    "identifier_exact_hits": 76,
+    "identifier_examples": [
+     "2.0",
+     "Check",
+     "Config",
+     "DATAFRAME_CHECK",
+     "DataFrame",
+     "DataFrameModel"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 15,
+    "same_directory": false
+   },
+   "rank": 27,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_model.md",
+   "score": 237.0625,
+   "components": {
+    "bm25": 204.355,
+    "matched_query_terms": 21,
+    "identifier_exact_hits": 51,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "Config",
+     "Field",
+     "SchemaError",
+     "SchemaErrors"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 6,
+    "same_directory": false
+   },
+   "rank": 28,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/lazy_validation.md",
+   "score": 226.7945,
+   "components": {
+    "bm25": 190.8226,
+    "matched_query_terms": 21,
+    "identifier_exact_hits": 45,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema",
+     "SchemaError",
+     "SchemaErrors"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 29,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/drop_invalid_rows.md",
+   "score": 225.5216,
+   "components": {
+    "bm25": 188.2402,
+    "matched_query_terms": 19,
+    "identifier_exact_hits": 40,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 9,
+    "same_directory": false
+   },
+   "rank": 30,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_models.md",
+   "score": 207.0986,
+   "components": {
+    "bm25": 163.0546,
+    "matched_query_terms": 22,
+    "identifier_exact_hits": 54,
+    "identifier_examples": [
+     "ArraySchema",
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "Field",
+     "Index"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 14,
+    "same_directory": false
+   },
+   "rank": 31,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_schema.md",
+   "score": 205.6649,
+   "components": {
+    "bm25": 168.9597,
+    "matched_query_terms": 18,
+    "identifier_exact_hits": 43,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "SchemaError",
+     "SchemaErrors",
+     "_dtype",
+     "action"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 32,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/error_reporting.md",
+   "score": 198.8376,
+   "components": {
+    "bm25": 174.6338,
+    "matched_query_terms": 17,
+    "identifier_exact_hits": 28,
+    "identifier_examples": [
+     "CHECK_ERROR",
+     "COLUMN_NOT_IN_DATAFRAME",
+     "Check",
+     "SchemaError",
+     "SchemaErrors",
+     "check"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 33,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/fugue.md",
+   "score": 196.942,
+   "components": {
+    "bm25": 162.351,
+    "matched_query_terms": 19,
+    "identifier_exact_hits": 50,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema",
+     "SchemaError",
+     "SchemaErrors"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 34,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "adrs/20260819-02-dataframe-model-optionality.md",
+   "score": 192.1791,
+   "components": {
+    "bm25": 160.1978,
+    "matched_query_terms": 19,
+    "identifier_exact_hits": 38,
+    "identifier_examples": [
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "Field",
+     "Series",
+     "annotation"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 35,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/series_schemas.md",
+   "score": 177.2898,
+   "components": {
+    "bm25": 142.4954,
+    "matched_query_terms": 16,
+    "identifier_exact_hits": 31,
+    "identifier_examples": [
+     "Check",
+     "DataFrame",
+     "DataFrameSchema",
+     "Series",
+     "SeriesSchema",
+     "bar"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 1,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 36,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/index.md",
+   "score": 170.9534,
+   "components": {
+    "bm25": 128.1278,
+    "matched_query_terms": 17,
+    "identifier_exact_hits": 37,
+    "identifier_examples": [
+     "Check",
+     "Config",
+     "Field",
+     "SchemaError",
+     "SchemaErrors",
+     "_dtype"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 15,
+    "same_directory": false
+   },
+   "rank": 37,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/duck_arrays.md",
+   "score": 161.0602,
+   "components": {
+    "bm25": 126.559,
+    "matched_query_terms": 16,
+    "identifier_exact_hits": 35,
+    "identifier_examples": [
+     "ArraySchema",
+     "Check",
+     "SCHEMA",
+     "SchemaError",
+     "SchemaErrors",
+     "actual"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 10,
+    "same_directory": false
+   },
+   "rank": 38,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/data_format_conversion.md",
+   "score": 160.9679,
+   "components": {
+    "bm25": 128.9865,
+    "matched_query_terms": 15,
+    "identifier_exact_hits": 38,
+    "identifier_examples": [
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "Field",
+     "Series",
+     "abc"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 39,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/decorators.md",
+   "score": 154.5238,
+   "components": {
+    "bm25": 123.1729,
+    "matched_query_terms": 16,
+    "identifier_exact_hits": 48,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 40,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/mypy_integration.md",
+   "score": 152.7351,
+   "components": {
+    "bm25": 122.6018,
+    "matched_query_terms": 17,
+    "identifier_exact_hits": 39,
+    "identifier_examples": [
+     "DataFrame",
+     "DataFrameModel",
+     "Field",
+     "SchemaError",
+     "SchemaErrors",
+     "Series"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 41,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_checks.md",
+   "score": 149.3645,
+   "components": {
+    "bm25": 122.7973,
+    "matched_query_terms": 14,
+    "identifier_exact_hits": 42,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "Check",
+     "SchemaError",
+     "SchemaErrors",
+     "cases"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 42,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyarrow.md",
+   "score": 147.0109,
+   "components": {
+    "bm25": 111.6788,
+    "matched_query_terms": 15,
+    "identifier_exact_hits": 34,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "Field"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 43,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/encoding.md",
+   "score": 141.4746,
+   "components": {
+    "bm25": 105.0486,
+    "matched_query_terms": 14,
+    "identifier_exact_hits": 41,
+    "identifier_examples": [
+     "ArraySchema",
+     "BaseModel",
+     "Check",
+     "Field",
+     "Literal",
+     "SCHEMA"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 11,
+    "same_directory": false
+   },
+   "rank": 44,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "adrs/20260819-01-dataframe-model-column-typing.md",
+   "score": 132.9818,
+   "components": {
+    "bm25": 105.0027,
+    "matched_query_terms": 14,
+    "identifier_exact_hits": 32,
+    "identifier_examples": [
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "Field",
+     "annotation",
+     "assign"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 45,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/index.md",
+   "score": 129.3157,
+   "components": {
+    "bm25": 93.5212,
+    "matched_query_terms": 13,
+    "identifier_exact_hits": 31,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "Field",
+     "SchemaError",
+     "SchemaErrors",
+     "backend"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 12,
+    "same_directory": false
+   },
+   "rank": 46,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/schema_inference.md",
+   "score": 127.5629,
+   "components": {
+    "bm25": 89.4297,
+    "matched_query_terms": 13,
+    "identifier_exact_hits": 39,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema",
+     "Series",
+     "SeriesSchema"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 10,
+    "same_directory": false
+   },
+   "rank": 47,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/hypothesis.md",
+   "score": 125.4808,
+   "components": {
+    "bm25": 99.8769,
+    "matched_query_terms": 13,
+    "identifier_exact_hits": 30,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema",
+     "SchemaError",
+     "check"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 48,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/core.rst",
+   "score": 122.8591,
+   "components": {
+    "bm25": 87.1924,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 18,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameSchema",
+     "Index"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 12,
+    "same_directory": false
+   },
+   "rank": 49,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/geopandas.md",
+   "score": 119.0149,
+   "components": {
+    "bm25": 87.4663,
+    "matched_query_terms": 14,
+    "identifier_exact_hits": 25,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 9,
+    "same_directory": false
+   },
+   "rank": 50,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pyspark.md",
+   "score": 116.0231,
+   "components": {
+    "bm25": 86.6159,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 29,
+    "identifier_examples": [
+     "2.0",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 6,
+    "same_directory": false
+   },
+   "rank": 51,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_strategies.md",
+   "score": 113.8803,
+   "components": {
+    "bm25": 85.6765,
+    "matched_query_terms": 11,
+    "identifier_exact_hits": 28,
+    "identifier_examples": [
+     "Check",
+     "action",
+     "append",
+     "cases",
+     "check",
+     "checks"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 52,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/supported_libraries.md",
+   "score": 113.8546,
+   "components": {
+    "bm25": 78.0796,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 26,
+    "identifier_examples": [
+     "2.0",
+     "Check",
+     "DataFrame",
+     "assign",
+     "backend",
+     "check"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 10,
+    "same_directory": false
+   },
+   "rank": 53,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/modin.md",
+   "score": 113.4794,
+   "components": {
+    "bm25": 83.4862,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 27,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "Field"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 54,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "README.md",
+   "score": 111.8981,
+   "components": {
+    "bm25": 82.2326,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 36,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "Field"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 55,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/decorators.md",
+   "score": 111.4283,
+   "components": {
+    "bm25": 76.9271,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 35,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "ArraySchema",
+     "Config",
+     "Field",
+     "SchemaError"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 10,
+    "same_directory": false
+   },
+   "rank": 56,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/error_report.md",
+   "score": 106.154,
+   "components": {
+    "bm25": 78.175,
+    "matched_query_terms": 12,
+    "identifier_exact_hits": 32,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "Field"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 57,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/index.md",
+   "score": 104.6398,
+   "components": {
+    "bm25": 69.5715,
+    "matched_query_terms": 11,
+    "identifier_exact_hits": 23,
+    "identifier_examples": [
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "ValidationScope",
+     "backend"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 13,
+    "same_directory": false
+   },
+   "rank": 58,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/narwhals.rst",
+   "score": 104.6097,
+   "components": {
+    "bm25": 66.8153,
+    "matched_query_terms": 11,
+    "identifier_exact_hits": 31,
+    "identifier_examples": [
+     "2.0",
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameSchema",
+     "DataFrameSchemaBackend"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 14,
+    "same_directory": false
+   },
+   "rank": 59,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/dataframe_models.rst",
+   "score": 101.6124,
+   "components": {
+    "bm25": 76.6131,
+    "matched_query_terms": 9,
+    "identifier_exact_hits": 16,
+    "identifier_examples": [
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "Field",
+     "Index",
+     "Series"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 60,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/xarray.rst",
+   "score": 101.5792,
+   "components": {
+    "bm25": 57.6002,
+    "matched_query_terms": 9,
+    "identifier_exact_hits": 32,
+    "identifier_examples": [
+     "1.0",
+     "ArraySchema",
+     "Check",
+     "Config",
+     "Engine",
+     "Field"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 17,
+    "same_directory": false
+   },
+   "rank": 61,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_schema_inference.md",
+   "score": 96.3856,
+   "components": {
+    "bm25": 70.8393,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 21,
+    "identifier_examples": [
+     "1.0",
+     "Check",
+     "action",
+     "append",
+     "check",
+     "checks"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 62,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/cf_conventions.md",
+   "score": 92.3185,
+   "components": {
+    "bm25": 65.5435,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 26,
+    "identifier_examples": [
+     "ArraySchema",
+     "Category",
+     "Check",
+     "SchemaError",
+     "Yes",
+     "check"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 63,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/configuration.md",
+   "score": 92.0736,
+   "components": {
+    "bm25": 65.2607,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 22,
+    "identifier_examples": [
+     "2.0",
+     "CONFIG",
+     "Config",
+     "SCHEMA",
+     "UserWarning",
+     "actual"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 64,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/data_tree.md",
+   "score": 86.9422,
+   "components": {
+    "bm25": 54.8738,
+    "matched_query_terms": 8,
+    "identifier_exact_hits": 23,
+    "identifier_examples": [
+     "Config",
+     "Field",
+     "SchemaError",
+     "check",
+     "dtype",
+     "err"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 65,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/cli.rst",
+   "score": 85.5398,
+   "components": {
+    "bm25": 55.1976,
+    "matched_query_terms": 8,
+    "identifier_exact_hits": 17,
+    "identifier_examples": [
+     "backend",
+     "cases",
+     "dask",
+     "dataframe",
+     "err",
+     "field"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 10,
+    "same_directory": false
+   },
+   "rank": 66,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/configuration.md",
+   "score": 82.6949,
+   "components": {
+    "bm25": 50.1463,
+    "matched_query_terms": 9,
+    "identifier_exact_hits": 25,
+    "identifier_examples": [
+     "ArraySchema",
+     "Check",
+     "Config",
+     "SCHEMA",
+     "ValidationScope",
+     "bad"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 10,
+    "same_directory": false
+   },
+   "rank": 67,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/dask.md",
+   "score": 81.0228,
+   "components": {
+    "bm25": 53.7095,
+    "matched_query_terms": 9,
+    "identifier_exact_hits": 24,
+    "identifier_examples": [
+     "Check",
+     "Column",
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "Field"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 68,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/dtypes.rst",
+   "score": 78.9764,
+   "components": {
+    "bm25": 48.002,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 19,
+    "identifier_examples": [
+     "Category",
+     "Engine",
+     "Float64",
+     "Int64",
+     "PydanticModel",
+     "String"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 13,
+    "same_directory": false
+   },
+   "rank": 69,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/hypothesis_strategies.md",
+   "score": 78.1763,
+   "components": {
+    "bm25": 49.3819,
+    "matched_query_terms": 10,
+    "identifier_exact_hits": 31,
+    "identifier_examples": [
+     "ArraySchema",
+     "Check",
+     "_dtype",
+     "check",
+     "checks",
+     "dask"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 8,
+    "same_directory": false
+   },
+   "rank": 70,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/pytorch_guide/tensordict_io.md",
+   "score": 74.2156,
+   "components": {
+    "bm25": 46.667,
+    "matched_query_terms": 9,
+    "identifier_exact_hits": 25,
+    "identifier_examples": [
+     "Check",
+     "Config",
+     "action",
+     "check",
+     "checks",
+     "col"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 5,
+    "same_directory": false
+   },
+   "rank": 71,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/pytorch.rst",
+   "score": 62.1024,
+   "components": {
+    "bm25": 29.4669,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 15,
+    "identifier_examples": [
+     "2.0",
+     "Check",
+     "Config",
+     "Engine",
+     "Field",
+     "ValidationScope"
+    ],
+    "module_name_in_text": 2,
+    "module_name_in_path": 0,
+    "import_module_overlap": 10,
+    "same_directory": false
+   },
+   "rank": 72,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/fastapi.md",
+   "score": 56.7489,
+   "components": {
+    "bm25": 31.7745,
+    "matched_query_terms": 6,
+    "identifier_exact_hits": 19,
+    "identifier_examples": [
+     "Config",
+     "DataFrame",
+     "DataFrameModel",
+     "action",
+     "dataframe",
+     "frame"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 73,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/io_serialization.md",
+   "score": 55.6792,
+   "components": {
+    "bm25": 31.337,
+    "matched_query_terms": 5,
+    "identifier_exact_hits": 17,
+    "identifier_examples": [
+     "ArraySchema",
+     "coerce",
+     "dtype",
+     "err",
+     "float",
+     "float64"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 74,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/frictionless.md",
+   "score": 48.2334,
+   "components": {
+    "bm25": 29.846,
+    "matched_query_terms": 5,
+    "identifier_exact_hits": 10,
+    "identifier_examples": [
+     "Field",
+     "Parser",
+     "col",
+     "column",
+     "field",
+     "frame"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 75,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/xarray_guide/schema_inference.md",
+   "score": 45.2751,
+   "components": {
+    "bm25": 23.8877,
+    "matched_query_terms": 5,
+    "identifier_exact_hits": 10,
+    "identifier_examples": [
+     "1.0",
+     "2.0",
+     "dtype",
+     "err",
+     "nullable",
+     "pandera"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 76,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/integrations.md",
+   "score": 42.8827,
+   "components": {
+    "bm25": 17.0483,
+    "matched_query_terms": 5,
+    "identifier_exact_hits": 13,
+    "identifier_examples": [
+     "BaseModel",
+     "Check",
+     "DataFrame",
+     "DataFrameModel",
+     "assign",
+     "hypothesis"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 77,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/strategies_module.rst",
+   "score": 38.3458,
+   "components": {
+    "bm25": 21.5303,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 9,
+    "identifier_examples": [
+     "dataframe",
+     "empty",
+     "err",
+     "field",
+     "frame",
+     "index"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 78,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/geopandas.rst",
+   "score": 35.3299,
+   "components": {
+    "bm25": 15.5143,
+    "matched_query_terms": 4,
+    "identifier_exact_hits": 9,
+    "identifier_examples": [
+     "DataFrame",
+     "DataFrameModel",
+     "DataFrameSchema",
+     "level",
+     "model",
+     "pandera"
+    ],
+    "module_name_in_text": 1,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 79,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/errors.rst",
+   "score": 33.5457,
+   "components": {
+    "bm25": 19.0691,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 7,
+    "identifier_examples": [
+     "SchemaDefinitionError",
+     "SchemaError",
+     "SchemaErrors",
+     "SchemaInitError",
+     "err",
+     "pandera"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 2,
+    "same_directory": false
+   },
+   "rank": 80,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/io.rst",
+   "score": 28.5556,
+   "components": {
+    "bm25": 7.7401,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 9,
+    "identifier_examples": [
+     "backend",
+     "from_json",
+     "from_yaml",
+     "pandas_io",
+     "pandera",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 7,
+    "same_directory": false
+   },
+   "rank": 81,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "CODE_OF_CONDUCT.md",
+   "score": 27.8056,
+   "components": {
+    "bm25": 12.8962,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 11,
+    "identifier_examples": [
+     "action",
+     "answers",
+     "city",
+     "expected",
+     "level",
+     "nan"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 82,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "asv_bench/README.md",
+   "score": 25.5881,
+   "components": {
+    "bm25": 10.9126,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 6,
+    "identifier_examples": [
+     "check",
+     "city",
+     "index",
+     "loc",
+     "mark",
+     "pandera"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 83,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/model_component_class.rst",
+   "score": 23.7317,
+   "components": {
+    "bm25": 14.0751,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 4,
+    "identifier_examples": [
+     "exc",
+     "loc",
+     "obj",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 84,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/schema_inference.rst",
+   "score": 18.7323,
+   "components": {
+    "bm25": 7.4145,
+    "matched_query_terms": 3,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "pandera",
+     "schema",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 85,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/decorators.rst",
+   "score": 17.6622,
+   "components": {
+    "bm25": 5.0056,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 4,
+    "identifier_examples": [
+     "check",
+     "check_output",
+     "pandera",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 86,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/strategies.rst",
+   "score": 15.1423,
+   "components": {
+    "bm25": 4.5506,
+    "matched_query_terms": 2,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "pandera",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 4,
+    "same_directory": false
+   },
+   "rank": 87,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/dtype.rst",
+   "score": 14.086,
+   "components": {
+    "bm25": 5.7682,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "loc",
+     "obj",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 88,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/reference/extensions.rst",
+   "score": 10.316,
+   "components": {
+    "bm25": 0.7244,
+    "matched_query_terms": 1,
+    "identifier_exact_hits": 2,
+    "identifier_examples": [
+     "pandera",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 3,
+    "same_directory": false
+   },
+   "rank": 89,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/module.rst",
+   "score": 9.6566,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0,
+    "identifier_exact_hits": 4,
+    "identifier_examples": [
+     "empty",
+     "exc",
+     "loc",
+     "source"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 90,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/class.rst",
+   "score": 8.3178,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "loc",
+     "obj",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 91,
+   "selection": "skipped_budget_exhausted"
+  },
+  {
+   "path": "docs/source/_templates/modin_class.rst",
+   "score": 8.3178,
+   "components": {
+    "bm25": 0.0,
+    "matched_query_terms": 0,
+    "identifier_exact_hits": 3,
+    "identifier_examples": [
+     "loc",
+     "obj",
+     "sum"
+    ],
+    "module_name_in_text": 0,
+    "module_name_in_path": 0,
+    "import_module_overlap": 0,
+    "same_directory": false
+   },
+   "rank": 92,
+   "selection": "skipped_budget_exhausted"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "exit_status": "TimeExceeded",
+ "error": null,
+ "runtime_seconds": 120.517,
+ "model_calls": 1,
+ "agent_steps": 1,
+ "model_prompt_tokens": 6586,
+ "model_completion_tokens": 22,
+ "format_errors": 0,
+ "docctl_commands": [
+  {
+   "command": "docctl search dns/btreezone.py 'NodeFlags'",
+   "rc": 1
+  }
+ ],
+ "docctl_edit_attempts": 0,
+ "docctl_edit_failures": 0,
+ "submitted": false,
+ "rationale": "",
+ "mini_version": "2.4.6"
+}

@@ -1,0 +1,540 @@
+
+===== CHANGED CODE: thinc/backends/_custom_kernels.py [EXCERPT] =====
+from typing import Optional, Tuple
+import re
+from pathlib import Path
+from collections import defaultdict
+
+try:
+    import cupy
+except ImportError:
+    cupy = None
+
+
+PWD = Path(__file__).parent
+KERNELS_SRC = (PWD / "_custom_kernels.cu").read_text(encoding="utf8")
+KERNELS_LIST = [
+    "backprop_clipped_linear<double>",
+    "backprop_clipped_linear<float>",
+    "backprop_gelu<double>",
+    "backprop_gelu<float>",
+    "backprop_hard_swish<double>",
+    "backprop_hard_swish<float>",
+    "backprop_hard_swish_mobilenet<double>",
+    "backprop_hard_swish_mobilenet<float>",
+    "backprop_maxout<double>",
+    "backprop_maxout<float>",
+    "backprop_mish<double>",
+    "backprop_mish<float>",
+    "backprop_reduce_max<double>",
+    "backprop_reduce_max<float>",
+    "backprop_reduce_mean<double>",
+    "backprop_reduce_mean<float>",
+    "backprop_reduce_sum<double>",
+    "backprop_reduce_sum<float>",
+    "backprop_seq2col<double>",
+    "backprop_seq2col<float>",
+    "backprop_swish<double>",
+    "backprop_swish<float>",
+    "clipped_linear<double>",
+    "clipped_linear<float>",
+    "gelu<double>",
+    "gelu<float>",
+    "maxout<double>",
+    "maxout<float>",
+    "mish<double>",
+    "mish<float>",
+    "reduce_max<double>",
+    "reduce_max<float>",
+    "reduce_sum<double>",
+    "reduce_sum<float>",
+    "seq2col<double>",
+    "seq2col<float>",
+    "swish<double>",
+    "swish<float>",
+]
+KERNELS = (
+    cupy.RawModule(
+        code=KERNELS_SRC, options=("--std=c++11",), name_expressions=KERNELS_LIST
+    )
+    if cupy is not None
+    else None
+)
+
+
+def _get_kernel(name):
+    """A small wrapper around KERNELS.get_function that verifies first that
+    compiler kernels are available (cupy is installed)."""
+    if KERNELS is None:
+        return None
+    else:
+        return KERNELS.get_function(name)
+
+
+def compile_mmh(src):
+    if cupy is None:
+        return None
+    return cupy.RawKernel(src, "hash_data")
+
+
+MMH_SRC = (PWD / "_murmur3.cu").read_text(encoding="utf8")
+
+
+clipped_linear_kernel_float = _get_kernel("clipped_linear<float>")
+clipped_linear_kernel_double = _get_kernel("clipped_linear<double>")
+gelu_kernel_float = _get_kernel("gelu<float>")
+gelu_kernel_double = _get_kernel("gelu<double>")
+hash_data_kernel = compile_mmh(MMH_SRC)
+maxout_kernel_float = _get_kernel("maxout<float>")
+maxout_kernel_double = _get_kernel("maxout<double>")
+mish_kernel_float = _get_kernel("mish<float>")
+mish_kernel_double = _get_kernel("mish<double>")
+reduce_max_kernel_float = _get_kernel("reduce_max<float>")
+reduce_max_kernel_double = _get_kernel("reduce_max<double>")
+reduce_sum_kernel_float = _get_kernel("reduce_sum<float>")
+reduce_sum_kernel_double = _get_kernel("reduce_sum<double>")
+seq2col_kernel_float = _get_kernel("seq2col<float>")
+seq2col_kernel_double = _get_kernel("seq2col<double>")
+swish_kernel_float = _get_kernel("swish<float>")
+swish_kernel_double = _get_kernel("swish<double>")
+
+backprop_clipped_linear_kernel_double = _get_kernel("backprop_clipped_linear<double>")
+backprop_clipped_linear_kernel_float = _get_kernel("backprop_clipped_linear<float>")
+backprop_gelu_kernel_double = _get_kernel("backprop_gelu<double>")
+backprop_gelu_kernel_float = _get_kernel("backprop_gelu<float>")
+backprop_hard_swish_kernel_double = _get_kernel("backprop_hard_swish<double>")
+backprop_hard_swish_kernel_float = _get_kernel("backprop_hard_swish<float>")
+backprop_hard_swish_mobilenet_kernel_double = _get_kernel(
+    "backprop_hard_swish_mobilenet<double>"
+)
+backprop_hard_swish_mobilenet_kernel_float = _get_kernel(
+    "backprop_hard_swish_mobilenet<float>"
+)
+backprop_maxout_kernel_double = _get_kernel("backprop_maxout<double>")
+backprop_maxout_kernel_float = _get_kernel("backprop_maxout<float>")
+backprop_mish_kernel_double = _get_kernel("backprop_mish<double>")
+backprop_mish_kernel_float = _get_kernel("backprop_mish<float>")
+backprop_reduce_max_kernel_double = _get_kernel("backprop_reduce_max<double>")
+backprop_reduce_max_kernel_float = _get_kernel("backprop_reduce_max<float>")
+backprop_reduce_mean_kernel_double = _get_kernel("backprop_reduce_mean<double>")
+backprop_reduce_mean_kernel_float = _get_kernel("backprop_reduce_mean<float>")
+backprop_reduce_sum_kernel_double = _get_kernel("backprop_reduce_sum<double>")
+backprop_reduce_sum_kernel_float = _get_kernel("backprop_reduce_sum<float>")
+backprop_seq2col_kernel_double = _get_kernel("backprop_seq2col<double>")
+backprop_seq2col_kernel_float = _get_kernel("backprop_seq2col<float>")
+backprop_swish_kernel_double = _get_kernel("backprop_swish<double>")
+backprop_swish_kernel_float = _get_kernel("backprop_swish<float>")
+
+
+def _alloc(shape, dtype, *, zeros: bool = True):
+    if zeros:
+        return cupy.ze
+===== END FILE =====
+
+===== CHANGED CODE: thinc/backends/ops.py [EXCERPT] =====
+import math
+
+from typing import Optional, List, Tuple, Sequence, Union, cast, TypeVar
+from typing import Iterator, overload
+import numpy
+import itertools
+
+from .. import registry
+from ..types import Xp, Shape, DTypes, DTypesInt, DTypesFloat, List2d, ArrayXd
+from ..types import Array3d, Floats1d, Floats2d, Floats3d, Floats4d
+from ..types import FloatsXd, Ints1d, Ints2d, Ints3d, Ints4d, IntsXd, _Floats
+from ..types import DeviceTypes, Generator, Padded, Batchable, SizedGenerator
+from ..util import get_array_module, is_xp_array, to_numpy
+
+
+ArrayT = TypeVar("ArrayT", bound=ArrayXd)
+FloatsT = TypeVar("FloatsT", bound=_Floats)
+FloatsType = TypeVar("FloatsType", bound=FloatsXd)
+SQRT2PI = math.sqrt(2.0 / math.pi)
+INV_SQRT2 = 1.0 / math.sqrt(2.0)
+INV_SQRT_2PI = 1.0 / math.sqrt(2.0 * math.pi)
+
+
+class Ops:
+    name: str = "base"
+    xp: Xp = numpy
+
+    def __init__(
+        self, device_type: DeviceTypes = "cpu", device_id: int = -1, **kwargs
+    ) -> None:
+        self.device_type = device_type
+        self.device_id = device_id
+
+    def to_numpy(self, data, *, byte_order=None):  # pragma: no cover
+        if isinstance(data, numpy.ndarray):
+            if byte_order:
+                dtype = data.dtype.newbyteorder(byte_order)
+                data = numpy.asarray(data, dtype=dtype)
+            return data
+        else:
+            raise ValueError("Cannot convert non-numpy from base Ops class")
+
+    def minibatch(
+        self,
+        size: Union[int, Generator],
+        sequence: Batchable,
+        *,
+        shuffle: bool = False,
+        buffer: int = 1,
+    ) -> SizedGenerator:
+        """Iterate slices from a sequence, optionally shuffled. Slices
+        may be either views or copies of the underlying data.
+
+        The `size` argument may be either an integer, or a sequence of integers.
+        If a sequence, a new size is drawn before every output.
+
+        If shuffle is True, shuffled batches are produced by first generating
+        an index array, shuffling it, and then using it to slice into the
+        sequence.
+
+        An internal queue of `buffer` items is accumulated before being each
+        output. Buffering is useful for some devices, to allow the
+        network to run asynchronously without blocking on every batch.
+        """
+        if not hasattr(sequence, "__len__"):
+            err = f"Can't minibatch data. Expected sequence, got {type(sequence)}"
+            raise ValueError(err)
+        sizes = self._get_batch_sizes(
+            len(sequence), itertools.repeat(size) if isinstance(size, int) else size
+        )
+        indices = numpy.arange(len(sequence))
+
+        # This is a bit convoluted, but it's a time where convenience makes
+        # trickery worthwhile: instead of being an actual generator, we
+        # return our SizedGenerator object, which provides a __len__.
+        def _iter_items():
+            if shuffle:
+                numpy.random.shuffle(indices)
+            queue = []
+            i = 0
+            for size in sizes:
+                size = int(size)
+                queue.append(self._get_batch(sequence, indices[i : i + size]))
+                if len(queue) >= buffer:
+                    yield from queue
+                    queue = []
+                i += size
+            yield from queue
+
+        return SizedGenerator(_iter_items, len(sizes))
+
+    def multibatch(
+        self,
+        size: Union[int, Generator],
+        sequence: Batchable,
+        *others: Batchable,
+        shuffle: bool = False,
+        buffer: int = 1,
+    ) -> SizedGenerator:
+        """Minibatch one or more sequences of data, and yield
+        lists with one batch per sequence. See ops.minibatch.
+        """
+        # You'd think we could just do this by calling into minibatch and zip...
+        # But the shuffling makes it really hard.
+        sequences = (sequence,) + tuple(others)
+        if not all(hasattr(seq, "__len__") for seq in sequences):
+            values = ", ".join([f"{type(seq)}" for seq in sequences])
+            err = f"Can't multibatch data. Expected sequences, got {values}"
+            raise ValueError(err)
+        sizes = self._get_batch_sizes(
+            len(sequence), itertools.repeat(size) if isinstance(size, int) else size
+        )
+        indices = numpy.arange(len(sequence))
+
+        def _iter_items():
+            if shuffle:
+                numpy.random.shuffle(indices)
+            queue = []
+            i = 0
+            for size in sizes:
+                size = int(size)
+                idx_batch = indices[i : i + size]
+                queue.append([])
+                for sequence in sequences:
+                    queue[-1].append(self._get_batch(sequen
+===== END FILE =====
+
+===== FILE: website/docs/api-backends.md [TRUNCATED] =====
+---
+title: Backends & Math
+next: /docs/api-util
+---
+
+All Thinc models have a reference to an `Ops` instance, that provides access to
+**memory allocation** and **mathematical routines**. The `Model.ops` instance
+also keeps track of state and settings, so that you can have different models in
+your network executing on different devices or delegating to different
+underlying libraries.
+
+Each `Ops` instance holds a reference to a numpy-like module (`numpy` or
+`cupy`), which you can access at `Model.ops.xp`. This is enough to make most
+layers work on **both CPU and GPU devices**. Additionally, there are several
+routines that we have implemented as methods on the `Ops` object, so that
+specialized versions can be called for different backends. You can also create
+your own `Ops` subclasses with specialized routines for your layers, and use the
+[`set_current_ops`](#set_current_ops) function to change the default.
+
+| Backend    |        CPU         |        GPU         |        TPU        | Description                                                                                           |
+| ---------- | :----------------: | :----------------: | :---------------: | ----------------------------------------------------------------------------------------------------- |
+| `NumpyOps` | <i name="yes"></i> | <i name="no"></i>  | <i name="no"></i> | Execute via `numpy`, [`blis`](https://github.com/explosion/cython-blis) (optional) and custom Cython. |
+| `CupyOps`  | <i name="no"></i>  | <i name="yes"></i> | <i name="no"></i> | Execute via [`cupy`](https://cupy.chainer.org/) and custom CUDA.                                      |
+
+## Ops {#ops tag="class"}
+
+The `Ops` class is typically not used directly but via `NumpyOps` or `CupyOps`,
+which are subclasses of `Ops` and implement a **more efficient subset of the
+methods**. You also have access to the ops via the
+[`Model.ops`](/docs/api-model#attributes) attribute. The documented methods
+below list which backends provide optimized and more efficient versions
+(indicated by <i name="yes"></i>), and which use the default implementation.
+Thinc also provides various [helper functions](#util) for getting and setting
+different backends.
+
+<infobox variant="warning">
+
+The current set of implemented methods is somewhat arbitrary and **subject to
+change**. Methods are moved to the `Ops` object if we want different
+implementations for different backends, e.g. cythonized CPU versions or custom
+CUDA kernels.
+
+</infobox>
+
+```python
+### Example
+from thinc.api import Linear, get_ops, use_ops
+
+model = Linear(4, 2)
+X = model.ops.alloc2f(10, 2)
+blis_ops = get_ops("numpy", use_blis=True)
+use_ops(blis_ops)
+```
+
+### Attributes {#attributes}
+
+| Name          | Type         | Description                                                                              |
+| ------------- | ------------ | ---------------------------------------------------------------------------------------- |
+| `name`        | <tt>str</tt> | **Class attribute:** Backend name, `"numpy"` or `"cupy"`.                                |
+| `xp`          | <tt>Xp</tt>  | **Class attribute:** `numpy` or `cupy`.                                                  |
+| `device_type` | <tt>str</tt> | The device type to use, if available for the given backend: `"cpu"`, `"gpu"` or `"tpu"`. |
+| `device_id`   | <tt>int</tt> | The device ID to use, if available for the given backend.                                |
+
+### Ops.\_\_init\_\_ {#init tag="method"}
+
+| Argument       | Type          | Description                                                                                                   |
+| -------------- | ------------- | ------------------------------------------------------------------------------------------------------------- |
+| `device_type`  | <tt>str</tt>  | The device type to use, if available for the given backend: `"cpu"`, `"gpu"` or `"tpu"`.                      |
+| `device_id`    | <tt>int</tt>  | The device ID to use, if available for the given backend.                                                     |
+| _keyword-only_ |               |                                                                                                               |
+| `use_blis`     | <tt>bool</tt> | `NumpyOps`: Use [`blis`](https://github.com/explosion/cython-blis) for single-threaded matrix multiplication. |
+
+### Ops.minibatch {#minibatch tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i>
+- **numpy:** default
+- **cupy:** default
+
+</inline-list>
+
+Iterate slices from a sequence, optionally shuffled. Slices may be either views
+or copies of the underlying data. Supports the batchable data types
+[`Pairs`](/docs/api-types#pairs), [`Ragged`](/docs/api-types#ragged) and
+[`Padded`](/docs/api-types#padded), as well as arrays, lists and tuples. The
+`size` argument may be either an integer, or a sequence of integers. If a
+sequence, a new size is drawn before every output. If `shuffle` is `True`,
+shuffled batches are produced by first generating an index array, shuffling it,
+and then using it to slice into the sequence. An internal queue of `buffer`
+items is accumulated before being each output. Buffering is useful for some
+devices, to allow the network to run asynchronously without blocking on every
+batch.
+
+The method returns a [`SizedGenerator`](/docs/api-types#sizedgenerator) that
+exposes a `__len__` and is rebatched and reshuffled every time it's executed,
+allowing you to move the batching outside of the training loop.
+
+```python
+### Example
+batches = model.ops.minibatch(128, train_X, shuffle=True)
+```
+
+| Argument       | Type                           | Description                                                        |
+| -------------- | ------------------------------ | ------------------------------------------------------------------ |
+| `size`         | <tt>Union[int, Generator]</tt> | The batch size(s).                                                 |
+| `sequence`     | <tt>Batchable</tt>             | The sequence to batch.                                             |
+| _keyword-only_ |                                |                                                                    |
+| `shuffle`      | <tt>bool</tt>                  | Whether to shuffle the items.                                      |
+| `buffer`       | <tt>int</tt>                   | Number of items to accumulate before each output. Defaults to `1`. |
+| **RETURNS**    | <tt>SizedGenerator</tt>        | The batched items.                                                 |
+
+### Ops.multibatch {#multibatch tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i>
+- **numpy:** default
+- **cupy:** default
+
+</inline-list>
+
+Minibatch one or more sequences of data, and return lists with one batch per
+sequence. Otherwise identical to [`Ops.minibatch`](#minibatch).
+
+```python
+### Example
+batches = model.ops.multibatch(128, train_X, train_Y, shuffle=True)
+```
+
+| Argument       | Type                           | Description                                                        |
+| -------------- | ------------------------------ | ------------------------------------------------------------------ |
+| `size`         | <tt>Union[int, Generator]</tt> | The batch size(s).                                                 |
+| `sequence`     | <tt>Batchable</tt>             | The sequence to batch.                                             |
+| `*other`       | <tt>Batchable</tt>             | The other sequences to batch.                                      |
+| _keyword-only_ |                                |                                                                    |
+| `shuffle`      | <tt>bool</tt>                  | Whether to shuffle the items.                                      |
+| `buffer`       | <tt>int</tt>                   | Number of items to accumulate before each output. Defaults to `1`. |
+| **RETURNS**    | <tt>SizedGenerator</tt>        | The batched items.                                                 |
+
+### Ops.seq2col {#seq2col tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i> (`nW=1` only)
+- **numpy:** <i name="yes"></i>
+- **cupy:** <i name="yes"></i>
+
+</inline-list>
+
+Given an `(M, N)` sequence of vectors, return an `(M, N*(nW*2+1))` sequence. The
+new sequence is constructed by concatenating `nW` preceding and succeeding
+vectors onto each column in the sequence, to extract a window of features.
+
+| Argument       | Type                      | Description                                                       |
+| -------------- | ------------------------- | ----------------------------------------------------------------- |
+| `seq`          | <tt>Floats2d</tt>         | The original sequence.                                            |
+| `nW`           | <tt>int</tt>              | The window size.                                                  |
+| _keyword-only_ |                           |                                                                   |
+| `lengths`      | <tt>Optional[Ints1d]</tt> | Sequence lengths, introduces padding around sequences.            |
+| **RETURNS**    | <tt>Floats2d</tt>         | The created sequence containing preceding and succeeding vectors. |
+
+### Ops.backprop_seq2col {#backprop_seq2col tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i> (`nW=1` only)
+- **numpy:** <i name="yes"></i>
+- **cupy:** <i name="yes"></i>
+
+</inline-list>
+
+The reverse/backward operation of the `seq2col` function: calculate the gradient
+of the original `(M, N)` sequence, as a function of the gradient of the output
+`(M, N*(nW*2+1))` sequence.
+
+| Argument       | Type                      | Description                                            |
+| -------------- | ------------------------- | ------------------------------------------------------ |
+| `dY`           | <tt>Floats2d</tt>         | Gradient of the output sequence.                       |
+| `nW`           | <tt>int</tt>              | The window size.                                       |
+| _keyword-only_ |                           |                                                        |
+| `lengths`      | <tt>Optional[Ints1d]</tt> | Sequence lengths, introduces padding around sequences. |
+| **RETURNS**    | <tt>Floats2d</tt>         | Gradient of the original sequence.                     |
+
+### Ops.gemm {#gemm tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i>
+- **numpy:** <i name="yes"></i>
+- **cupy:** <i name="yes"></i>
+
+</inline-list>
+
+Perform General Matrix Multiplication (GeMM) and optionally store the result in
+the specified output variable.
+
+| Argument    | Type                        | Description                                                   |
+| ----------- | --------------------------- | ------------------------------------------------------------- |
+| `x`         | <tt>Floats2d</tt>           | First array.                                                  |
+| `y`         | <tt>Floats2d</tt>           | Second array.                                                 |
+| `out`       | <tt>Optional[Floats2d]</tt> | Variable to store the result of the matrix multiplication in. |
+| `trans1`    | <tt>bool</tt>               | Whether or not to transpose array `x`.                        |
+| `trans2`    | <tt>bool</tt>               | Whether or not to transpose array `y`.                        |
+| **RETURNS** | <tt>Floats2d</tt>           | The result of the matrix multiplication.                      |
+
+### Ops.affine {#affine tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i>
+- **numpy:** default
+- **cupy:** default
+
+</inline-list>
+
+Apply a weights layer and a bias to some inputs, i.e. `Y = X @ W.T + b`.
+
+| Argument    | Type              | Description      |
+| ----------- | ----------------- | ---------------- |
+| `X`         | <tt>Floats2d</tt> | The inputs.      |
+| `W`         | <tt>Floats2d</tt> | The weights.     |
+| `b`         | <tt>Floats1d</tt> | The bias vector. |
+| **RETURNS** | <tt>Floats2d</tt> | The output.      |
+
+### Ops.flatten {#flatten tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i>
+- **numpy:** default
+- **cupy:** default
+
+</inline-list>
+
+Flatten a list of arrays into one large array.
+
+| Argument        | Type                       | Description                                                   |
+| --------------- | -------------------------- | ------------------------------------------------------------- |
+| `X`             | <tt>Sequence[ArrayXd]</tt> | The original list of arrays.                                  |
+| `dtype`         | <tt>Optional[DTypes]</tt>  | The data type to cast the resulting array in.                 |
+| `pad`           | <tt>int</tt>               | The number of zeros to add as padding to `X` (default 0).     |
+| `ndim_if_empty` | <tt>int</tt>               | The dimension of the output result if `X` is `None` or empty. |
+| **RETURNS**     | <tt>ArrayXd</tt>           | One large array storing all original information.             |
+
+### Ops.unflatten {#unflatten tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i>
+- **numpy:** default
+- **cupy:** default
+
+</inline-list>
+
+The reverse/backward operation of the `flatten` function: unflatten a large
+array into a list of arrays according to the given lengths.
+
+| Argument    | Type                   | Description                                                           |
+| ----------- | ---------------------- | --------------------------------------------------------------------- |
+| `X`         | <tt>ArrayXd</tt>       | The flattened array.                                                  |
+| `lengths`   | <tt>Ints1d</tt>        | The lengths of the original arrays before they were flattened.        |
+| `pad`       | <tt>int</tt>           | The padding that was applied during the `flatten` step (default 0).   |
+| **RETURNS** | <tt>List[ArrayXd]</tt> | A list of arrays storing the same information as the flattened array. |
+
+### Ops.pad {#pad tag="method"}
+
+<inline-list>
+
+- **default:** <i name="yes"></i>
+- **numpy:** default
+- **cupy:** default
+
+</inline-list>
+
+Perform padding on a list of arrays so that they each have the same length, by
+taking the maximum dimension across each
+===== END FILE =====

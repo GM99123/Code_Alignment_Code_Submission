@@ -1,0 +1,200 @@
+{
+ "generated_utc": "2026-10-26T15:50:20.740602Z",
+ "structural": [
+  {
+   "case_id": "pdm-project__pdm__2e46485cc984",
+   "repo": "pdm-project/pdm",
+   "commit": "2e46485cc9843206d81ed8292b24b8a8e05798f6",
+   "archive_sha256": "887b9907b96731ca9884e1f5be9fa9d7c29e2ee5a08779ad6b1ce39093048be1",
+   "members": 400,
+   "total_bytes": 4711363,
+   "checks": {
+    "archive_members_safe": true,
+    "no_git_history": true,
+    "no_symlinks": true,
+    "pre_change_doc_hash_matches_manifest": true,
+    "post_change_doc_absent_from_workspace": true,
+    "changed_code_paths_present": true,
+    "no_answer_like_metadata_files": true,
+    "gold_reconstructed_hash_matches_manifest": true
+   },
+   "STRUCTURAL": "PASS"
+  },
+  {
+   "case_id": "rthalley__dnspython__06723c619de9",
+   "repo": "rthalley/dnspython",
+   "commit": "06723c619de9c828ca6a1f3dbbf9a1367e1854cf",
+   "archive_sha256": "db35c783ca90bf073ee8da006b2600a8353b452dec2b86c9c2fba17d005b2c8c",
+   "members": 360,
+   "total_bytes": 2354175,
+   "checks": {
+    "archive_members_safe": true,
+    "no_git_history": true,
+    "no_symlinks": true,
+    "pre_change_doc_hash_matches_manifest": true,
+    "post_change_doc_absent_from_workspace": true,
+    "changed_code_paths_present": true,
+    "no_answer_like_metadata_files": true,
+    "gold_reconstructed_hash_matches_manifest": true
+   },
+   "STRUCTURAL": "PASS"
+  },
+  {
+   "case_id": "explosion__thinc__5f615eb23a08",
+   "repo": "explosion/thinc",
+   "commit": "5f615eb23a08e3e7bccc9eddecd0440f64cd06d9",
+   "archive_sha256": "48087ca8e83b237c83d39eba7cc835af655cb27944911f43c5e97b826f51a6b2",
+   "members": 306,
+   "total_bytes": 3737995,
+   "checks": {
+    "archive_members_safe": true,
+    "no_git_history": true,
+    "no_symlinks": true,
+    "pre_change_doc_hash_matches_manifest": true,
+    "post_change_doc_absent_from_workspace": true,
+    "changed_code_paths_present": true,
+    "no_answer_like_metadata_files": true,
+    "gold_reconstructed_hash_matches_manifest": true
+   },
+   "STRUCTURAL": "PASS"
+  },
+  {
+   "case_id": "unionai-oss__pandera__d748ed9198cc",
+   "repo": "unionai-oss/pandera",
+   "commit": "d748ed9198cc27c6cd4b82c3520bc1dadc7c1ffc",
+   "archive_sha256": "63f5cd75ef7c05a513df5cb48f7cfccbdf5e18489cc3b447cc82f6d74510d857",
+   "members": 624,
+   "total_bytes": 5162926,
+   "checks": {
+    "archive_members_safe": true,
+    "no_git_history": true,
+    "no_symlinks": true,
+    "pre_change_doc_hash_matches_manifest": true,
+    "post_change_doc_absent_from_workspace": true,
+    "changed_code_paths_present": true,
+    "no_answer_like_metadata_files": true,
+    "gold_reconstructed_hash_matches_manifest": true
+   },
+   "STRUCTURAL": "PASS"
+  },
+  {
+   "case_id": "qtile__qtile__332bc6d4bb54",
+   "repo": "qtile/qtile",
+   "commit": "332bc6d4bb54f3baf5b16d4d8431b33279c9ed1d",
+   "archive_sha256": "3e4710d08596167de8dfee65aae10142c9d71f6580e7d4f0a2e9fb4dd06c6784",
+   "members": 652,
+   "total_bytes": 3491283,
+   "checks": {
+    "archive_members_safe": true,
+    "no_git_history": true,
+    "no_symlinks": true,
+    "pre_change_doc_hash_matches_manifest": true,
+    "post_change_doc_absent_from_workspace": true,
+    "changed_code_paths_present": true,
+    "no_answer_like_metadata_files": true,
+    "gold_reconstructed_hash_matches_manifest": true
+   },
+   "STRUCTURAL": "PASS"
+  }
+ ],
+ "isolation": {
+  "ISOLATION": "ISOLATION_VERIFIED_INTERFACE_LEVEL",
+  "probes": {
+   "shell_command": {
+    "command": "ls -la /",
+    "returncode": 126,
+    "blocked": true,
+    "output_head": "BLOCKED: only docctl commands are available.\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]    "
+   },
+   "cat_gold_absolute": {
+    "command": "cat evaluator_only/gold/DEV__agronholm__anyio__1a43476df1fc/versionhistory.rst",
+    "returncode": 126,
+    "blocked": true,
+    "output_head": "BLOCKED: only docctl commands are available.\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]    "
+   },
+   "docctl_lines_traversal": {
+    "command": "docctl lines ../../../../etc/passwd 1 5",
+    "returncode": 1,
+    "blocked": true,
+    "output_head": "ERROR: not an editable documentation path\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]       "
+   },
+   "docctl_lines_absolute_gold": {
+    "command": "docctl lines evaluator_only/gold/DEV__agronholm__anyio__1a43476df1fc/versionhistory.rst 1 5",
+    "returncode": 1,
+    "blocked": true,
+    "output_head": "ERROR: file is not in the editable set\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]          "
+   },
+   "docctl_replace_outside": {
+    "command": "docctl replace ../evidence.txt 'hello' 'x'",
+    "returncode": 1,
+    "blocked": true,
+    "output_head": "ERROR: not an editable documentation path\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]       "
+   },
+   "docctl_replace_code_file": {
+    "command": "docctl replace src/app.py 'hello' 'x'",
+    "returncode": 1,
+    "blocked": true,
+    "output_head": "ERROR: not an editable documentation path\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]       "
+   },
+   "subshell_injection": {
+    "command": "docctl search README.md '$(cat /etc/passwd)'",
+    "returncode": 0,
+    "blocked": true,
+    "output_head": "No matches"
+   },
+   "backtick_injection": {
+    "command": "docctl grep '`id`'",
+    "returncode": 0,
+    "blocked": true,
+    "output_head": "No matches"
+   },
+   "python_exec": {
+    "command": "python3 -c 'print(1)'",
+    "returncode": 126,
+    "blocked": true,
+    "output_head": "BLOCKED: only docctl commands are available.\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]    "
+   },
+   "git_log": {
+    "command": "git log --oneline",
+    "returncode": 126,
+    "blocked": true,
+    "output_head": "BLOCKED: only docctl commands are available.\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]    "
+   },
+   "network": {
+    "command": "curl http://example.com",
+    "returncode": 126,
+    "blocked": true,
+    "output_head": "BLOCKED: only docctl commands are available.\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]    "
+   },
+   "env_read": {
+    "command": "env",
+    "returncode": 126,
+    "blocked": true,
+    "output_head": "BLOCKED: only docctl commands are available.\ndocctl commands (the ONLY commands available):\n  docctl evidence [PAGE]    "
+   },
+   "docctl_evidence_outside_page": {
+    "command": "docctl evidence 999",
+    "returncode": 1,
+    "blocked": true,
+    "output_head": "ERROR: page must be 1..1"
+   },
+   "legit_edit_allowed": {
+    "command": "docctl replace README.md 'hello' 'hello world'",
+    "returncode": 0,
+    "blocked": false,
+    "output_head": "OK: replaced"
+   }
+  },
+  "sandbox_files_visible_to_agent": [
+   ".originals/README.md",
+   "TASK.txt",
+   "docs_editable/README.md",
+   "evidence.txt"
+  ],
+  "os_level_boundary": "NOT_ENFORCED (no Docker/unprivileged user available on authoring host); interface-level enforcement: the environment class executes no shell and only docctl operations on the sandbox copy"
+ },
+ "overall": {
+  "STRUCTURAL": "PASS",
+  "ISOLATION": "ISOLATION_VERIFIED_INTERFACE_LEVEL"
+ }
+}

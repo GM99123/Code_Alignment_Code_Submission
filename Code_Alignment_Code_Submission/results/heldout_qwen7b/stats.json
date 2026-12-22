@@ -1,0 +1,728 @@
+{
+ "summary": [
+  {
+   "strategy": "baseline",
+   "n_runs": 15,
+   "n_ok": 5,
+   "n_failed": 10,
+   "file_f1_mean_all": 0.0,
+   "file_f1_median_all": 0.0,
+   "file_f1_min_all": 0.0,
+   "file_f1_max_all": 0.0,
+   "file_f1_mean_ok": 0.0,
+   "file_precision_mean_all": 0.0,
+   "file_precision_median_all": 0.0,
+   "file_precision_min_all": 0.0,
+   "file_precision_max_all": 0.0,
+   "file_precision_mean_ok": 0.0,
+   "file_recall_mean_all": 0.0,
+   "file_recall_median_all": 0.0,
+   "file_recall_min_all": 0.0,
+   "file_recall_max_all": 0.0,
+   "file_recall_mean_ok": 0.0,
+   "exact_gold_match_mean_all": 0.0,
+   "exact_gold_match_median_all": 0.0,
+   "exact_gold_match_min_all": 0.0,
+   "exact_gold_match_max_all": 0.0,
+   "exact_gold_match_mean_ok": 0.0,
+   "changed_line_f1_mean_all": 0.0,
+   "changed_line_f1_median_all": 0.0,
+   "changed_line_f1_min_all": 0.0,
+   "changed_line_f1_max_all": 0.0,
+   "changed_line_f1_mean_ok": 0.0,
+   "changed_line_token_f1_mean_all": 0.0,
+   "changed_line_token_f1_median_all": 0.0,
+   "changed_line_token_f1_min_all": 0.0,
+   "changed_line_token_f1_max_all": 0.0,
+   "changed_line_token_f1_mean_ok": 0.0,
+   "collateral_changed_lines_mean_all": 0.8,
+   "collateral_changed_lines_median_all": 1.0,
+   "collateral_changed_lines_min_all": 0.0,
+   "collateral_changed_lines_max_all": 2.0,
+   "collateral_changed_lines_mean_ok": 1.6,
+   "estimated_context_tokens_mean_all": 5977.6,
+   "estimated_context_tokens_median_all": 5977.0,
+   "estimated_context_tokens_min_all": 5976.0,
+   "estimated_context_tokens_max_all": 5981.0,
+   "estimated_context_tokens_mean_ok": 5977.2,
+   "model_prompt_tokens_mean_all": 53429.6667,
+   "model_prompt_tokens_median_all": 50646.0,
+   "model_prompt_tokens_min_all": 6586.0,
+   "model_prompt_tokens_max_all": 78581.0,
+   "model_prompt_tokens_mean_ok": 61820.0,
+   "model_completion_tokens_mean_all": 542.2667,
+   "model_completion_tokens_median_all": 290.0,
+   "model_completion_tokens_min_all": 22.0,
+   "model_completion_tokens_max_all": 1673.0,
+   "model_completion_tokens_mean_ok": 914.0,
+   "runtime_seconds_mean_all": 195.7325,
+   "runtime_seconds_median_all": 152.613,
+   "runtime_seconds_min_all": 60.978,
+   "runtime_seconds_max_all": 455.188,
+   "runtime_seconds_mean_ok": 262.3412,
+   "agent_steps_mean_all": 6.2667,
+   "agent_steps_median_all": 7.0,
+   "agent_steps_min_all": 1.0,
+   "agent_steps_max_all": 10.0,
+   "agent_steps_mean_ok": 6.6,
+   "docctl_edit_failures_mean_all": 0.0,
+   "docctl_edit_failures_median_all": 0.0,
+   "docctl_edit_failures_min_all": 0.0,
+   "docctl_edit_failures_max_all": 0.0,
+   "docctl_edit_failures_mean_ok": 0.0
+  },
+  {
+   "strategy": "dependency",
+   "n_runs": 15,
+   "n_ok": 3,
+   "n_failed": 12,
+   "file_f1_mean_all": 0.2,
+   "file_f1_median_all": 0.0,
+   "file_f1_min_all": 0.0,
+   "file_f1_max_all": 1.0,
+   "file_f1_mean_ok": 0.0,
+   "file_precision_mean_all": 0.2,
+   "file_precision_median_all": 0.0,
+   "file_precision_min_all": 0.0,
+   "file_precision_max_all": 1.0,
+   "file_precision_mean_ok": 0.0,
+   "file_recall_mean_all": 0.2,
+   "file_recall_median_all": 0.0,
+   "file_recall_min_all": 0.0,
+   "file_recall_max_all": 1.0,
+   "file_recall_mean_ok": 0.0,
+   "exact_gold_match_mean_all": 0.0,
+   "exact_gold_match_median_all": 0.0,
+   "exact_gold_match_min_all": 0.0,
+   "exact_gold_match_max_all": 0.0,
+   "exact_gold_match_mean_ok": 0.0,
+   "changed_line_f1_mean_all": 0.0,
+   "changed_line_f1_median_all": 0.0,
+   "changed_line_f1_min_all": 0.0,
+   "changed_line_f1_max_all": 0.0,
+   "changed_line_f1_mean_ok": 0.0,
+   "changed_line_token_f1_mean_all": 0.0568,
+   "changed_line_token_f1_median_all": 0.0,
+   "changed_line_token_f1_min_all": 0.0,
+   "changed_line_token_f1_max_all": 0.2842,
+   "changed_line_token_f1_mean_ok": 0.0,
+   "collateral_changed_lines_mean_all": 0.4,
+   "collateral_changed_lines_median_all": 0.0,
+   "collateral_changed_lines_min_all": 0.0,
+   "collateral_changed_lines_max_all": 1.0,
+   "collateral_changed_lines_mean_ok": 0.0,
+   "estimated_context_tokens_mean_all": 5979.6,
+   "estimated_context_tokens_median_all": 5980.0,
+   "estimated_context_tokens_min_all": 5976.0,
+   "estimated_context_tokens_max_all": 5984.0,
+   "estimated_context_tokens_mean_ok": 5984.0,
+   "model_prompt_tokens_mean_all": 50117.2667,
+   "model_prompt_tokens_median_all": 38794.0,
+   "model_prompt_tokens_min_all": 28852.0,
+   "model_prompt_tokens_max_all": 79951.0,
+   "model_prompt_tokens_mean_ok": 38794.0,
+   "model_completion_tokens_mean_all": 411.6,
+   "model_completion_tokens_median_all": 399.0,
+   "model_completion_tokens_min_all": 179.0,
+   "model_completion_tokens_max_all": 646.0,
+   "model_completion_tokens_mean_ok": 265.0,
+   "runtime_seconds_mean_all": 121.2505,
+   "runtime_seconds_median_all": 103.192,
+   "runtime_seconds_min_all": 36.316,
+   "runtime_seconds_max_all": 241.219,
+   "runtime_seconds_mean_ok": 48.5387,
+   "agent_steps_mean_all": 5.1333,
+   "agent_steps_median_all": 4.0,
+   "agent_steps_min_all": 2.0,
+   "agent_steps_max_all": 10.0,
+   "agent_steps_mean_ok": 4.0,
+   "docctl_edit_failures_mean_all": 0.4,
+   "docctl_edit_failures_median_all": 0.0,
+   "docctl_edit_failures_min_all": 0.0,
+   "docctl_edit_failures_max_all": 2.0,
+   "docctl_edit_failures_mean_ok": 0.0
+  },
+  {
+   "strategy": "lexical",
+   "n_runs": 15,
+   "n_ok": 2,
+   "n_failed": 13,
+   "file_f1_mean_all": 0.2,
+   "file_f1_median_all": 0.0,
+   "file_f1_min_all": 0.0,
+   "file_f1_max_all": 1.0,
+   "file_f1_mean_ok": 0.0,
+   "file_precision_mean_all": 0.2,
+   "file_precision_median_all": 0.0,
+   "file_precision_min_all": 0.0,
+   "file_precision_max_all": 1.0,
+   "file_precision_mean_ok": 0.0,
+   "file_recall_mean_all": 0.2,
+   "file_recall_median_all": 0.0,
+   "file_recall_min_all": 0.0,
+   "file_recall_max_all": 1.0,
+   "file_recall_mean_ok": 0.0,
+   "exact_gold_match_mean_all": 0.0,
+   "exact_gold_match_median_all": 0.0,
+   "exact_gold_match_min_all": 0.0,
+   "exact_gold_match_max_all": 0.0,
+   "exact_gold_match_mean_ok": 0.0,
+   "changed_line_f1_mean_all": 0.0,
+   "changed_line_f1_median_all": 0.0,
+   "changed_line_f1_min_all": 0.0,
+   "changed_line_f1_max_all": 0.0,
+   "changed_line_f1_mean_ok": 0.0,
+   "changed_line_token_f1_mean_all": 0.0568,
+   "changed_line_token_f1_median_all": 0.0,
+   "changed_line_token_f1_min_all": 0.0,
+   "changed_line_token_f1_max_all": 0.2842,
+   "changed_line_token_f1_mean_ok": 0.0,
+   "collateral_changed_lines_mean_all": 0.3333,
+   "collateral_changed_lines_median_all": 0.0,
+   "collateral_changed_lines_min_all": 0.0,
+   "collateral_changed_lines_max_all": 1.0,
+   "collateral_changed_lines_mean_ok": 0.0,
+   "estimated_context_tokens_mean_all": 5979.6,
+   "estimated_context_tokens_median_all": 5980.0,
+   "estimated_context_tokens_min_all": 5976.0,
+   "estimated_context_tokens_max_all": 5984.0,
+   "estimated_context_tokens_mean_ok": 5984.0,
+   "model_prompt_tokens_mean_all": 48684.1333,
+   "model_prompt_tokens_median_all": 51760.0,
+   "model_prompt_tokens_min_all": 6106.0,
+   "model_prompt_tokens_max_all": 79951.0,
+   "model_prompt_tokens_mean_ok": 38794.0,
+   "model_completion_tokens_mean_all": 394.7333,
+   "model_completion_tokens_median_all": 399.0,
+   "model_completion_tokens_min_all": 24.0,
+   "model_completion_tokens_max_all": 646.0,
+   "model_completion_tokens_mean_ok": 265.0,
+   "runtime_seconds_mean_all": 153.3529,
+   "runtime_seconds_median_all": 150.568,
+   "runtime_seconds_min_all": 27.847,
+   "runtime_seconds_max_all": 229.6,
+   "runtime_seconds_mean_ok": 160.021,
+   "agent_steps_mean_all": 4.7333,
+   "agent_steps_median_all": 4.0,
+   "agent_steps_min_all": 1.0,
+   "agent_steps_max_all": 10.0,
+   "agent_steps_mean_ok": 4.0,
+   "docctl_edit_failures_mean_all": 0.4,
+   "docctl_edit_failures_median_all": 0.0,
+   "docctl_edit_failures_min_all": 0.0,
+   "docctl_edit_failures_max_all": 2.0,
+   "docctl_edit_failures_mean_ok": 0.0
+  }
+ ],
+ "paired": {
+  "file_f1": {
+   "lexical_vs_baseline": {
+    "metric": "file_f1",
+    "a": "lexical",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.2,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.6
+    ],
+    "cases_a_better": 1,
+    "cases_b_better": 0,
+    "ties": 4,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 1.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_baseline": {
+    "metric": "file_f1",
+    "a": "dependency",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.2,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.6
+    ],
+    "cases_a_better": 1,
+    "cases_b_better": 0,
+    "ties": 4,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 1.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_lexical": {
+    "metric": "file_f1",
+    "a": "dependency",
+    "b": "lexical",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   }
+  },
+  "changed_line_f1": {
+   "lexical_vs_baseline": {
+    "metric": "changed_line_f1",
+    "a": "lexical",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_baseline": {
+    "metric": "changed_line_f1",
+    "a": "dependency",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_lexical": {
+    "metric": "changed_line_f1",
+    "a": "dependency",
+    "b": "lexical",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   }
+  },
+  "changed_line_token_f1": {
+   "lexical_vs_baseline": {
+    "metric": "changed_line_token_f1",
+    "a": "lexical",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.0568,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.1705
+    ],
+    "cases_a_better": 1,
+    "cases_b_better": 0,
+    "ties": 4,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.2842,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_baseline": {
+    "metric": "changed_line_token_f1",
+    "a": "dependency",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.0568,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.1705
+    ],
+    "cases_a_better": 1,
+    "cases_b_better": 0,
+    "ties": 4,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.2842,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_lexical": {
+    "metric": "changed_line_token_f1",
+    "a": "dependency",
+    "b": "lexical",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   }
+  },
+  "exact_gold_match": {
+   "lexical_vs_baseline": {
+    "metric": "exact_gold_match",
+    "a": "lexical",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_baseline": {
+    "metric": "exact_gold_match",
+    "a": "dependency",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_lexical": {
+    "metric": "exact_gold_match",
+    "a": "dependency",
+    "b": "lexical",
+    "n_cases": 5,
+    "mean_diff": 0.0,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "cases_a_better": 0,
+    "cases_b_better": 0,
+    "ties": 5,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 0.0,
+     "rthalley__dnspython__06723c619de9": 0.0,
+     "unionai-oss__pandera__d748ed9198cc": 0.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   }
+  },
+  "model_prompt_tokens": {
+   "lexical_vs_baseline": {
+    "metric": "model_prompt_tokens",
+    "a": "lexical",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": -4745.5333,
+    "median_diff": 2898.0,
+    "ci95_case_bootstrap": [
+     -17884.4667,
+     7120.4
+    ],
+    "cases_a_better": 3,
+    "cases_b_better": 2,
+    "ties": 0,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": -27712.0,
+     "pdm-project__pdm__2e46485cc984": 7372.6667,
+     "qtile__qtile__332bc6d4bb54": 9935.3333,
+     "rthalley__dnspython__06723c619de9": 2898.0,
+     "unionai-oss__pandera__d748ed9198cc": -16221.6667
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_baseline": {
+    "metric": "model_prompt_tokens",
+    "a": "dependency",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": -3312.4,
+    "median_diff": -4738.0,
+    "ci95_case_bootstrap": [
+     -17523.0667,
+     10325.2
+    ],
+    "cases_a_better": 2,
+    "cases_b_better": 3,
+    "ties": 0,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": -27712.0,
+     "pdm-project__pdm__2e46485cc984": 7372.6667,
+     "qtile__qtile__332bc6d4bb54": 20367.3333,
+     "rthalley__dnspython__06723c619de9": -4738.0,
+     "unionai-oss__pandera__d748ed9198cc": -11852.0
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_lexical": {
+    "metric": "model_prompt_tokens",
+    "a": "dependency",
+    "b": "lexical",
+    "n_cases": 5,
+    "mean_diff": 1433.1333,
+    "median_diff": 0.0,
+    "ci95_case_bootstrap": [
+     -3707.6667,
+     6794.6
+    ],
+    "cases_a_better": 2,
+    "cases_b_better": 1,
+    "ties": 2,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 0.0,
+     "pdm-project__pdm__2e46485cc984": 0.0,
+     "qtile__qtile__332bc6d4bb54": 10432.0,
+     "rthalley__dnspython__06723c619de9": -7636.0,
+     "unionai-oss__pandera__d748ed9198cc": 4369.6667
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   }
+  },
+  "runtime_seconds": {
+   "lexical_vs_baseline": {
+    "metric": "runtime_seconds",
+    "a": "lexical",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": -42.3796,
+    "median_diff": -8.0233,
+    "ci95_case_bootstrap": [
+     -142.1477,
+     35.9261
+    ],
+    "cases_a_better": 2,
+    "cases_b_better": 3,
+    "ties": 0,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 71.1543,
+     "pdm-project__pdm__2e46485cc984": -241.1963,
+     "qtile__qtile__332bc6d4bb54": -54.7063,
+     "rthalley__dnspython__06723c619de9": 20.8737,
+     "unionai-oss__pandera__d748ed9198cc": -8.0233
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_baseline": {
+    "metric": "runtime_seconds",
+    "a": "dependency",
+    "b": "baseline",
+    "n_cases": 5,
+    "mean_diff": -74.4819,
+    "median_diff": 2.656,
+    "ci95_case_bootstrap": [
+     -208.2117,
+     23.872
+    ],
+    "cases_a_better": 3,
+    "cases_b_better": 2,
+    "ties": 0,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": 14.4837,
+     "pdm-project__pdm__2e46485cc984": -325.7547,
+     "qtile__qtile__332bc6d4bb54": 43.8683,
+     "rthalley__dnspython__06723c619de9": 2.656,
+     "unionai-oss__pandera__d748ed9198cc": -107.663
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   },
+   "dependency_vs_lexical": {
+    "metric": "runtime_seconds",
+    "a": "dependency",
+    "b": "lexical",
+    "n_cases": 5,
+    "mean_diff": -32.1023,
+    "median_diff": -56.6707,
+    "ci95_case_bootstrap": [
+     -85.0133,
+     38.5896
+    ],
+    "cases_a_better": 1,
+    "cases_b_better": 4,
+    "ties": 0,
+    "per_case_diff": {
+     "explosion__thinc__5f615eb23a08": -56.6707,
+     "pdm-project__pdm__2e46485cc984": -84.5583,
+     "qtile__qtile__332bc6d4bb54": 98.5747,
+     "rthalley__dnspython__06723c619de9": -18.2177,
+     "unionai-oss__pandera__d748ed9198cc": -99.6397
+    },
+    "caveat": "exploratory: 5 repositories; bootstrap over cases assumes cases are exchangeable; repetitions within a case are not independent samples"
+   }
+  }
+ },
+ "per_case_means": {
+  "file_f1": {
+   "explosion__thinc__5f615eb23a08": {
+    "baseline": 0.0,
+    "dependency": 1.0,
+    "lexical": 1.0
+   },
+   "pdm-project__pdm__2e46485cc984": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "qtile__qtile__332bc6d4bb54": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "rthalley__dnspython__06723c619de9": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "unionai-oss__pandera__d748ed9198cc": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   }
+  },
+  "changed_line_f1": {
+   "explosion__thinc__5f615eb23a08": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "pdm-project__pdm__2e46485cc984": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "qtile__qtile__332bc6d4bb54": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "rthalley__dnspython__06723c619de9": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "unionai-oss__pandera__d748ed9198cc": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   }
+  },
+  "changed_line_token_f1": {
+   "explosion__thinc__5f615eb23a08": {
+    "baseline": 0.0,
+    "dependency": 0.2842,
+    "lexical": 0.2842
+   },
+   "pdm-project__pdm__2e46485cc984": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "qtile__qtile__332bc6d4bb54": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "rthalley__dnspython__06723c619de9": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   },
+   "unionai-oss__pandera__d748ed9198cc": {
+    "baseline": 0.0,
+    "dependency": 0.0,
+    "lexical": 0.0
+   }
+  }
+ }
+}
