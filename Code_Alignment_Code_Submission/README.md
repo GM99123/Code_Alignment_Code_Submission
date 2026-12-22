@@ -1,6 +1,6 @@
 # Code Understanding and Documentation Alignment Agent
 
-**Reproducible research-code release — 26 October 2026.**
+**Reproducible research-code release — 12 dec 2026.**
 
 This package adapts `mini-swe-agent` (rather than implementing an LLM agent from scratch) to compare three deterministic retrieval policies for identifying documentation affected by Python-code changes. It contains **five historical GitHub co-change cases**, their pre-change repository snapshots, evaluator-only corrected document gold, and **45 archived Qwen2.5-Coder 7B agent trajectories**. The evaluation is an exploratory pilot, **not proof that generated edits are factually correct**.
 
